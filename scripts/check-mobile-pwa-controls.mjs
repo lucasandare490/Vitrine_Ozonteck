@@ -136,7 +136,7 @@ test('product purchase: desktop and mobile use the same action and the provision
   const store = { items, addItem(item) { const previous = items.find(row => row.id === item.id); if (previous) previous.quantity++; else items.push({ ...item, quantity: 1 }); } };
   const useCartStore = selector => selector(store); useCartStore.getState = () => store;
   const h = createComponentHarness('components/ProductActions.tsx', {
-    imports: { 'lucide-react': Object.fromEntries('ArrowRight Check Minus Plus ShoppingBag MessageCircle ShieldCheck'.split(' ').map(name => [name, 'svg'])), '@/lib/products': { formatPrice: value => `R$ ${value}` }, '@/store/useCartStore': { useCartStore }, '@/components/StorePricing': { useProductPrice: () => ({ price: 25, ready: true }) } },
+    imports: { 'lucide-react': Object.fromEntries('ArrowRight Check Minus Plus ShoppingBag MessageCircle ShieldCheck'.split(' ').map(name => [name, 'svg'])), '@/lib/products': { formatPrice: value => `R$ ${value}` }, '@/store/useCartStore': { useCartStore }, '@/components/StorePricing': { useProductPrice: () => ({ price: 25, ready: true }), StorePrice: 'store-price' } },
   });
   const product = { id: 'QA', code: 'QA', name: 'Produto de verificação', price: 50, estoque: 9999 };
   const tree = h.render({ product });

@@ -40,6 +40,12 @@ export default function PedidosPage() {
   const [activeTab, setActiveTab] = useState<TabStatus>('Todos');
   const [orderToCancelId, setOrderToCancelId] = useState<string>('');
   const [detailsOrderId, setDetailsOrderId] = useState<string | null>(null);
+  useEffect(() => {
+    const target = new URLSearchParams(window.location.search).get('pedido');
+    if (!target || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(target)) return;
+    const timer = window.setTimeout(() => { setActiveTab('historico'); setDetailsOrderId(target); }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Estados do Banco de Dados
   const [user, setUser] = useState<User | null>(null);

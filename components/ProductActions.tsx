@@ -6,7 +6,7 @@ import { ArrowRight, Check, Minus, Plus, ShoppingBag, MessageCircle, ShieldCheck
 import type { Product } from '@/lib/data';
 import { formatPrice } from '@/lib/products';
 import { useCartStore } from '@/store/useCartStore';
-import { useProductPrice } from '@/components/StorePricing';
+import { useProductPrice, StorePrice } from '@/components/StorePricing';
 
 export default function ProductActions({ product: original }: { product: Product }) {
   const pricing = useProductPrice(original.code, original.price);
@@ -35,7 +35,7 @@ export default function ProductActions({ product: original }: { product: Product
   return <div className="product-actions space-y-5">
     <div>
       <p className="text-xs font-medium text-slate-500">{pricing.enabled ? 'Preço para sua conta' : 'Preço do produto'}</p>
-      <p className="mt-1 break-words text-3xl font-extrabold tracking-tight text-teal-950 sm:text-[2.5rem]" aria-live="polite">{pricing.ready ? formatPrice(product.price) : pricing.error ? 'Preço indisponível' : 'Consultando preço…'}</p>
+      <p className="mt-1 break-words text-3xl font-extrabold tracking-tight text-teal-950 sm:text-[2.5rem]" aria-live="polite"><StorePrice code={original.code} price={original.price} /></p>
       <p className="mt-2 text-xs leading-relaxed text-slate-500">Pix, boleto e cartões. Confira as opções e as parcelas ao pagar.</p>
     </div>
     <p className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${stock > 0 ? 'bg-teal-50 text-teal-800' : 'bg-slate-100 text-slate-600'}`}>{stock > 0 && <Check size={14} aria-hidden="true" />}{stock > 0 ? 'Disponível para solicitar' : 'Indisponível no momento'}</p>

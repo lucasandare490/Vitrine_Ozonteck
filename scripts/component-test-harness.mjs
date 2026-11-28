@@ -41,6 +41,11 @@ export function createComponentHarness(path, { supabase, imports = {}, window: w
       if (!sameDeps(slots[index]?.deps, deps)) slots[index] = { value: callback, deps };
       return slots[index].value;
     },
+    useMemo(factory, deps) {
+      const index = cursor++;
+      if (!sameDeps(slots[index]?.deps, deps)) slots[index] = { value: factory(), deps };
+      return slots[index].value;
+    },
     useEffect(create, deps) {
       const index = cursor++;
       if (!sameDeps(slots[index]?.deps, deps)) pendingEffects.push({ index, create, deps });
@@ -69,7 +74,7 @@ export function createComponentHarness(path, { supabase, imports = {}, window: w
   } });
   runInNewContext(outputText, {
     exports, module: { exports }, ...timers, window, document: { hidden: false, ...documentOverrides }, navigator: navigatorOverrides,
-    crypto: { randomUUID }, Event, console, process: { env },
+    crypto: { randomUUID }, Event, URLSearchParams, console, process: { env },
     require(name) {
       if (Object.hasOwn(imports, name)) return imports[name];
       if (name === 'react') return hooks;

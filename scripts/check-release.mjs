@@ -24,6 +24,7 @@ const sql = [
   ['interested-customers', 'check-join-interests.mjs'],
   ['admin-reminders', 'check-admin-reminders.mjs'],
   ['support', 'check-support-tickets.mjs'],
+  ['contact-notifications', 'check-contact-notifications.mjs'],
   ['pickup-ready', 'check-pickup-ready.mjs'],
   ['email-queue', 'check-email-outbox.mjs'],
   ['rate-limit', 'check-database-rate-limit.mjs'],
@@ -33,10 +34,10 @@ const sql = [
 ].map(([id, script, ...params]) => ({ id, argv: [`scripts/${script}`, ...params] }));
 const steps = integrationsOnly ? sql : [
   { id: 'unit', argv: ['--test', '--experimental-strip-types', ...readdirSync(join(root, 'tests')).filter(file => file.endsWith('.test.ts')).map(file => `tests/${file}`)] },
-  { id: 'components', argv: ['--test', ...['check-admin-list-races', 'check-support-draft-races', 'check-customer-benefit-control', 'check-admin-pricing', 'check-saved-address-screen', 'check-mobile-pwa-controls'].map(file => `scripts/${file}.mjs`)] },
+  { id: 'components', argv: ['--test', ...['check-admin-list-races', 'check-support-draft-races', 'check-customer-benefit-control', 'check-admin-pricing', 'check-saved-address-screen', 'check-mobile-pwa-controls', 'check-contact-controls', 'check-contact-route'].map(file => `scripts/${file}.mjs`)] },
   { id: 'form-labels', argv: ['scripts/check-form-labels.mjs'] },
   ...sql,
-  { id: 'changed-code-lint', argv: ['node_modules/eslint/bin/eslint.js', 'app', 'components', 'lib/mobile-navigation.ts', 'lib/back-navigation.ts', 'lib/dialog-focus.ts', 'lib/pwa-install.ts', 'public/sw.js', 'next.config.ts', 'scripts/check-admin-pricing.mjs', 'scripts/check-saved-address-screen.mjs', 'scripts/check-saved-addresses.mjs', 'scripts/check-release.mjs', 'scripts/apply-continuity-migrations.mjs', 'scripts/check-mobile-pwa-controls.mjs', 'scripts/generate-app-icons.mjs'] },
+  { id: 'changed-code-lint', argv: ['node_modules/eslint/bin/eslint.js', 'app', 'components', 'lib/mobile-navigation.ts', 'lib/back-navigation.ts', 'lib/benefit-price.ts', 'lib/account-device.ts', 'lib/contact-notification.ts', 'netlify/functions/customer-emails.ts', 'scripts/check-contact-notifications.mjs', 'scripts/check-contact-controls.mjs', 'scripts/check-contact-route.mjs', 'lib/dialog-focus.ts', 'lib/pwa-install.ts', 'public/sw.js', 'next.config.ts', 'scripts/check-admin-pricing.mjs', 'scripts/check-saved-address-screen.mjs', 'scripts/check-saved-addresses.mjs', 'scripts/check-release.mjs', 'scripts/apply-continuity-migrations.mjs', 'scripts/check-mobile-pwa-controls.mjs', 'scripts/generate-app-icons.mjs'] },
   { id: 'production-build', argv: ['node_modules/next/dist/bin/next', 'build', '--webpack'] },
 ];
 const git = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' });

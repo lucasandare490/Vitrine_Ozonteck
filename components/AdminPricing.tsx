@@ -23,9 +23,9 @@ function PriceEditor({ row, busy, save }: { row: Row; busy: boolean; save: (code
     setError('');
     await save(row.code, parsed);
   }
-  return <div className="grid gap-3 border-b border-slate-200 py-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+  return <div className="grid min-w-0 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-neutral-700 dark:bg-neutral-900 xl:grid-cols-[minmax(0,1fr)_auto]">
     <div className="min-w-0"><h3 className="font-semibold break-words">{row.name}</h3><p className="text-sm text-slate-500">{row.code} · Comum: {formatPrice(row.price)}</p>
-      <p className="text-sm">Consultor: {row.affiliate_price === null ? regularPriceCodes.has(row.code) ? 'Sem desconto; preço comum' : 'Não definido; usa preço comum' : formatPrice(row.affiliate_price)}</p>
+      <p className="text-sm">Consultor: {row.affiliate_price === null ? regularPriceCodes.has(row.code) ? 'Mesmo valor para todos' : 'Sem preço especial; usa o preço comum' : formatPrice(row.affiliate_price)}</p>
     </div>
     <div className="max-w-full"><label className="block text-sm" htmlFor={`price-${row.code}`}>Preço de consultor (R$)</label>
       <div className="flex flex-wrap items-center gap-2"><input id={`price-${row.code}`} inputMode="decimal" disabled={busy} value={value} onChange={e => setValue(e.target.value)} className="min-h-11 w-full sm:w-32 min-w-0 rounded-md border border-slate-300 bg-transparent px-2 disabled:opacity-50" />
@@ -101,13 +101,13 @@ export default function AdminPricing() {
     }
   }
   const rows = data?.products.filter(p => `${p.name} ${p.code}`.toLocaleLowerCase().includes(search.toLocaleLowerCase()) && (!missing || needsPrice(p))) ?? [];
-  return <section className="min-w-0 space-y-4 pl-12 sm:pl-0">
-    <header className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-neutral-700 dark:bg-neutral-900"><h1 className="text-2xl font-bold">Tabela geral de preços de consultor</h1><p className="mt-2 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">Os valores desta tabela valem para todos os clientes com o benefício ativo. Para autorizar uma pessoa, use a carteira de clientes.</p><Link href="/admin/clientes" className="action-link mt-4">Ir à carteira de clientes</Link></header>
+  return <section className="min-w-0 space-y-5">
+    <header className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-neutral-700 dark:bg-neutral-900"><h1 className="text-2xl font-bold">Tabela geral de preços de consultor</h1><p className="mt-2 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">Esta é a tabela única da loja: o mesmo preço de consultor vale para todas as contas aprovadas. Na carteira de clientes, apenas ative ou desative o benefício. Nenhum preço individual é necessário.</p><Link href="/admin/clientes" className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-teal-50 px-4 text-sm font-bold text-teal-800 dark:bg-teal-950 dark:text-teal-200">Ir à carteira de clientes</Link></header>
     <p role="status" className="text-sm">{message || (loading ? 'Conferindo tabela…' : '')}</p>
     {loadError && <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950"><p role="alert" className="text-sm">{loadError}</p><button type="button" disabled={busy || loading} onClick={() => void load()} className="action-link mt-3">Conferir novamente</button></div>}
     {data && <>
       <div className="flex flex-wrap items-center gap-4"><label className="flex min-h-11 min-w-0 w-full sm:w-auto items-center gap-2"><Search size={18} className="shrink-0"/><input aria-label="Buscar produto na tabela" value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar produto" className="min-h-11 min-w-0 w-full sm:w-auto rounded-md border bg-transparent px-3" /></label>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={missing} onChange={e => setMissing(e.target.checked)}/>Preço pendente ({data.products.filter(needsPrice).length})</label></div>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={missing} onChange={e => setMissing(e.target.checked)}/>Sem preço especial ({data.products.filter(needsPrice).length})</label></div>
       <PaginatedGrid key={`${search}:${missing}`} className="divide-y-0">{rows.map(row => <PriceEditor key={`${row.code}:${row.affiliate_price}`} row={row} busy={busy || loading || Boolean(loadError)} save={save} />)}</PaginatedGrid>
       {!rows.length && <p>Nenhum produto encontrado.</p>}
       <details className="border-t pt-4"><summary className="cursor-pointer font-semibold">Últimas alterações</summary><ul className="space-y-2 py-3 text-sm">{data.audit.map((a,i) => <li key={i}>{new Date(a.created_at).toLocaleString('pt-BR')} · {a.action === 'access' ? (a.after_value.enabled ? 'Benefício ativado' : 'Benefício desativado') : `${a.product_code}: ${a.after_value.price == null ? 'Preço removido' : formatPrice(a.after_value.price)}`}</li>)}</ul></details>

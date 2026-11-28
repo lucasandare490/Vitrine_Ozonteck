@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { notifyContact } from '@/lib/contact-notification';
 import { supabase } from '@/lib/supabase';
 
 type Contact = { name: string; phone: string; email: string; interest: string };
@@ -87,7 +88,9 @@ export default function JoinInterestForm() {
         return;
       }
       setRegistered(true); setConsent(false);
-      setNotice('Interesse salvo. Rogério André poderá entrar em contato pelos dados informados.');
+      setNotice('Interesse salvo. Conferindo o envio dos avisos…');
+      const delivery = await notifyContact('interest', data);
+      if (run === generation.current) setNotice(delivery);
     } catch {
       if (run === generation.current) setError('Falha de conexão. Tente novamente; o mesmo envio não cria outro registro.');
     } finally { locked.current = false; setBusy(false); }

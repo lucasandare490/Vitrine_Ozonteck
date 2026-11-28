@@ -9,6 +9,7 @@ import toast from 'react-hot-toast';
 import { signOutWithCart } from '@/lib/cart-session';
 import Link from 'next/link';
 import { useAccountOrders } from '@/lib/use-account-orders';
+import { BenefitStatus } from '@/components/StorePricing';
 import { getOrderStatus } from '@/lib/order-status';
 import { AVATAR_IMAGE_POLICY, validateImageUpload } from '@/lib/uploads';
 
@@ -101,13 +102,14 @@ export default function PainelConta() {
   }
 
   const initials = profile?.nome && profile.nome !== 'Cliente Ozonteck' ? profile.nome.substring(0, 2).toUpperCase() : 'US';
-  const orderStatus = getOrderStatus(recentOrder?.status ?? 'pending');
+  const orderStatus = getOrderStatus(recentOrder?.status ?? 'pending', recentOrder?.status_pagamento);
   const orderStage = orderStatus.stage;
 
   return (
     <main className="min-h-screen bg-[#FAFAFC] relative pb-24 font-sans text-slate-900 overflow-hidden">
       <div className="max-w-[1800px] w-full mx-auto px-5 sm:px-10 lg:px-16 pt-8 sm:pt-10 relative z-10">
         
+        <BenefitStatus />
         {/* CABEÇALHO */}
         <div className="mb-8 pb-5 border-b border-slate-200/60">
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Visão Geral</h1>
@@ -210,20 +212,13 @@ export default function PainelConta() {
                   </div>
                   
                   <div className="p-6 flex-1 flex flex-col justify-center">
-                    <div className="relative flex items-center justify-between px-2">
-                      <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-slate-100 rounded-full"></div>
-                      <div className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-teal-500 rounded-full" style={{ width: orderStage === 3 ? '100%' : orderStage === 2 ? '50%' : '0%' }}></div>
-                      <div className="relative z-10 w-8 h-8 rounded-full bg-teal-500 text-white flex items-center justify-center border-2 border-white"><CheckCircle2 size={14} /></div>
-                      <div className={`relative z-10 w-10 h-10 rounded-full flex items-center justify-center border-2 border-white ring-4 ring-teal-50 ${orderStage >= 2 ? 'bg-teal-600 text-white' : 'bg-white text-slate-300'}`}><Package size={18} /></div>
-                      <div className={`relative z-10 w-8 h-8 rounded-full border-2 flex items-center justify-center ${orderStage >= 3 ? 'bg-teal-500 text-white border-white' : 'bg-white text-slate-300 border-slate-200'}`}><CheckCircle2 size={14} /></div>
-                    </div>
-                    <div className="flex justify-between mt-3 px-1">
-                      <span className="text-[9px] font-bold text-slate-500 uppercase">Recebido</span>
-                      <span className="text-[10px] font-bold text-teal-700 uppercase translate-x-1">Em Rota</span>
-                      <span className="text-[9px] font-bold text-slate-400 uppercase">Entregue</span>
-                    </div>
+                    <p className="mb-4 text-sm font-semibold text-slate-600">{orderStatus.label}{recentOrder.endereco_entrega?.modalidade === 'retirada' ? ' · Retirada na loja' : ''}</p>
+                    {orderStage > 0 ? <ol aria-label="Andamento do pedido" className="grid grid-cols-3 gap-2">{['Preparando', recentOrder.endereco_entrega?.modalidade === 'retirada' ? 'Pronto para retirada' : 'Em rota', recentOrder.endereco_entrega?.modalidade === 'retirada' ? 'Retirado' : 'Entregue'].map((label,index) => {
+                      const reached = index === 1 && recentOrder.endereco_entrega?.modalidade === 'retirada' ? !!recentOrder.retirada_pronta_em || orderStage === 3 : orderStage >= index+1;
+                      return <li key={label} className={`rounded-xl border p-3 text-center text-xs font-semibold ${reached ? 'border-teal-200 bg-teal-50 text-teal-800' : 'border-slate-100 text-slate-400'}`}><CheckCircle2 size={20} aria-hidden="true" className="mx-auto mb-2" />{label}</li>;
+                    })}</ol> : <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">A preparação e a entrega serão exibidas após a confirmação do pagamento.</p>}
                   </div>
-                  <Link href="/conta/pedidos" className="min-h-11 border-t border-slate-100 px-6 py-3 text-sm font-bold text-teal-700 hover:bg-teal-50">Ver detalhes do pedido</Link>
+                  <Link href={`/conta/pedidos?pedido=${encodeURIComponent(recentOrder.id)}`} className="min-h-11 border-t border-slate-100 px-6 py-3 text-sm font-bold text-teal-700 hover:bg-teal-50">Ver detalhes do pedido</Link>
                 </div>
               ) : (
                 <div className="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-8 flex flex-col items-center justify-center text-center min-h-[220px]">

@@ -261,6 +261,10 @@ export default function AccessibilityWidget() {
       if (!store.ttsEnabled) return;
       const widget = document.getElementById('a11y-widget-root');
       if (widget?.contains(e.target as Node)) return;
+      // Reading mode must never cancel navigation, form controls or their labels.
+      // This check precedes speech cancellation, including a pending/paused utterance.
+      const interactive = (e.target as Element | null)?.closest?.('a[href], button, input, select, textarea, label, summary, [role="button"], [role="checkbox"], [role="switch"], [role="link"], [contenteditable="true"]');
+      if (interactive) return;
       if (window.speechSynthesis.speaking) {
         window.speechSynthesis.cancel();
         document.querySelectorAll('.a11y-reading-highlight').forEach(el => el.classList.remove('a11y-reading-highlight'));

@@ -3,6 +3,7 @@ import Pagination from './Pagination';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { notifyContact } from '@/lib/contact-notification';
 import { supabase } from '@/lib/supabase';
 
 type Ticket = { id: string; subject: string; message: string; status: string; response: string | null; created_at: string };
@@ -76,6 +77,9 @@ export default function SupportTickets({ admin = false }: { admin?: boolean }) {
       if (!mounted.current || version !== accountVersion.current) return;
       if (failure || !data) { setError(failure?.message.includes('SUPPORT_LIMIT') ? 'Você atingiu o limite de cinco solicitações em 24 horas.' : 'Não foi possível registrar. Confira sua sessão e tente novamente.'); return; }
       setNotice(`Solicitação registrada. Protocolo: ${data}`); setSubject(''); setMessage(''); requestId.current = null;
+      const delivery = await notifyContact('support', data);
+      if (!mounted.current || version !== accountVersion.current) return;
+      setNotice(`Solicitação registrada. Protocolo: ${data}. ${delivery}`);
       await load();
     } catch { if (mounted.current && version === accountVersion.current) setError('A conexão foi interrompida. Tente novamente para confirmar o registro.'); }
     finally { if (mounted.current && version === accountVersion.current) { locked.current = false; setBusy(false); } }
@@ -88,7 +92,10 @@ export default function SupportTickets({ admin = false }: { admin?: boolean }) {
       const { data, error: failure } = await supabase.rpc('respond_support_ticket', { p_id: ticket.id, p_response: responses[ticket.id] ?? ticket.response ?? '', p_status: status });
       if (!mounted.current || version !== accountVersion.current) return;
       if (failure || !data) { setError('Não foi possível salvar a resposta. Confira o texto e sua autorização.'); return; }
-      setNotice('Resposta salva. O aviso ao cliente foi registrado para envio.'); await load();
+      setNotice('Resposta salva. Conferindo os avisos para o cliente e a loja…');
+      const delivery = await notifyContact('support', data);
+      if (!mounted.current || version !== accountVersion.current) return;
+      setNotice(`Resposta salva. ${delivery}`); await load();
     } catch { if (mounted.current && version === accountVersion.current) setError('A conexão foi interrompida. Atualize antes de responder novamente.'); }
     finally { if (mounted.current && version === accountVersion.current) { locked.current = false; setBusy(false); } }
   };

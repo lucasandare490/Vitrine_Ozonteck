@@ -41,7 +41,7 @@ test('admin bell highlights a recent purchase change without an approved order o
   });
   const finish = async (offset, createdAt) => {
     await flushAsync();
-    for (const query of db.reads.slice(offset, offset + 3)) {
+    for (const query of db.reads.slice(offset, offset + 6)) {
       query.done(query.table === 'pedido_alteracoes'
         ? { data: [{ created_at: createdAt }], count: 5, error: null }
         : { data: [], count: 0, error: null });
@@ -53,7 +53,7 @@ test('admin bell highlights a recent purchase change without an approved order o
   await finish(0, new Date(Date.now() - 2 * 86400000).toISOString());
   assert.equal(indicator(), 0, 'Old purchases remain in history without triggering the bell');
   harness.poll();
-  await finish(3, new Date().toISOString());
+  await finish(6, new Date().toISOString());
   assert.equal(indicator(), 1, 'A new change triggers the bell by itself');
   harness.unmount();
 });

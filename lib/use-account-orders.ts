@@ -26,7 +26,7 @@ export function useAccountOrders(latestOnly = false) {
       }
       let query = supabase.from('pedidos')
         .select('id, status, status_pagamento, retirada_pronta_em, valor_total, itens, endereco_entrega, created_at')
-        .eq('user_id', session.user.id).order('created_at', { ascending: false });
+        .eq('user_id', session.user.id).order('created_at', { ascending: false }).order('id', { ascending: false });
       if (latestOnly) query = query.limit(1);
       const { data, error: queryError } = await query;
       if (version !== generation.current) return;

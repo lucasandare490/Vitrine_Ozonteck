@@ -1,10 +1,9 @@
 'use client';
 import AppDialog from '@/components/AppDialog';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { supabase } from '@/lib/supabase';
 import { ShoppingBag, Search, Filter, Loader2, AlertCircle, Eye, Package, Truck, CheckCircle, MapPin, User, Star, MessageCircle, AlertTriangle, ArrowUpDown } from 'lucide-react';
-import toast from 'react-hot-toast';
 import ProductReviewModeration from '@/components/ProductReviewModeration';
 import StoreReviewModeration from '@/components/StoreReviewModeration';
 import AdminOrderContact from '@/components/AdminOrderContact';
@@ -45,6 +44,8 @@ export default function AuditoriaPedidos() {
   const [pedidos, setPedidos] = useState<AuditOrder[]>([]);
   const [avaliacoes, setAvaliacoes] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const readState = useRef({ active: false, version: 0 });
 
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('Todos');
@@ -53,33 +54,31 @@ export default function AuditoriaPedidos() {
   const [pedidoSelecionado, setPedidoSelecionado] = useState<SelectedAuditOrder | null>(null);
   const selectedReview = pedidoSelecionado?.avaliacao;
 
-  const fetchData = async () => {
-
-    const { data: pedidosData, error: pedidosError } = await loadAllRows((from, to) => supabase
-      .from('pedidos')
-      .select('id, status, status_pagamento, valor_total, itens, endereco_entrega, created_at')
-      .order('created_at', { ascending: false }).order('id').range(from, to));
-    const { data: avaliacoesData, error: avaliacoesError } = await loadAllRows((from, to) => supabase
-      .from('avaliacoes')
-      .select('id, pedido_id, nome_cliente, nota, comentario, created_at')
-      .order('created_at', { ascending: false }).order('id').range(from, to));
-
-    if (pedidosError || avaliacoesError) {
-      toast.error(`Erro ao carregar dados.`);
-    } else {
-      setPedidos(pedidosData || []);
-      setAvaliacoes(avaliacoesData || []);
-    }
-    setLoading(false);
+  const fetchData = async (background = false) => {
+    const state = readState.current; const version = ++state.version;
+    if (!background) setLoading(true);
+    try {
+      const [orders, reviews] = await Promise.all([
+        loadAllRows((from,to) => supabase.from('pedidos').select('id,status,status_pagamento,valor_total,itens,endereco_entrega,created_at').order('created_at',{ascending:false}).order('id').range(from,to)),
+        loadAllRows((from,to) => supabase.from('avaliacoes').select('id,pedido_id,nome_cliente,nota,comentario,created_at').order('created_at',{ascending:false}).order('id').range(from,to)),
+      ]);
+      if (!state.active || version !== state.version) return;
+      if (orders.error || reviews.error) throw new Error();
+      setPedidos(orders.data || []); setAvaliacoes(reviews.data || []); setLoadError('');
+    } catch {
+      if (state.active && version === state.version) setLoadError('Não foi possível atualizar a auditoria. Confira a conexão e tente novamente.');
+    } finally { if (state.active && version === state.version) setLoading(false); }
   };
 
   useEffect(() => {
+    const state = readState.current;
+    state.active = true;
     const orderId = new URLSearchParams(window.location.search).get('pedido');
     const timer = window.setTimeout(() => { if (orderId) setSearchTerm(orderId); void fetchData(); }, 0);
-    const refresh = () => { if (document.visibilityState === 'visible') void fetchData(); };
+    const refresh = () => { if (document.visibilityState === 'visible') void fetchData(true); };
     const interval = window.setInterval(refresh, 30000);
     window.addEventListener('focus', refresh);
-    return () => { window.clearTimeout(timer); window.clearInterval(interval); window.removeEventListener('focus', refresh); };
+    return () => { state.active = false; state.version++; window.clearTimeout(timer); window.clearInterval(interval); window.removeEventListener('focus', refresh); };
   }, []);
 
   // OTIMIZAÇÃO: Filtro pesado envelopado em useMemo para não travar a UI enquanto o usuário digita na barra de busca
@@ -152,9 +151,7 @@ export default function AuditoriaPedidos() {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
-      <AdminOrderSummary orders={pedidos} ready={!loading} />
-      <AdminOrderChanges />
-
+      {loadError && <div role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950"><p>{loadError}</p><button type="button" disabled={loading} onClick={() => void fetchData()} className="mt-3 min-h-11 rounded-xl bg-amber-900 px-4 font-bold text-white">Conferir novamente</button></div>}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#171717] p-6 rounded-2xl border border-slate-200 dark:border-[#2D2D2D] shadow-sm dark:shadow-none transition-colors">
         <div>
           <h1 className="text-2xl font-black tracking-tighter text-slate-900 dark:text-[#F0F0F0] flex items-center gap-2">
@@ -164,8 +161,8 @@ export default function AuditoriaPedidos() {
         </div>
       </div>
 
-      <ProductReviewModeration />
-      <StoreReviewModeration />
+      <AdminOrderSummary orders={pedidos} ready={!loading && !loadError} />
+      <AdminOrderChanges />
 
       <div className="bg-white dark:bg-[#171717] border border-slate-200 dark:border-[#2D2D2D] rounded-2xl flex flex-col shadow-sm dark:shadow-none overflow-hidden transition-colors">
 
@@ -176,8 +173,8 @@ export default function AuditoriaPedidos() {
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Pesquisar por nome do cliente ou ID..."
-              className="pl-10 pr-4 py-2 text-sm font-medium border border-slate-200 dark:border-[#2D2D2D] rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F0F0F0] w-full transition-all placeholder:text-slate-400 dark:placeholder:text-[#A1A1AA]"
+              placeholder="Nome do cliente ou código do pedido"
+              className="min-h-11 pl-10 pr-4 py-2 text-sm font-medium border border-slate-200 dark:border-[#2D2D2D] rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F0F0F0] w-full transition-all placeholder:text-slate-400 dark:placeholder:text-[#A1A1AA]"
             />
           </div>
 
@@ -225,7 +222,8 @@ export default function AuditoriaPedidos() {
           ) : pedidosFiltrados.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-64 text-center px-4">
               <AlertCircle size={32} className="text-slate-300 dark:text-[#2D2D2D] mb-4" />
-              <p className="text-sm font-bold text-slate-400 dark:text-[#A1A1AA] uppercase tracking-widest">Nenhum registo encontrado.</p>
+              <p className="text-base font-semibold text-slate-700 dark:text-[#E5E5E5]">Nenhum pedido neste filtro.</p>
+              <p className="mt-2 max-w-md text-sm text-slate-500">Tente outro nome ou consulte “Todo o histórico” para ver também compras não confirmadas.</p>
             </div>
           ) : (
             <table role="table" className="admin-table w-full text-left text-sm whitespace-nowrap">
@@ -285,8 +283,8 @@ export default function AuditoriaPedidos() {
                         )}
                       </td>
                       <td data-label="Detalhes" role="cell" className="px-6 py-4 text-right">
-                        <button onClick={() => setPedidoSelecionado({ ...pedido, avaliacao: avaliacaoDoPedido })} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#333333] hover:bg-teal-600 dark:hover:bg-teal-500 hover:text-white dark:hover:text-white text-slate-700 dark:text-[#F0F0F0] transition-colors text-[10px] font-bold uppercase tracking-widest cursor-pointer">
-                          <Eye size={12} /> Ver Resumo
+                        <button type="button" onClick={() => setPedidoSelecionado({ ...pedido, avaliacao: avaliacaoDoPedido })} className="inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-xl bg-teal-50 dark:bg-[#333333] hover:bg-teal-700 dark:hover:bg-teal-500 hover:text-white dark:hover:text-white text-teal-800 dark:text-[#F0F0F0] transition-colors text-sm font-semibold cursor-pointer">
+                          <Eye size={17} /> Ver pedido
                         </button>
                       </td>
                     </tr>
@@ -297,6 +295,13 @@ export default function AuditoriaPedidos() {
           )}
         </div>
       </div>
+
+      <details className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-900">
+        <summary className="min-h-11 cursor-pointer text-base font-bold">Avaliações de produtos e da loja</summary>
+        <p className="my-3 text-sm text-slate-500">Confira as avaliações recebidas e as opções de moderação.</p>
+        <ProductReviewModeration />
+        <StoreReviewModeration />
+      </details>
 
       {pedidoSelecionado && (
         <AppDialog title="Detalhes do pedido" onClose={() => setPedidoSelecionado(null)} busy={false}>

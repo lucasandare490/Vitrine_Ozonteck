@@ -1,10 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { supabase } from '@/lib/supabase';
 import { Monitor, ShieldCheck } from 'lucide-react';
 import { encodeAuthenticatorQr } from '@/lib/authenticator-qr';
+import { accountDeviceLabel } from '@/lib/account-device';
 import { signOutWithCart } from '@/lib/cart-session';
 
 const button = 'min-h-11 rounded-lg bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:opacity-50';
@@ -12,6 +13,7 @@ type Factor = { id: string; friendly_name?: string };
 type Enrollment = { id: string; qr: string; secret: string };
 
 export default function AccountSecurity() {
+  const actionLocked = useRef(false);
   const [factors, setFactors] = useState<Factor[]>([]);
   const [enrollment, setEnrollment] = useState<Enrollment | null>(null);
   const [removing, setRemoving] = useState<string | null>(null);
@@ -40,21 +42,19 @@ export default function AccountSecurity() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      const ua = navigator.userAgent;
-      const platform = /Android/i.test(ua) ? 'Android' : /iPhone|iPad/i.test(ua) ? 'iPhone/iPad' : /Windows/i.test(ua) ? 'Windows' : /Macintosh/i.test(ua) ? 'macOS' : 'este dispositivo';
-      const browser = /Edg\//.test(ua) ? 'Microsoft Edge' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome ou navegador compatível' : /Safari\//.test(ua) ? 'Safari' : 'Navegador';
-      setDevice(`${browser} • ${platform}`);
+      setDevice(accountDeviceLabel(navigator.userAgent));
       void load();
     }, 0);
     return () => clearTimeout(timer);
   }, [load]);
 
   async function run(action: () => Promise<void>) {
-    if (busy) return;
+    if (actionLocked.current) return;
+    actionLocked.current = true;
     setBusy(true); setError(''); setMessage('');
     try { await action(); }
     catch { setError('Não foi possível concluir. Confira o código, se solicitado, e tente novamente.'); }
-    finally { setBusy(false); }
+    finally { actionLocked.current = false; setBusy(false); }
   }
 
   return <div className="space-y-6">

@@ -26,7 +26,7 @@ async function mount(admin = false) {
     },
     rpc(name, args) { return new Promise(done => requests.push({ name, args, done })); },
   };
-  const harness = createComponentHarness('components/SupportTickets.tsx', { supabase: client, imports: { './Pagination': paginationModule } });
+  const harness = createComponentHarness('components/SupportTickets.tsx', { supabase: client, imports: { './Pagination': paginationModule, '@/lib/contact-notification': { notifyContact: async () => 'Avisos aguardando envio.' } } });
   const render = () => harness.render({ admin });
   render(); harness.flushTimeouts(); await flushAsync();
   return {
