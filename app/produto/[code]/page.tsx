@@ -62,7 +62,7 @@ export default async function ProductPage({ params }: Props) {
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
         <div className="min-w-0 w-full sm:flex-1">
           <span className="inline-flex rounded-full border border-teal-800/10 bg-teal-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-800">{product.category}</span>
-          <h1 id="product-title" className="mt-3 break-words text-[1.8rem] font-extrabold leading-tight tracking-tight text-teal-950 sm:text-4xl">{product.name}</h1>
+          <h1 id="product-title" className="mt-3 break-words text-[1.8rem] font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">{product.name}</h1>
           <p className="mt-2 break-all text-xs text-slate-500">OZONTECK · Código: {product.code}</p>
         </div>
         {!isTestProduct(product) && <a href="#reviews-title" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-600 hover:border-teal-300 hover:text-teal-800"><Star size={15} aria-hidden="true" />Ver avaliações<ArrowUpRight size={14} aria-hidden="true" /></a>}

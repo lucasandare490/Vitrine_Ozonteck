@@ -7,10 +7,12 @@ import type { Product } from '@/lib/data';
 import { formatPrice } from '@/lib/products';
 import { useCartStore } from '@/store/useCartStore';
 import { useProductPrice, StorePrice } from '@/components/StorePricing';
+import { benefitPrice } from '@/lib/benefit-price';
 
 export default function ProductActions({ product: original }: { product: Product }) {
   const pricing = useProductPrice(original.code, original.price);
   const product = { ...original, price: pricing.price };
+  const offer = benefitPrice(original.price, pricing.price, pricing.enabled, pricing.ready);
   const mounted = useSyncExternalStore(() => () => undefined, () => true, () => false);
   const count = useCartStore((state) => state.items.find((item) => item.id === product.id)?.quantity || 0);
   const [quantity, setQuantity] = useState(1);
@@ -55,7 +57,7 @@ export default function ProductActions({ product: original }: { product: Product
     </div>
     <p role="status" className="empty:hidden rounded-xl bg-teal-50 px-3 py-2 text-sm text-teal-900">{message}</p>
     <div className="product-mobile-action" aria-label="Adicionar este produto ao carrinho">
-      <div><span className="text-xs text-slate-600">{selected} {selected === 1 ? 'unidade' : 'unidades'}</span><strong className="block text-lg text-teal-950">{pricing.ready ? formatPrice(product.price * selected) : 'Consultando…'}</strong></div>
+      <div><span className="text-xs text-slate-600">{selected} {selected === 1 ? 'unidade' : 'unidades'}</span><strong className={`block text-lg ${offer.discounted ? 'text-emerald-700' : 'text-slate-900'}`}>{pricing.ready ? formatPrice(product.price * selected) : 'Consultando…'}</strong></div>
       <button type="button" disabled={!mounted || limit === 0 || !pricing.ready} onClick={add}><ShoppingBag size={20} aria-hidden="true" />{limit === 0 ? 'Indisponível' : 'Adicionar'}</button>
     </div>
     <p className="flex items-start gap-2 text-xs leading-relaxed text-slate-500"><ShieldCheck size={16} className="mt-0.5 shrink-0 text-teal-700" aria-hidden="true" />Pagamento processado pelo Mercado Pago. Os dados completos do cartão não ficam armazenados na loja.</p>

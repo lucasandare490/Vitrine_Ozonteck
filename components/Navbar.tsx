@@ -200,7 +200,7 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
   return (
     <>
       <header className="hidden md:block w-full bg-gradient-to-r from-teal-950 to-teal-900 border-b border-teal-800 sticky top-0 z-50 transition-all shadow-md">
-        <nav className="w-full flex flex-wrap items-center justify-between px-3 sm:px-4 lg:px-6 py-2 md:py-3 min-h-16 md:min-h-20 gap-2 lg:gap-5">
+        <nav className="w-full grid grid-cols-[auto_minmax(0,1fr)] items-center px-3 sm:px-4 lg:px-6 py-2 md:py-3 min-h-16 md:min-h-20 gap-x-5 gap-y-3 min-[1920px]:grid-cols-[auto_minmax(18rem,1fr)_auto]">
           
           <div className="flex flex-col sm:flex-row sm:items-center sm:gap-4 shrink-0">
             <button onClick={() => router.push('/')} className="text-lg sm:text-xl lg:text-2xl font-black tracking-tighter text-white flex items-center gap-1.5 hover:opacity-80 transition-opacity cursor-pointer">
@@ -217,7 +217,7 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
             </span>
           </div>
 
-          <div className="order-last w-full min-w-0 md:order-none md:w-auto md:flex-1 md:max-w-2xl">
+          <div className="col-span-2 row-start-2 w-full min-w-0 min-[1920px]:col-span-1 min-[1920px]:col-start-2 min-[1920px]:row-start-1">
             <form onSubmit={handleSearchSubmit} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setSearchOpen(false); }} onKeyDown={e => { if (e.key === 'Escape') setSearchOpen(false); }} className="relative w-full group">
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                 <Search size={18} className="text-slate-400 group-focus-within:text-teal-600 transition-colors" />
@@ -239,7 +239,7 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
             </form>
           </div>
           
-          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+          <div className="col-start-2 row-start-1 flex min-w-0 items-center justify-end gap-1 sm:gap-3 min-[1920px]:col-start-3">
             
             <Link href="/sobre_cliente" className="text-[10px] sm:text-xs lg:text-[12px] font-bold text-teal-100 hover:text-white transition-colors hidden xl:flex items-center gap-1.5 border-r border-teal-800 pr-4 lg:pr-6">
               <Info size={14} /> Nossa História

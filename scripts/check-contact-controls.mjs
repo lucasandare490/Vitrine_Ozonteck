@@ -1,7 +1,38 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createComponentHarness, elements, flushAsync } from './component-test-harness.mjs';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { runInNewContext } from 'node:vm';
+import ts from 'typescript';
 const text=tree=>typeof tree==='string'?tree:Array.isArray(tree)?tree.map(text).join(' '):tree&&typeof tree==='object'?text(tree.props?.children):'';
+const nodeRequire=createRequire(import.meta.url);
+function pricePresentation(state) {
+  const load=(path,imports)=>{
+    const exports={};
+    const code=ts.transpileModule(readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
+    runInNewContext(code,{exports,require:name=>name==='react/jsx-runtime'?nodeRequire(name):imports[name]});
+    return exports;
+  };
+  const benefit=load('lib/benefit-price.ts',{});
+  const prices=load('components/StorePricing.tsx',{
+    react:{createContext:()=>({}),useContext:()=>state},'@/lib/supabase':{},
+    '@/lib/products':{formatPrice:value=>`R$ ${value.toFixed(2)}`},'@/lib/benefit-price':benefit,
+  });
+  return prices.StorePrice({code:'QA',price:100});
+}
+for(const enabled of [false,true])test(`price presentation: ${enabled?'active benefit with equal price':'benefit off'} keeps common price black without a false discount`,()=>{
+  const tree=pricePresentation({prices:{QA:100},enabled,ready:true,error:false});
+  assert.equal(elements(tree,'s').length,0);assert.match(text(tree),/R\$ 100.00/);
+  assert.ok(elements(tree,'span').some(n=>text(n)==='R$ 100.00'&&n.props.className==='text-slate-900'));
+  assert.doesNotMatch(text(tree),/%|benefício aplicado/);
+});
+test('price presentation: a real enabled benefit strikes the common price above the green reduced price with its percentage',()=>{
+  const tree=pricePresentation({prices:{QA:50},enabled:true,ready:true,error:false});
+  assert.match(text(elements(tree,'s')[0]),/R\$ 100.00/);assert.match(text(tree),/−50%/);
+  const discounted=elements(tree,'span').find(n=>text(n)==='R$ 50.00');assert.match(discounted.props.className,/text-emerald-700/);
+  assert.ok(elements(tree,'s').length===1);
+});
 function security(){
   const requests=[],local=[];let finish;
   const harness=createComponentHarness('components/AccountSecurity.tsx',{
