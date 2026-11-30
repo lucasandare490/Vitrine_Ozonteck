@@ -11,7 +11,7 @@ import { serializeA11yPreferences, useAccessibilityStore } from '@/store/useAcce
 import { needsSecondFactor } from '@/lib/mfa';
 import { syncCartForUser } from '@/lib/cart-session';
 import { getPasswordValidationError } from '@/lib/auth';
-import { safeLoginReturn } from '@/lib/login-return';
+import { rememberOAuthReturn, consumeLoginReturn, supportsOAuthCallbackHost } from '@/lib/login-return';
 
 const OAUTH_PROVIDER_ENABLED = {
   google: process.env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED !== 'false',
@@ -21,6 +21,10 @@ const OAUTH_PROVIDER_ENABLED = {
 
 const subscribeToClientMount = () => () => undefined;
 
+function loginReturnStorage() {
+  try { return window.sessionStorage; } catch { return null; }
+}
+
 function getErrorMessage(error: unknown) {
   return error instanceof Error ? error.message : 'Não foi possível concluir a operação.';
 }
@@ -29,6 +33,7 @@ export default function Login() {
   const router = useRouter();
   
   const isMounted = useSyncExternalStore(subscribeToClientMount, () => true, () => false);
+  const unsupportedOAuthHost = isMounted && !supportsOAuthCallbackHost(window.location.origin);
   const [isLogin, setIsLogin] = useState(true);
   const [isRecovery, setIsRecovery] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -52,8 +57,10 @@ export default function Login() {
   // LÓGICA DE SESSÃO E CRIAÇÃO VIA OAUTH COM FOTO
   // ==========================================
   useEffect(() => {
+    let active = true;
     const verifySession = async () => {
       const { data: { session } } = await supabase.auth.getSession();
+      if (!active) return;
       
       if (session && !window.location.hash.includes('type=recovery')) {
         if (await needsSecondFactor()) return;
@@ -105,8 +112,9 @@ export default function Login() {
         }
 
         await syncCartForUser(session.user.id);
+        if (!active) return;
         const hasSavedCart = useCartStore.getState().items.length > 0;
-        const returnTo = safeLoginReturn(window.location.search);
+        const returnTo = consumeLoginReturn(loginReturnStorage(), window.location.search);
         if (returnTo) {
           router.push(returnTo);
         } else if (profile?.role === 'admin') {
@@ -128,10 +136,14 @@ export default function Login() {
       }
     });
 
-    return () => subscription.unsubscribe();
+    return () => { active = false; subscription.unsubscribe(); };
   }, [router]);
 
   const handleOAuthLogin = async (provider: 'google' | 'facebook' | 'azure') => {
+    if (!supportsOAuthCallbackHost(window.location.origin)) {
+      setErrorMsg('Nesta prévia da rede local, entre com e-mail e senha. O login social precisa de um endereço de site autorizado.');
+      return;
+    }
     if (!OAUTH_PROVIDER_ENABLED[provider]) {
       setErrorMsg('Este provedor está temporariamente indisponível. Use outra forma de acesso.');
       return;
@@ -139,14 +151,16 @@ export default function Login() {
     setOauthLoading(provider);
     setErrorMsg('');
     try {
+      rememberOAuthReturn(loginReturnStorage(), window.location.search);
       const { error } = await supabase.auth.signInWithOAuth({
         provider: provider,
         options: {
-          redirectTo: `${window.location.origin}/login${safeLoginReturn(window.location.search) ? `?redirect=${encodeURIComponent(safeLoginReturn(window.location.search)!)}` : ''}`,
+          redirectTo: `${window.location.origin}/login`,
         }
       });
       if (error) throw error;
     } catch (error: unknown) {
+      rememberOAuthReturn(loginReturnStorage(), '');
       setErrorMsg(getErrorMessage(error));
       setOauthLoading(null);
     }
@@ -220,7 +234,7 @@ export default function Login() {
         setSuccessMsg('Acesso confirmado! Redirecionando...');
         
         const hasSavedCart = useCartStore.getState().items.length > 0;
-        const returnTo = safeLoginReturn(window.location.search);
+        const returnTo = consumeLoginReturn(loginReturnStorage(), window.location.search);
         if (returnTo) {
           router.push(returnTo);
         } else if (profile?.role === 'admin') {
@@ -263,7 +277,7 @@ export default function Login() {
         setSuccessMsg('Conta criada com sucesso! Redirecionando...');
         
         setTimeout(() => {
-          const returnTo = safeLoginReturn(window.location.search);
+          const returnTo = consumeLoginReturn(loginReturnStorage(), window.location.search);
           if (returnTo) {
             router.push(returnTo);
           } else if (useCartStore.getState().items.length > 0) {
@@ -409,11 +423,17 @@ export default function Login() {
             )}
 
             {/* BOTÕES DE LOGIN SOCIAL INTEGRADOS AO LAYOUT ORIGINAL */}
+            {unsupportedOAuthHost && (
+              <p role="note" className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-relaxed text-amber-950">
+                Você está na prévia da rede local. Entre com e-mail e senha para continuar aqui.
+                O login pelas redes sociais e os links de confirmação ou recuperação da prévia precisam de um endereço de site autorizado; use a prévia do computador para esses recursos.
+              </p>
+            )}
             {!isRecovery && (
               <div className="flex flex-col gap-3 mb-6">
                 <button 
                   onClick={() => handleOAuthLogin('google')}
-                  disabled={!!oauthLoading || !OAUTH_PROVIDER_ENABLED.google}
+                  disabled={!isMounted || unsupportedOAuthHost || !!oauthLoading || !OAUTH_PROVIDER_ENABLED.google}
                   title={OAUTH_PROVIDER_ENABLED.google ? 'Entrar com Google' : 'Google ainda não configurado'}
                   className="w-full flex items-center justify-center gap-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold py-3 px-4 rounded-xl transition-all shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
                 >
@@ -431,7 +451,7 @@ export default function Login() {
                 <div className="grid grid-cols-2 gap-3">
                   <button 
                     onClick={() => handleOAuthLogin('facebook')}
-                    disabled={!!oauthLoading || !OAUTH_PROVIDER_ENABLED.facebook}
+                    disabled={!isMounted || unsupportedOAuthHost || !!oauthLoading || !OAUTH_PROVIDER_ENABLED.facebook}
                     title={OAUTH_PROVIDER_ENABLED.facebook ? 'Entrar com Facebook' : 'Facebook ainda não configurado'}
                     className="flex items-center justify-center gap-2 bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold py-3 px-4 rounded-xl transition-all shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
                   >
@@ -444,7 +464,7 @@ export default function Login() {
                   </button>
                   <button 
                     onClick={() => handleOAuthLogin('azure')}
-                    disabled={!!oauthLoading || !OAUTH_PROVIDER_ENABLED.azure}
+                    disabled={!isMounted || unsupportedOAuthHost || !!oauthLoading || !OAUTH_PROVIDER_ENABLED.azure}
                     title={OAUTH_PROVIDER_ENABLED.azure ? 'Entrar com Microsoft' : 'Microsoft ainda não configurado'}
                     className="flex items-center justify-center gap-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold py-3 px-4 rounded-xl transition-all shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
                   >
