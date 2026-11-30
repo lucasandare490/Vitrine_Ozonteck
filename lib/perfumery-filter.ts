@@ -9,7 +9,7 @@ const volumes: Record<string, Exclude<PerfumeryVolume, 'all'>> = Object.fromEntr
     'MAD', 'SCAN', 'DOCU', 'AVEN', 'SOUL', 'SUPREMO', 'AALI',
     'SUBLI', 'RHINO', 'OUD', 'LABOOM'].map(code => [`PERF-${code}`, '17' as const]),
   ...['OUD', 'AALIYAH', 'RHINO', 'SUBLIME', 'SCAN', 'VIDA', 'SOB',
-    'SENT', 'PRES', 'MAXBOSS', 'VG', 'CIND', 'MADAME', 'SPEED']
+    'SENT', 'PRES', 'MAXBOSS', 'VG', 'CIND', 'MADAME', 'SPEED', 'SUPREMO']
     .map(code => [`P100-${code}`, '100' as const]),
 ]);
 

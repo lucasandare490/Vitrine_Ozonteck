@@ -1,12 +1,12 @@
 {
-  "status": "aguardando_identificacao_do_fabricante_e_verificacao_regulatoria",
-  "publish": false,
-  "proposedInternalCode": "NUT-VISARIS",
+  "status": "cadastrado_2026_11_30",
+  "publish": true,
+  "internalCode": "NUT-VISARIS",
   "name": "Visaris",
   "category": "Nutracêuticos",
   "image": "/produtos/visaris-590mg.webp",
   "presentation": "Frasco com 60 cápsulas de 590 mg.",
-  "description": "Visaris é um suplemento alimentar da Ozonteck em frasco com 60 cápsulas de 590 mg. Os materiais de apresentação destacam astaxantina, luteína e zeaxantina. A composição integral e as instruções dependem do verso do rótulo.",
+  "description": "Visaris é um suplemento alimentar em cápsulas da Ozonteck, com vitamina A, astaxantina, luteína e zeaxantina. Frasco com 60 cápsulas de 590 mg; 30 porções de duas cápsulas. Composição, uso, informação nutricional, conservação e advertências foram transcritos das fotos do frasco fornecidas em 30/11/2026.",
   "highlightedComponents": [
     "Astaxantina",
     "Luteína",
@@ -22,7 +22,7 @@
   "ean": "7898760211513",
   "source": "Imagem e confirmação encaminhadas pelo responsável, complementadas por leitura do catálogo oficial e da loja de Recife autenticada em 27/11/2026.",
   "priceDecision": "Em 27/11/2026, Lucas autorizou usar R$ 89,95 também como preço ao cliente somente para o Visaris. Os demais produtos conservam os preços atuais.",
-  "researchDate": "2026-11-27",
+  "researchDate": "2026-11-30",
   "researchSources": [
     "https://grupoozonteck.com/produtos-lista/suplementos-alimentares",
     "https://grupoozonteck.lojavirtualnuvem.com.br/produtos/visaris-cuidado-dos-olhos-1a7vy/",
@@ -30,13 +30,11 @@
     "https://multinivelnews.com.br/justica-federal-suspende-resolucoes-da-anvisa-apos-questionamento-sobre-processo-de-revisao/",
     "https://office.grupoozonteck.com/catalog",
     "https://office.grupoozonteck.com/customer-store/product/651/show",
-    "https://new-cdn-ozonteck.s3.amazonaws.com/products/a660157a-57bc-430c-9e23-c2cecc64cc9e.webp"
+    "https://new-cdn-ozonteck.s3.amazonaws.com/products/a660157a-57bc-430c-9e23-c2cecc64cc9e.webp",
+    "https://consultas.anvisa.gov.br/#/alimentos/25351197161202603/"
   ],
-  "researchLimit": "O escritório oficial apresenta Visaris e confirma código/EAN, dimensões, peso logístico e dois contextos de preço. A ficha contém somente uma breve descrição e a frente do frasco. Não identifica comprovadamente o fabricante do lote, o verso completo nem resolve a situação regulatória atual. O CNPJ institucional no rodapé não substitui o fabricante impresso no produto. O comunicado da Anvisa e a notícia judicial posterior não permitem concluir, isoladamente, liberação ou proibição vigente de toda a marca.",
-  "missing": [
-    "Fabricante e CNPJ no verso do frasco e documentação atual aplicável à oferta.",
-    "Ingredientes integrais, alergênicos, instruções e advertências do verso do rótulo."
-  ],
+  "researchLimit": "Cadastro concluído com o rótulo fotografado e a notificação ativa conferida. A consulta é vinculada ao número e fabricante do frasco; não é certificação de um lote ou alegação de cura. As fotos pessoais são preservadas como evidência local, não como imagens comerciais.",
+  "missing": [],
   "dimensionsCm": {
     "width": 5,
     "height": 11,
@@ -75,5 +73,66 @@
     "retrievedOn": "2026-11-27",
     "sha256": "f59cb10be774f96f4f0e416354bd67e866b3d0ff924286999a1f4b08cbcd6c6f",
     "note": "Arquivo oficial preservado sem edição; imagem anterior de divulgação mantida separadamente, sem ser usada como principal no rascunho."
-  }
+  },
+  "previousStatus": "aguardando_identificacao_do_fabricante_e_verificacao_regulatoria",
+  "manufacturer": {
+    "name": "O3TECK Indústria de Nutracêuticos e Suplementos Alimentares Ltda",
+    "cnpj": "55.172.192/0001-05"
+  },
+  "notification": {
+    "process": "25351.197161/2026-03",
+    "number": "25351197161202603",
+    "status": "Ativo",
+    "type": "Notificado",
+    "date": "04/11/2026",
+    "expires": "12/2029",
+    "checkedOn": "2026-11-30",
+    "databaseUpdatedAt": "29/11/2026 23:00:00",
+    "brands": [
+      "Ozonteck",
+      "Keslife",
+      "O3teck"
+    ],
+    "url": "https://consultas.anvisa.gov.br/#/alimentos/25351197161202603/"
+  },
+  "ingredients": "Ésteres de astaxantina de Haematococcus pluvialis, luteína da flor de Tagetes erecta, zeaxantina, acetato de retinol e antiumectantes talco e estearato de magnésio. Cápsula: gelatina e água purificada.",
+  "nutrition": {
+    "servingsPerBottle": 30,
+    "serving": "1,18 g (2 cápsulas)",
+    "vitaminAMicrograms": 800,
+    "vitaminADVPercent": 100,
+    "astaxanthinMg": 4,
+    "luteinMg": 10,
+    "zeaxanthinMg": 2
+  },
+  "usage": [
+    "2 cápsulas por dia",
+    "Adultos a partir de 19 anos"
+  ],
+  "warnings": [
+    "Este produto não é um medicamento",
+    "Não deve ser consumido por gestantes, lactantes e crianças",
+    "Não exceder a recomendação diária indicada na embalagem",
+    "Manter fora do alcance de crianças"
+  ],
+  "labelEvidence": [
+    {
+      "name": "frente",
+      "sha256": "ccd8bd49d8e15781420fc0e1affa564effd68cf93b6523c847973ccca0d4ef9e",
+      "receivedOn": "2026-11-30",
+      "localEvidence": "tmp/november-products/rotulos/visaris-frente.png"
+    },
+    {
+      "name": "fabricante",
+      "sha256": "18f03a8d2a72e8fa6570e3e114bfe465546af8a20bd083d7b908d12146df4a21",
+      "receivedOn": "2026-11-30",
+      "localEvidence": "tmp/november-products/rotulos/visaris-fabricante.png"
+    },
+    {
+      "name": "composicao",
+      "sha256": "dcdb18eb70d8a76b96627e550c986dd461d53098c7da06171d4daed667283040",
+      "receivedOn": "2026-11-30",
+      "localEvidence": "tmp/november-products/rotulos/visaris-composicao.png"
+    }
+  ]
 }

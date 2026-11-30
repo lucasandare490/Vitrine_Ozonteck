@@ -4,10 +4,10 @@ import { productResearch } from '../lib/product-research.ts';
 import { retiredProductCodes } from '../lib/catalog-availability.ts';
 import { getPublicProductContent, getPublicProductDescription, getPublicProductSpecifications } from '../lib/product-public-content.ts';
 
-test('all 107 retained catalog entries have clean public content without mutating research', () => {
+test('all 115 retained catalog entries have clean public content without mutating research', () => {
   const before = JSON.stringify(productResearch);
   const active = Object.keys(productResearch).filter(code => !retiredProductCodes.some(retired => retired === code));
-  assert.equal(active.length, 107);
+  assert.equal(active.length, 115);
   for (const code of active) {
     const content = getPublicProductContent(code);
     assert.ok(content, code);

@@ -1,4 +1,5 @@
 import { registrationProducts } from './product-registration.ts';
+import { novemberLaunchProducts } from './product-november-launch.ts';
 // Exact identifiers transcribed from the owner's official catalog, 2026-09-28.
 // Database codes remain the keys; internal whitespace in official codes is intentional.
 const entries: [string, string, string][] = [
@@ -116,6 +117,7 @@ export const productOfficialCodes: Record<string, { codigoOriginal: string; ean:
   Object.fromEntries([
     ...entries.map(([code, codigoOriginal, ean]) => [code, { codigoOriginal, ean }]),
     ...registrationProducts.map(({ code, codigoOriginal, ean }) => [code, { codigoOriginal, ean }]),
+    ...novemberLaunchProducts.map(({ code, officialCode, ean }) => [code, { codigoOriginal: officialCode, ean }]),
   ]);
 
 export function isValidEan13(value: string): boolean {

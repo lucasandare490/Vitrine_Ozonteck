@@ -3,6 +3,7 @@ import { isRetiredProduct } from './catalog-availability.ts';
 import { perfumePairs } from './product-content-second-review.ts';
 import { getProductSpecifications, type Specification } from './product-specs.ts';
 import documentPhysicalSpecs from './product-document-physical-specs.json' with { type: 'json' };
+import { novemberPublicContent } from './product-november-launch.ts';
 
 export type PublicProductContent = Pick<Research, 'summary' | 'sections' | 'line'>;
 type Section = NonNullable<Research['sections']>[number];
@@ -335,7 +336,7 @@ for (const [code, specs] of Object.entries(documentPhysicalSpecs)) {
 
 export function getPublicProductContent(code: string): PublicProductContent | undefined {
   if (isRetiredProduct({ code, category: '' })) return undefined;
-  return reviewed[code];
+  return reviewed[code] || novemberPublicContent[code];
 }
 
 export function getPublicProductDescription(code: string, storedDescription?: string): string | undefined {

@@ -1,7 +1,8 @@
 {
   "date": "2026-11-27",
-  "status": "identificados_na_fonte_oficial_nao_importados",
-  "reason": "Conferência solicitada pelo usuário. As apresentações novas, além do Visaris já aprovado, aguardam confirmação de comercialização e tabela. Em 28/11/2026 foi reafirmada a quantidade provisória autorizada 9999, sem contagem física como condição de lançamento e sem anunciar 9999 unidades físicas ao consumidor.",
+  "status": "cadastrados_no_banco_em_2026_11_30",
+  "reason": "Os oito produtos foram cadastrados em 30/11/2026 por autorização de Lucas, com quantidade 9999. Fotos oficiais e conteúdo confirmado estão disponíveis; informações ainda ausentes de composição dos cosméticos permanecem somente como observação de pesquisa, sem impedir os cadastros.",
+  "previousReason": "Conferência de 27/11 identificou as oito apresentações e aguardava confirmação comercial e complemento do rótulo do Visaris. A quantidade 9999 já estava autorizada.",
   "products": [
     {
       "officialCode": "47323",
@@ -14,8 +15,11 @@
       "sourceImage": "https://new-cdn-ozonteck.s3.amazonaws.com/products/35996850-6090-4f0b-9305-68781629a9e3.webp",
       "dimensions": "5.00 × 5.00 × 22.00 cm",
       "shippingWeight": "339 g",
-      "publish": false,
-      "blockedBy": "Confirmar com o responsável a comercialização desta apresentação e a tabela aplicável."
+      "publish": true,
+      "previousBlockedBy": "Confirmar com o responsável a comercialização desta apresentação e a tabela aplicável.",
+      "internalCode": "CAP-WO3-EQ-300",
+      "registeredOn": "2026-11-30",
+      "remoteImage": "https://tnqdecfmpkmnihpctumo.supabase.co/storage/v1/object/public/produtos/catalogo-2026-11/c3f3a9acb261d9fc-wo3-equilibrium-300ml.webp"
     },
     {
       "officialCode": "47326",
@@ -28,8 +32,11 @@
       "sourceImage": "https://new-cdn-ozonteck.s3.amazonaws.com/products/7b095c04-4b06-4a36-8f84-a122f3d38345.webp",
       "dimensions": "5.00 × 5.00 × 22.00 cm",
       "shippingWeight": "324 g",
-      "publish": false,
-      "blockedBy": "Confirmar com o responsável a comercialização desta apresentação e a tabela aplicável."
+      "publish": true,
+      "previousBlockedBy": "Confirmar com o responsável a comercialização desta apresentação e a tabela aplicável.",
+      "internalCode": "CAP-WO3-LIP-300",
+      "registeredOn": "2026-11-30",
+      "remoteImage": "https://tnqdecfmpkmnihpctumo.supabase.co/storage/v1/object/public/produtos/catalogo-2026-11/35ee89d70c3f48f9-wo3-lipid-control-300ml.webp"
     },
     {
       "officialCode": "47324",
@@ -42,8 +49,11 @@
       "sourceImage": "https://new-cdn-ozonteck.s3.amazonaws.com/products/f73eec04-7ebf-463c-be20-927b28bbae00.webp",
       "dimensions": "5.00 × 5.00 × 22.00 cm",
       "shippingWeight": "324 g",
-      "publish": false,
-      "blockedBy": "Confirmar com o responsável a comercialização desta apresentação e a tabela aplicável."
+      "publish": true,
+      "previousBlockedBy": "Confirmar com o responsável a comercialização desta apresentação e a tabela aplicável.",
+      "internalCode": "CAP-WO3-AMR-300",
+      "registeredOn": "2026-11-30",
+      "remoteImage": "https://tnqdecfmpkmnihpctumo.supabase.co/storage/v1/object/public/produtos/catalogo-2026-11/919c0c193a6e7a10-wo3-amino-repair-300ml.webp"
     },
     {
       "officialCode": "47327",
@@ -56,8 +66,11 @@
       "sourceImage": "https://new-cdn-ozonteck.s3.amazonaws.com/products/91ae3c04-d314-461b-bb13-1e618f389f43.webp",
       "dimensions": "5.00 × 5.00 × 22.00 cm",
       "shippingWeight": "324 g",
-      "publish": false,
-      "blockedBy": "Confirmar com o responsável a comercialização desta apresentação e a tabela aplicável."
+      "publish": true,
+      "previousBlockedBy": "Confirmar com o responsável a comercialização desta apresentação e a tabela aplicável.",
+      "internalCode": "CAP-WO3-HYD-300",
+      "registeredOn": "2026-11-30",
+      "remoteImage": "https://tnqdecfmpkmnihpctumo.supabase.co/storage/v1/object/public/produtos/catalogo-2026-11/a331d983b230e7d0-wo3-hydra-balance-300ml.webp"
     },
     {
       "officialCode": "47325",
@@ -70,8 +83,11 @@
       "sourceImage": "https://new-cdn-ozonteck.s3.amazonaws.com/products/e95573cb-b0e7-490f-89fa-441cec59629d.webp",
       "dimensions": "5.00 × 5.00 × 22.00 cm",
       "shippingWeight": "324 g",
-      "publish": false,
-      "blockedBy": "Confirmar com o responsável a comercialização desta apresentação e a tabela aplicável."
+      "publish": true,
+      "previousBlockedBy": "Confirmar com o responsável a comercialização desta apresentação e a tabela aplicável.",
+      "internalCode": "CAP-WO3-PTN-300",
+      "registeredOn": "2026-11-30",
+      "remoteImage": "https://tnqdecfmpkmnihpctumo.supabase.co/storage/v1/object/public/produtos/catalogo-2026-11/b136f8c149957eb1-wo3-protein-force-300ml.webp"
     },
     {
       "officialCode": "47322",
@@ -84,8 +100,11 @@
       "sourceImage": "https://new-cdn-ozonteck.s3.amazonaws.com/products/904e1f64-21ac-4c5d-a869-54a436ef6cc7.webp",
       "dimensions": "5.00 × 5.00 × 22.00 cm",
       "shippingWeight": "339 g",
-      "publish": false,
-      "blockedBy": "Confirmar com o responsável a comercialização desta apresentação e a tabela aplicável."
+      "publish": true,
+      "previousBlockedBy": "Confirmar com o responsável a comercialização desta apresentação e a tabela aplicável.",
+      "internalCode": "CAP-WO3-DTX-300",
+      "registeredOn": "2026-11-30",
+      "remoteImage": "https://tnqdecfmpkmnihpctumo.supabase.co/storage/v1/object/public/produtos/catalogo-2026-11/539ca0eea9db8585-wo3-detox-300ml.webp"
     },
     {
       "officialCode": "5002901",
@@ -98,13 +117,16 @@
       "sourceImage": "https://new-cdn-ozonteck.s3.amazonaws.com/products/a660157a-57bc-430c-9e23-c2cecc64cc9e.webp",
       "dimensions": "5.00 × 11.00 × 5.00 cm",
       "shippingWeight": "110 g",
-      "publish": false,
+      "publish": true,
       "userAuthorizedPublicPrice": 89.95,
       "userAuthorizedAffiliatePrice": 89.95,
       "userAuthorizedStock": 9999,
-      "blockedBy": "Documentação e verso do rótulo; ver rascunho Visaris.",
       "localImage": "/produtos/visaris-590mg.webp",
-      "presentationConfirmedOn": "2026-11-27"
+      "presentationConfirmedOn": "2026-11-27",
+      "previousBlockedBy": "Documentação e verso do rótulo; ver rascunho Visaris.",
+      "internalCode": "NUT-VISARIS",
+      "registeredOn": "2026-11-30",
+      "remoteImage": "https://tnqdecfmpkmnihpctumo.supabase.co/storage/v1/object/public/produtos/catalogo-2026-11/f59cb10be774f96f-visaris-590mg.webp"
     },
     {
       "officialCode": "47454",
@@ -117,8 +139,14 @@
       "sourceImage": "https://new-cdn-ozonteck.s3.amazonaws.com/products/f084eb41-6136-4b40-a0a1-aedf4a68aaab.webp",
       "dimensions": "5.50 × 11.00 × 5.50 cm",
       "shippingWeight": "330 g",
-      "publish": false,
-      "blockedBy": "Confirmar com o responsável a comercialização desta apresentação e a tabela aplicável."
+      "publish": true,
+      "previousBlockedBy": "Confirmar com o responsável a comercialização desta apresentação e a tabela aplicável.",
+      "internalCode": "P100-SUPREMO",
+      "registeredOn": "2026-11-30",
+      "remoteImage": "https://tnqdecfmpkmnihpctumo.supabase.co/storage/v1/object/public/produtos/catalogo-2026-11/39bbf52cce8fec22-supremo-elixir-100ml.webp"
     }
-  ]
+  ],
+  "previousStatus": "identificados_na_fonte_oficial_nao_importados",
+  "registrationReport": "cadastro-oito-produtos-resultado-2026-11-30.json",
+  "resolution": "Lucas autorizou concluir a pesquisa e cadastrar os oito produtos em 30/11/2026 com a informação disponível e quantidade 9999. Fotos do Visaris e consulta à Anvisa resolveram as lacunas do rótulo. Dados antigos preservados; fórmulas ainda não disponíveis não foram inventadas."
 }

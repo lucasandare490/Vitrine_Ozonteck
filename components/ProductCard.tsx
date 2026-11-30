@@ -71,8 +71,8 @@ export default function ProductCard({ product }: { product: Product }) {
           {product.category}
         </span>
         
-        <h3 className="text-xs sm:text-[14px] font-bold text-slate-900 mb-1 leading-tight line-clamp-2">
-          <Link href={productPath(product.code)} className="rounded-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">{product.name}</Link>
+        <h3 className="text-xs sm:text-[14px] font-bold text-slate-900 mb-1 leading-tight">
+          <Link href={productPath(product.code)} className="line-clamp-2 rounded-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">{product.name}</Link>
         </h3>
         
         <div className="mt-auto pt-1.5 border-t border-slate-100 sm:border-none flex flex-wrap items-center justify-between gap-1">

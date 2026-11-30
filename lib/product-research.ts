@@ -2,6 +2,7 @@ import { applySuppliedContent } from './product-content-reviewed.ts';
 import { applySecondReview } from './product-content-second-review.ts';
 import { registrationProducts } from './product-registration.ts';
 import { applyComplementaryContent } from './product-content-complementary.ts';
+import { applyNovemberLaunchContent } from './product-november-launch.ts';
 
 export type Research = {
   suppliedOfficialCatalog?: boolean;
@@ -339,3 +340,4 @@ for (const item of registrationProducts) {
 }
 
 applyComplementaryContent(productResearch);
+applyNovemberLaunchContent(productResearch);

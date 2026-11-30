@@ -4,6 +4,7 @@ import { productOfficialCodes } from './product-official-codes.ts';
 
 export type Specification = { label: string; value: string; origin: string; group?: 'olfactory' | 'identity' };
 const lines: Record<string, string> = {
+  'wo3-quantic': 'WO3 Quantic Complex', 'supremo-elixir': 'Supremo Elixir', visaris: 'Visaris',
   'ozon-kesen': 'Ozon-Kesen', 'ozon-blond': 'Ozon Blond', 'master-curls': 'Master Curls',
   kids: 'Kids Ozon Splash', wo3: 'WO3 / Ozone Hair System', 'ozon-creat': 'Ozon Creat',
   'ozon-creat-morango': 'Ozon Creat', 'ozon-flex': 'Ozon Flex',
