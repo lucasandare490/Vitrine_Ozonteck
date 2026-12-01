@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-30",
+  "migrations": [
+    {
+      "name": "202611300001_contact_delivery_completion.sql",
+      "checksumMatched": true
+    },
+    {
+      "name": "202611300002_account_sessions.sql",
+      "checksumMatched": true
+    }
+  ],
+  "functions": [
+    {
+      "name": "account_session_revoke",
+      "security_definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "owner": "postgres",
+      "anonymous": false,
+      "customer": true,
+      "service": false
+    },
+    {
+      "name": "account_sessions_list",
+      "security_definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "owner": "postgres",
+      "anonymous": false,
+      "customer": true,
+      "service": false
+    },
+    {
+      "name": "claim_customer_email_v2",
+      "security_definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "owner": "postgres",
+      "anonymous": false,
+      "customer": false,
+      "service": true
+    },
+    {
+      "name": "contact_email_delivery_status",
+      "security_definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "owner": "postgres",
+      "anonymous": false,
+      "customer": false,
+      "service": true
+    }
+  ],
+  "eventConstraintsVerified": true,
+  "actualSessionsReadOrRevoked": false,
+  "emailsSentByThisVerification": false
+}

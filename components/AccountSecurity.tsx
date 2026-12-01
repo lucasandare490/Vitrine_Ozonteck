@@ -7,6 +7,7 @@ import { Monitor, ShieldCheck } from 'lucide-react';
 import { encodeAuthenticatorQr } from '@/lib/authenticator-qr';
 import { accountDeviceLabel } from '@/lib/account-device';
 import { signOutWithCart } from '@/lib/cart-session';
+import AccountSessions from '@/components/AccountSessions';
 
 const button = 'min-h-11 rounded-lg bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:opacity-50';
 type Factor = { id: string; friendly_name?: string };
@@ -25,6 +26,8 @@ export default function AccountSecurity() {
   const [error, setError] = useState('');
   const [device, setDevice] = useState('Este navegador');
   const [confirmSessions, setConfirmSessions] = useState(false);
+  const [sessionsVersion, setSessionsVersion] = useState(0);
+  const [sessionsBusy, setSessionsBusy] = useState(false);
 
   const load = useCallback(async () => {
     setError('');
@@ -37,6 +40,7 @@ export default function AccountSecurity() {
       const readiness = await supabase.rpc('account_mfa_ready');
       setReady(!readiness.error && readiness.data === true);
       setLoaded(true);
+      setSessionsVersion(version => version + 1);
     } catch { setError('Não foi possível carregar a segurança da conta. Tente novamente.'); }
   }, []);
 
@@ -124,20 +128,21 @@ export default function AccountSecurity() {
     <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
       <h2 className="flex items-center gap-2 text-base font-bold"><Monitor size={22} className="shrink-0 text-teal-700" />Acessos à conta</h2>
       <p className="mt-4 text-sm font-semibold">Sessão atual</p><p className="mt-1 break-words text-sm text-slate-600">{device}</p>
-      <button className="mt-3 min-h-11 rounded-lg border border-slate-300 px-4 text-sm font-bold text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-teal-700 disabled:opacity-50" disabled={!loaded || busy} onClick={() => void run(async () => {
+      <button className="mt-3 min-h-11 rounded-lg border border-slate-300 px-4 text-sm font-bold text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-teal-700 disabled:opacity-50" disabled={!loaded || busy || sessionsBusy} onClick={() => void run(async () => {
         await signOutWithCart('local');
         window.location.assign('/login');
       })}>Sair deste dispositivo</button>
-      <p className="mt-4 text-sm leading-relaxed text-slate-600">Encerre as outras sessões da sua conta e continue conectado neste navegador. Uma sessão já aberta pode permanecer válida até o vencimento do acesso atual.</p>
-      <p className="mt-2 text-xs leading-relaxed text-slate-500">Cada navegador tem sua própria sessão. Aqui você pode sair deste navegador ou encerrar os demais em conjunto; não é uma lista individual de aparelhos.</p>
-      {!confirmSessions ? <button className={`${button} mt-4`} disabled={!loaded || busy} onClick={() => setConfirmSessions(true)}>Encerrar outras sessões</button> : <div className="mt-4 rounded-lg bg-slate-50 p-4">
+      <p className="mt-4 text-sm leading-relaxed text-slate-600">Encerre as outras sessões da sua conta e continue conectado neste navegador. Um acesso já aberto pode continuar válido até expirar.</p>
+      {!confirmSessions ? <button className={`${button} mt-4`} disabled={!loaded || busy || sessionsBusy} onClick={() => setConfirmSessions(true)}>Encerrar outras sessões</button> : <div className="mt-4 rounded-lg bg-slate-50 p-4">
         <p className="text-sm">Os outros navegadores precisarão entrar novamente. Deseja continuar?</p>
-        <div className="mt-3 flex flex-wrap gap-3"><button className={button} disabled={busy} onClick={() => void run(async () => {
+        <div className="mt-3 flex flex-wrap gap-3"><button className={button} disabled={busy || sessionsBusy} onClick={() => void run(async () => {
           const result = await supabase.auth.signOut({ scope: 'others' });
           if (result.error) throw result.error;
           setConfirmSessions(false); setMessage('As outras sessões foram encerradas. Este navegador continua conectado.');
+          setSessionsVersion(version => version + 1);
         })}>Confirmar encerramento</button><button className="min-h-11 px-3 text-sm font-semibold" disabled={busy} onClick={() => setConfirmSessions(false)}>Cancelar</button></div>
       </div>}
+      <AccountSessions refreshKey={sessionsVersion} disabled={busy} actionLockRef={actionLocked} onBusyChange={setSessionsBusy} />
     </section>
     {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">{error}</p>}
     {message && <p role="status" className="rounded-lg border border-teal-200 bg-teal-50 p-4 text-sm text-teal-800">{message}</p>}

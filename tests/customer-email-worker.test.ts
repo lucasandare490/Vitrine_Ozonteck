@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import { renderCustomerEmail } from '../lib/customer-email.ts';
-import { emailRetry, shouldDeliverOrderEmail } from '../lib/customer-email-delivery.ts';
+import { emailRetry, shouldDeliverOrderEmail, customerEmailConfiguration } from '../lib/customer-email-delivery.ts';
 
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
@@ -24,7 +24,7 @@ function worker(options: { event?: string; supportOwner?: string; order?: object
       return { data: { user: { email: 'owner@example.invalid', email_confirmed_at: options.confirmed === false ? null : '2026-11-04' } } };
     } } },
     rpc: async (name: string) => {
-      assert.equal(name, 'claim_customer_email'); claims++;
+      assert.equal(name, 'claim_customer_email_v2'); claims++;
       if (state !== 'pending') return { data: [] };
       state = 'sending'; return { data: [job] };
     },
@@ -53,7 +53,7 @@ function worker(options: { event?: string; supportOwner?: string; order?: object
       return { accepted: ['owner@example.invalid'] };
     }, close() {} }) },
     '../../lib/customer-email': { renderCustomerEmail },
-    '../../lib/customer-email-delivery': { emailRetry, shouldDeliverOrderEmail },
+    '../../lib/customer-email-delivery': { emailRetry, shouldDeliverOrderEmail, customerEmailConfiguration },
   };
   const exported: { default?: () => Promise<void> } = {};
   vm.runInNewContext(code, { exports: exported, URL, Date, process: { env: {

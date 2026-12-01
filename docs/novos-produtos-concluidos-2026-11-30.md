@@ -1,5 +1,7 @@
 # Oito produtos: pesquisa, cadastro e verificação — 30/11/2026
 
+Atualização posterior: os sete vídeos enviados nesta data enriqueceram os seis capilares já cadastrados, com pH, sequência, precauções e ingredientes destacados parciais salvos no banco. Ver `revisao-consolidada-2026-11-30.md` e `rotulos-videos-resultado-2026-11-30.json`. As evidências visuais anteriores abaixo não equivalem a uma nova conferência visual desta continuação.
+
 ## Resultado efetivo
 
 Os oito produtos foram cadastrados e ativados no banco usado pela Vitrine, com quantidade provisória **9999**. As fotos oficiais foram preservadas no projeto e enviadas ao bucket público de produtos já utilizado pela loja. A verificação comparou os bytes publicados com os originais por SHA-256. Nenhuma foto pessoal do frasco segurado na mão foi usada como imagem comercial.

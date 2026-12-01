@@ -38,7 +38,7 @@ function security(){
   const harness=createComponentHarness('components/AccountSecurity.tsx',{
     navigator:{userAgent:'Example browser'},window:{location:{assign:href=>local.push(href)}},
     supabase:{auth:{getSession:async()=>({data:{session:{user:{id:'owner'}}}}),mfa:{listFactors:async()=>({data:{totp:[]}})},signOut:args=>{requests.push(args);return new Promise(done=>{finish=done;});}},rpc:async()=>({data:true,error:null})},
-    imports:{'next/image':{default:'img',__esModule:true},'lucide-react':{Monitor:'svg',ShieldCheck:'svg'},'@/lib/authenticator-qr':{encodeAuthenticatorQr:()=>''},'@/lib/cart-session':{signOutWithCart:async scope=>local.push(scope)},'@/lib/account-device':{accountDeviceLabel:()=> 'Chrome • Windows'}},
+    imports:{'@/components/AccountSessions':{default:'sessions',__esModule:true},'next/image':{default:'img',__esModule:true},'lucide-react':{Monitor:'svg',ShieldCheck:'svg'},'@/lib/authenticator-qr':{encodeAuthenticatorQr:()=>''},'@/lib/cart-session':{signOutWithCart:async scope=>local.push(scope)},'@/lib/account-device':{accountDeviceLabel:()=> 'Chrome • Windows'}},
   });
   const render=()=>harness.render();render();harness.flushTimeouts();
   return{harness,render,requests,local,resolve:value=>finish(value)};
@@ -73,6 +73,8 @@ test('order audit: read failure disables sales summaries, exposes retry and reco
     supabase:{from:table=>{reads.push(table);return{};}},
     window:{location:{search:''}},
     imports:{
+      'next/navigation':{useSearchParams:()=>new URLSearchParams()},
+      '@/lib/admin-notification-navigation':{useNotificationArrival:()=>({readError:false})},
       'lucide-react':new Proxy({},{get:()=> 'svg'}),
       '@/components/AppDialog':{default:'dialog',__esModule:true},
       '@/components/ProductReviewModeration':{default:'product-reviews',__esModule:true},

@@ -1,7 +1,9 @@
 'use client';
 import AppDialog from '@/components/AppDialog';
 
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { Suspense, useState, useEffect, useMemo, useRef } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { useNotificationArrival } from '@/lib/admin-notification-navigation';
 import { supabase } from '@/lib/supabase';
 import { ShoppingBag, Search, Filter, Loader2, AlertCircle, Eye, Package, Truck, CheckCircle, MapPin, User, Star, MessageCircle, AlertTriangle, ArrowUpDown } from 'lucide-react';
 import ProductReviewModeration from '@/components/ProductReviewModeration';
@@ -41,6 +43,12 @@ type AuditOrder = {
 type SelectedAuditOrder = AuditOrder & { avaliacao?: Review };
 
 export default function AuditoriaPedidos() {
+  return <Suspense fallback={<p role="status">Carregando pedidos…</p>}><AuditoriaPedidosContent /></Suspense>;
+}
+function AuditoriaPedidosContent() {
+  const params = useSearchParams();
+  const orderId = params.get('pedido') || '';
+  const notificationId = params.get('aviso') || '';
   const [pedidos, setPedidos] = useState<AuditOrder[]>([]);
   const [avaliacoes, setAvaliacoes] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
@@ -73,13 +81,17 @@ export default function AuditoriaPedidos() {
   useEffect(() => {
     const state = readState.current;
     state.active = true;
-    const orderId = new URLSearchParams(window.location.search).get('pedido');
-    const timer = window.setTimeout(() => { if (orderId) setSearchTerm(orderId); void fetchData(); }, 0);
+    const timer = window.setTimeout(() => { void fetchData(); }, 0);
     const refresh = () => { if (document.visibilityState === 'visible') void fetchData(true); };
     const interval = window.setInterval(refresh, 30000);
     window.addEventListener('focus', refresh);
     return () => { state.active = false; state.version++; window.clearTimeout(timer); window.clearInterval(interval); window.removeEventListener('focus', refresh); };
   }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => { setSearchTerm(orderId); setPedidoSelecionado(null); }, 0);
+    return () => window.clearTimeout(timer);
+  }, [orderId]);
 
   // OTIMIZAÇÃO: Filtro pesado envelopado em useMemo para não travar a UI enquanto o usuário digita na barra de busca
   const pedidosFiltrados = useMemo(() => {
@@ -116,6 +128,7 @@ export default function AuditoriaPedidos() {
       }
     });
   }, [pedidos, searchTerm, statusFilter, sortBy]);
+  const { readError, retryRead } = useNotificationArrival('order', orderId, notificationId, !loading && !loadError && searchTerm === orderId && pedidosFiltrados.some(pedido => pedido.id === orderId));
 
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -151,6 +164,7 @@ export default function AuditoriaPedidos() {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
+      {readError && <p role="alert">O pedido foi aberto, mas não foi possível marcar o aviso como lido. <button type="button" onClick={retryRead} className="min-h-11 underline">Tentar novamente</button></p>}
       {loadError && <div role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950"><p>{loadError}</p><button type="button" disabled={loading} onClick={() => void fetchData()} className="mt-3 min-h-11 rounded-xl bg-amber-900 px-4 font-bold text-white">Conferir novamente</button></div>}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#171717] p-6 rounded-2xl border border-slate-200 dark:border-[#2D2D2D] shadow-sm dark:shadow-none transition-colors">
         <div>
@@ -244,7 +258,7 @@ export default function AuditoriaPedidos() {
                   const avaliacaoDoPedido = avaliacoes.find((avaliacao) => avaliacao.pedido_id === pedido.id);
 
                   return (
-                    <tr role="row" key={pedido.id} className="hover:bg-slate-50 dark:hover:bg-[#262626] transition-colors group">
+                    <tr role="row" key={pedido.id} id={`notification-source-${pedido.id}`} tabIndex={pedido.id===orderId?-1:undefined} aria-label={pedido.id===orderId?'Pedido indicado no aviso':undefined} className={`hover:bg-slate-50 dark:hover:bg-[#262626] transition-colors group ${pedido.id===orderId?'bg-teal-50 ring-2 ring-inset ring-teal-600 dark:bg-teal-950':''}`}>
                       <td data-label="Data / ID" role="cell" className="px-6 py-4">
                         <p className="font-bold text-xs text-slate-900 dark:text-[#F0F0F0]">
                           {new Date(pedido.created_at).toLocaleDateString('pt-BR')}

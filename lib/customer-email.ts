@@ -3,6 +3,7 @@ export const customerEmailEvents = {
   welcome: ['Boas-vindas à Ozonteck Recife', 'Sua conta está pronta', 'Acesse sua conta para acompanhar compras, endereços e atualizações.'],
   payment_pending: ['Conclua o pagamento da sua compra', 'Falta concluir o pagamento', 'Sua compra ainda não foi confirmada. Consulte o Pix ou boleto e o prazo de validade na sua conta.'],
   payment_approved: ['Pagamento confirmado — Ozonteck Recife', 'Pagamento confirmado', 'Recebemos a confirmação do pagamento. Acompanhe as próximas etapas do pedido na sua conta.'],
+  payment_stock_review: ['Pagamento confirmado; estoque em revisão — Ozonteck Recife', 'Pagamento confirmado, estoque em revisão', 'O pagamento foi aprovado, mas o estoque do pedido precisa de conferência pela loja. A entrega ou retirada ainda não está liberada. Acompanhe a análise na sua conta.'],
   payment_rejected: ['Pagamento não aprovado — Ozonteck Recife', 'O pagamento não foi aprovado', 'Acesse sua compra para consultar as opções disponíveis e escolher outra forma de pagamento.'],
   order_changed: ['Atualização da sua compra — Ozonteck Recife', 'Os dados da compra foram atualizados', 'Confira os dados atuais e o andamento da sua compra na sua conta.'],
   order_shipped: ['Seu pedido foi enviado — Ozonteck Recife', 'Seu pedido está a caminho', 'Consulte os detalhes da entrega e o rastreamento disponível na sua conta.'],
@@ -33,6 +34,7 @@ export function renderCustomerEmail(input: {
   }
   const storeCopy: Partial<Record<CustomerEmailEvent, readonly [string, string, string]>> = {
     payment_approved: ['Novo pedido pago — Ozonteck Recife', 'Pagamento de pedido confirmado', 'Acesse os pedidos da loja para conferir os itens e preparar a entrega ou retirada.'],
+    payment_stock_review: ['Pedido pago com estoque em revisão — Ozonteck Recife', 'Conferência de estoque necessária', 'O pagamento foi aprovado e o pedido está em revisão de estoque. Confira os itens e resolva a pendência no painel antes de liberar entrega ou retirada.'],
     order_changed: ['Compra alterada — Ozonteck Recife', 'Uma compra foi alterada', 'Confira o histórico de alterações e a situação atual do pedido no painel.'],
     join_received: ['Novo interesse — Ozonteck Recife', 'Uma pessoa registrou ou atualizou seu interesse', 'Acesse Interessados no painel para conferir os dados autorizados e realizar o contato.'],
     support_received: ['Novo atendimento — Ozonteck Recife', 'Uma solicitação precisa de atendimento', 'Acesse Atendimentos no painel para ler a mensagem e responder ao cliente.'],

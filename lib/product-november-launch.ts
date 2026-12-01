@@ -10,11 +10,13 @@ export type LaunchProduct = {
 };
 const section = (title: string, ...items: string[]): Section => ({ title, items });
 const hairCare = section('Precauções',
+  'Não aplique sobre pele irritada ou lesionada.',
   'Uso externo. Evite contato com os olhos; em caso de contato, enxágue com água em abundância.',
   'Suspenda o uso em caso de irritação. Mantenha fora do alcance de crianças, em local fresco, protegido da luz e do calor.');
 const maskUsage = section('Modo de uso',
   'Lave os cabelos com shampoo e retire o excesso de água com uma toalha.',
-  'Distribua a máscara por mechas, envolvendo os fios com as mãos. Deixe agir por 5 minutos e enxágue completamente.');
+  'Distribua a máscara por mechas, envolvendo os fios com as mãos. Deixe agir por 5 minutos e enxágue completamente.',
+  'Retire novamente o excesso de água antes de seguir para a próxima etapa do tratamento.');
 const shop = 'https://grupoozonteck.lojavirtualnuvem.com.br/produtos/';
 
 export const novemberLaunchProducts: LaunchProduct[] = [
@@ -87,7 +89,27 @@ export const novemberLaunchProducts: LaunchProduct[] = [
   },
 ];
 
+// Read from the six individual packaging videos supplied on 30/11. The
+// seventh clip confirms the range together. Only legible label facts are used;
+// this is not a reconstruction of the small/blurred complete INCI lists.
+export const novemberHairLabels: Record<string, { clip: number; ph: string; step?: number; purpose: string; ingredients: string[] }> = {
+  'CAP-WO3-EQ-300': {clip:6,ph:'4,5 a 5,5',purpose:'Uso diário, pH equilibrado e proteção da cor.',ingredients:['Alanine','Aqua','Arginine','Aspartic Acid','Cocamidopropyl Betaine','Decyl Glucoside','Disodium EDTA','Glycerin']},
+  'CAP-WO3-DTX-300': {clip:2,ph:'4,5 a 5,5',purpose:'Limpeza profunda, purificação e remoção de resíduos.',ingredients:['Alanine','Aqua','Arginine','Aspartic Acid','Citric Acid','Cocamidopropyl Betaine','Decyl Glucoside','Disodium EDTA']},
+  'CAP-WO3-AMR-300': {clip:4,ph:'3,8 a 4,8',step:1,purpose:'Restauração e reposição de aminoácidos; fios mais resistentes.',ingredients:['Amino Bispropyl Dimethicone','Aqua','Argania Spinosa Kernel Oil','Behentrimonium Methosulfate','Butylene Glycol','Butyrospermum Parkii Butter','Camellia Sinensis Leaf Extract']},
+  'CAP-WO3-PTN-300': {clip:3,ph:'3,8 a 4,8',step:2,purpose:'Reconstrução, reposição proteica e reforço estrutural.',ingredients:['Amino Bispropyl Dimethicone','Aqua','Argania Spinosa Kernel Oil','Behentrimonium Methosulfate','Butylene Glycol','Butyrospermum Parkii Butter','Camellia Sinensis Leaf Extract']},
+  'CAP-WO3-LIP-300': {clip:1,ph:'3,8 a 4,8',step:3,purpose:'Umectação, reposição lipídica e controle do frizz.',ingredients:['Amino Bispropyl Dimethicone','Aqua','Argania Spinosa Kernel Oil','Behentrimonium Methosulfate','Butylene Glycol','Butyrospermum Parkii Butter','Camellia Sinensis Leaf Extract']},
+  'CAP-WO3-HYD-300': {clip:5,ph:'3,8 a 4,8',step:4,purpose:'Hidratação, retenção de umidade e brilho espelhado.',ingredients:['Amino Bispropyl Dimethicone','Aqua','Argania Spinosa Kernel Oil','Behentrimonium Methosulfate','Butylene Glycol','Butyrospermum Parkii Butter','Camellia Sinensis Leaf Extract']},
+};
+
 for (const p of novemberLaunchProducts) {
+  const label = novemberHairLabels[p.code];
+  if (label) {
+    p.sections.splice(1,0,section('Informações da embalagem',`pH informado no rótulo: ${label.ph}.`,label.purpose,
+      ...(label.step ? [`Etapa ${label.step} do tratamento WO3 Quantic Complex, conforme a numeração da embalagem.`] : [])));
+    p.sections.push(section('Ingredientes destacados',label.ingredients.join(', ')+'.',
+      'Esta relação é parcial e não representa a composição completa do produto.'));
+    p.missing = ['Transcrição integral da composição INCI; alguns trechos pequenos dos vídeos não permitem leitura segura.'];
+  }
   const dimensions = p.code === 'NUT-VISARIS' ? '5 × 11 × 5 cm' : p.code === 'P100-SUPREMO' ? '5,5 × 11 × 5,5 cm' : '5 × 22 × 5 cm';
   const weight = p.code === 'NUT-VISARIS' ? 110 : p.code === 'P100-SUPREMO' ? 330 : p.code.includes('-EQ-') || p.code.includes('-DTX-') ? 339 : 324;
   p.sections.push(section('Embalagem para transporte', `Dimensões (largura × altura × comprimento): ${dimensions}.`, `Peso logístico da unidade embalada: ${weight} g. Esse peso inclui a embalagem e não representa o conteúdo líquido.`));
@@ -99,7 +121,7 @@ export const novemberPublicContent = Object.fromEntries(novemberLaunchProducts.m
 
 export function applyNovemberLaunchContent(research: Record<string, Research>) {
   for (const p of novemberLaunchProducts) research[p.code] = {
-    checkedAt: '2026-11-30', level: p.code === 'NUT-VISARIS' ? 'label' : 'complementary',
+    checkedAt: '2026-11-30', level: p.code === 'NUT-VISARIS' || novemberHairLabels[p.code] ? 'label' : 'complementary',
     editorialReviewed: true, summary: p.summary, line: p.line, sections: p.sections,
     details: [], missing: p.missing,
     sources: [
@@ -108,6 +130,8 @@ export function applyNovemberLaunchContent(research: Record<string, Research>) {
     ],
     note: p.code === 'NUT-VISARIS'
       ? 'Transcrição das três fotos do frasco fornecidas por Lucas em 30/11/2026; fabricante, número e situação da notificação conferidos na Anvisa. Não equivale a certificação de lote.'
-      : 'Identidade e volume do catálogo oficial; descrição e uso cruzados com loja de revenda identificada. Não transpor fórmula dos produtos profissionais nem inferir ingredientes ou pH.',
+      : novemberHairLabels[p.code]
+        ? `Rótulo conferido no vídeo ${novemberHairLabels[p.code].clip} fornecido por Lucas em 30/11/2026. pH, apresentação, modo de uso e precauções legíveis incorporados. Ingredientes apenas parciais, sem inferir a fórmula completa ou concentrações.`
+        : 'Identidade e volume do catálogo oficial; descrição e uso cruzados com loja de revenda identificada. Não transpor fórmula dos produtos profissionais nem inferir ingredientes ou pH.',
   };
 }

@@ -15,12 +15,13 @@ export function elements(tree, type) {
   return [...(!type || tree.type === type ? [tree] : []), ...elements(tree.props?.children, type)];
 }
 
-export function createComponentHarness(path, { supabase, imports = {}, window: windowOverrides = {}, env = {}, document: documentOverrides = {}, navigator: navigatorOverrides = {}, beforeEffects = () => {} }) {
+export function createComponentHarness(path, { supabase, imports = {}, window: windowOverrides = {}, env = {}, document: documentOverrides = {}, navigator: navigatorOverrides = {}, beforeEffects = () => {}, entry = 'default' }) {
   const slots = [], timeouts = new Map(), intervals = new Map(), listeners = new Map();
   let cursor = 0, pendingEffects = [], timerId = 0, mounted = true, updatesAfterUnmount = 0;
   const sameDeps = (before, after) => before && after && before.length === after.length
     && before.every((value, index) => Object.is(value, after[index]));
   const hooks = {
+    Suspense: Symbol('Suspense'),
     useSyncExternalStore(_subscribe, getSnapshot) { return getSnapshot(); },
     useId() { const index = cursor++; slots[index] ||= { value: `:test-${index}:` }; return slots[index].value; },
     useState(initial) {
@@ -89,7 +90,13 @@ export function createComponentHarness(path, { supabase, imports = {}, window: w
     render(props = {}) {
       if (!mounted) throw new Error('Cannot render an unmounted component');
       cursor = 0; pendingEffects = [];
-      const tree = exports.default(props);
+      let tree = exports[entry](...(Array.isArray(props) ? props : [props]));
+      // Pages may wrap the hook-bearing content in a Suspense boundary. Render
+      // that root child with the same controlled hook lifecycle, rather than
+      // silently testing only the boundary element.
+      if (tree?.type === hooks.Suspense && typeof tree.props.children?.type === 'function') {
+        tree = tree.props.children.type(tree.props.children.props);
+      }
       beforeEffects(tree);
       // Commit dependency changes: clean up old effects before creating new ones.
       for (const effect of pendingEffects) slots[effect.index]?.cleanup?.();

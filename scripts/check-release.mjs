@@ -21,10 +21,13 @@ const sql = [
   ['address-database', 'check-saved-addresses.mjs'],
   ['category-audit', 'check-category-audit.mjs'],
   ['product-import', 'check-product-import.mjs'],
+  ['catalog-registration', 'test-november-registration-sql.mjs'],
   ['interested-customers', 'check-join-interests.mjs'],
   ['admin-reminders', 'check-admin-reminders.mjs'],
   ['support', 'check-support-tickets.mjs'],
   ['contact-notifications', 'check-contact-notifications.mjs'],
+  ['delivery-completion', 'check-delivery-completion.mjs'],
+  ['account-sessions', 'check-account-sessions.mjs'],
   ['pickup-ready', 'check-pickup-ready.mjs'],
   ['email-queue', 'check-email-outbox.mjs'],
   ['rate-limit', 'check-database-rate-limit.mjs'],
@@ -34,9 +37,10 @@ const sql = [
 ].map(([id, script, ...params]) => ({ id, argv: [`scripts/${script}`, ...params] }));
 const steps = integrationsOnly ? sql : [
   { id: 'unit', argv: ['--test', '--experimental-strip-types', ...readdirSync(join(root, 'tests')).filter(file => file.endsWith('.test.ts')).map(file => `tests/${file}`)] },
-  { id: 'components', argv: ['--test', ...['check-admin-list-races', 'check-support-draft-races', 'check-customer-benefit-control', 'check-admin-pricing', 'check-saved-address-screen', 'check-mobile-pwa-controls', 'check-contact-controls', 'check-contact-route'].map(file => `scripts/${file}.mjs`)] },
+  { id: 'components', argv: ['--test', ...['check-admin-list-races', 'check-support-draft-races', 'check-customer-benefit-control', 'check-admin-pricing', 'check-saved-address-screen', 'check-mobile-pwa-controls', 'check-contact-controls', 'check-contact-route', 'check-notification-navigation', 'check-account-session-controls'].map(file => `scripts/${file}.mjs`)] },
   { id: 'form-labels', argv: ['scripts/check-form-labels.mjs'] },
   ...sql,
+  { id: 'new-code-lint', argv: ['node_modules/eslint/bin/eslint.js', 'lib/account-sessions.ts', 'lib/admin-notification-navigation.ts', 'lib/customer-email.ts', 'lib/customer-email-delivery.ts', 'lib/product-november-launch.ts', 'scripts/update-november-labels.mts', 'scripts/check-account-sessions.mjs', 'scripts/check-account-session-controls.mjs', 'scripts/check-delivery-completion.mjs', 'scripts/check-notification-navigation.mjs', 'tests/helpers/contact-email-harness.mjs', 'tests/account-sessions.test.ts', 'tests/november-labels.test.ts'] },
   { id: 'changed-code-lint', argv: ['node_modules/eslint/bin/eslint.js', 'app', 'components', 'lib/mobile-navigation.ts', 'lib/back-navigation.ts', 'lib/benefit-price.ts', 'lib/account-device.ts', 'lib/contact-notification.ts', 'netlify/functions/customer-emails.ts', 'scripts/check-contact-notifications.mjs', 'scripts/check-contact-controls.mjs', 'scripts/check-contact-route.mjs', 'lib/dialog-focus.ts', 'lib/pwa-install.ts', 'public/sw.js', 'next.config.ts', 'scripts/check-admin-pricing.mjs', 'scripts/check-saved-address-screen.mjs', 'scripts/check-saved-addresses.mjs', 'scripts/check-release.mjs', 'scripts/apply-continuity-migrations.mjs', 'scripts/check-mobile-pwa-controls.mjs', 'scripts/generate-app-icons.mjs'] },
   { id: 'production-build', argv: ['node_modules/next/dist/bin/next', 'build', '--webpack'] },
 ];
@@ -47,7 +51,7 @@ const report = {
   trackedChanges: spawnSync('git', ['diff', '--quiet', 'HEAD'], { cwd: root }).status !== 0,
   localChecksPassed: false, productionReady: false,
   boundary: 'No UI/browser proof, external provider validation, live database migration, deployment or delivery is certified by this local run.',
-  checksRequiringSeparateEvidence: ['Visual and keyboard review in the browser', 'Verify migrations in the target database (this runner does not inspect it)', 'Deploy and verify the exact published revision', 'Public checkout/provider/webhook/stock/scheduled-email journey', 'Debit restriction and boleto settlement', 'Commercial approvals and Visaris label/manufacturer documentation', 'Google processing and historical supporting records'],
+  checksRequiringSeparateEvidence: ['Visual and keyboard review in the browser', 'Verify migrations in the target database (this runner does not inspect it)', 'Deploy and verify the exact published revision', 'Public checkout/provider/webhook/stock/scheduled-email journey', 'Debit restriction and boleto settlement', 'Installed PWA and device performance on Android/iOS', 'Google processing and historical supporting records'],
   sourceHashes: {}, steps: [],
 };
 for (const file of ['components/AdminPricing.tsx', 'app/conta/enderecos/page.tsx', 'supabase/migrations/202611270001_primary_address_switch.sql', 'scripts/check-release.mjs', 'package.json', 'components/MobileNavigation.tsx', 'components/BackButton.tsx', 'components/BackNavigation.tsx', 'components/CheckoutBackNavigation.tsx', 'lib/mobile-navigation.ts', 'lib/dialog-focus.ts', 'components/AppDialog.tsx', 'components/BottomSheet.tsx', 'components/AppRuntime.tsx', 'components/ProductActions.tsx', 'app/manifest.ts', 'public/sw.js', 'app/globals.css']) {

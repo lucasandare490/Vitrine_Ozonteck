@@ -17,6 +17,8 @@ const allowed = [
   '202611280001_contact_notifications.sql',
   '202611280002_global_consultor_prices.sql',
   '202611280003_order_notification_kinds.sql',
+  '202611300001_contact_delivery_completion.sql',
+  '202611300002_account_sessions.sql',
 ];
 const requested = process.argv.slice(2).filter(x => !x.startsWith('--'));
 if (!requested.length || requested.some(x => !allowed.includes(x))) throw new Error('EXPLICIT_ALLOWED_MIGRATIONS_REQUIRED');

@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-30",
+  "mode": "applied",
+  "changes": [
+    {
+      "code": "CAP-WO3-EQ-300",
+      "labelVideo": 6,
+      "descriptionHash": "9cfb8ac49f1222a73e52e676006de20d90406ebf606716fd0fddd035bdb1c7ca"
+    },
+    {
+      "code": "CAP-WO3-DTX-300",
+      "labelVideo": 2,
+      "descriptionHash": "954edcbd8d51109ab4de77a7ad104dc034ae01aa7619ff85fa90b0042241a3ed"
+    },
+    {
+      "code": "CAP-WO3-LIP-300",
+      "labelVideo": 1,
+      "descriptionHash": "b460d76969ec5b3398d03299a63b7a60e74a0287e24c7691821ec9ad9dbd6755"
+    },
+    {
+      "code": "CAP-WO3-AMR-300",
+      "labelVideo": 4,
+      "descriptionHash": "ed180e83100f633af8c42bbf163854fe0d8441e26b8dd811045b306e579b5ddf"
+    },
+    {
+      "code": "CAP-WO3-HYD-300",
+      "labelVideo": 5,
+      "descriptionHash": "15d2b835105fe8abd69ebbb6623552c5f83e7ff2139ea4d209881ec03655a5a0"
+    },
+    {
+      "code": "CAP-WO3-PTN-300",
+      "labelVideo": 3,
+      "descriptionHash": "5c4cd39eb25944f5c41d1aa234ca30eb34a2710107f214675c71032313a366dc"
+    }
+  ],
+  "protectedCatalogUnchanged": true,
+  "source": "Seven product videos supplied by Lucas; six individual labels and one overview. Full INCI not claimed."
+}

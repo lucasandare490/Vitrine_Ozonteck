@@ -37,7 +37,7 @@ test('admin bell highlights a recent purchase change without an approved order o
   const db = database();
   const harness = createComponentHarness('components/AdminNotifications.tsx', {
     supabase: db.client,
-    imports: { 'lucide-react': { Bell: 'svg', RefreshCw: 'svg' }, '@/lib/order-status': { getOrderStatus: () => ({ label: '' }) } },
+    imports: { './Pagination': paginationModule, '@/lib/admin-notification-navigation': {notificationHref:()=>null}, 'lucide-react': { Bell: 'svg', RefreshCw: 'svg' }, '@/lib/order-status': { getOrderStatus: () => ({ label: '' }) } },
   });
   const finish = async (offset, createdAt) => {
     await flushAsync();
@@ -76,7 +76,7 @@ const configurations = [
   },
 ];
 async function mount(config) {
-  const db = database(), harness = createComponentHarness(config.path, { supabase: db.client, imports: { '@/components/Pagination': paginationModule } });
+  const db = database(), harness = createComponentHarness(config.path, { supabase: db.client, imports: { '@/components/Pagination': paginationModule, 'next/navigation': {useSearchParams:()=>new URLSearchParams()}, '@/lib/admin-notification-navigation': {useNotificationArrival:()=>({readError:false})} } });
   harness.render(); harness.flushTimeouts(); await flushAsync();
   return { db, harness };
 }

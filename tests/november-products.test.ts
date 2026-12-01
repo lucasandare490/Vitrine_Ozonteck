@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { novemberLaunchProducts } from '../lib/product-november-launch.ts';
+import { novemberLaunchProducts, novemberHairLabels } from '../lib/product-november-launch.ts';
 import { productOfficialCodes, isValidEan13 } from '../lib/product-official-codes.ts';
 import { getPublicProductContent, getPublicProductSpecifications } from '../lib/product-public-content.ts';
 import { matchesPerfumeryVolume } from '../lib/perfumery-filter.ts';
@@ -26,7 +26,8 @@ test('WO3 home-care presentations keep their own volume, instructions and identi
   for (const p of novemberLaunchProducts.filter(p => p.category === 'Cuidados Capilares')) {
     assert.match(getPublicProductSpecifications(p).find(s => s.label === 'Apresentação')!.value, /300 ml/);
     const text = JSON.stringify(getPublicProductContent(p.code));
-    assert.doesNotMatch(text, /1 litro|1000 ml|pH|sem sulfato|sem parabenos/i);
+    assert.doesNotMatch(text, /1 litro|1000 ml|sem sulfato|sem parabenos/i);
+    assert.ok(text.includes(`pH informado no rótulo: ${novemberHairLabels[p.code].ph}.`), 'pH must match the supplied label for this exact 300 ml presentation');
     if (p.name.includes('Máscara')) assert.match(text, /5 minutos/);
   }
 });
