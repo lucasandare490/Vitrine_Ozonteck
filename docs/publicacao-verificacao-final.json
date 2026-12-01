@@ -1,0 +1,147 @@
+{
+  "observedAt": "2026-12-01T03:12:36.846Z",
+  "base": "https://ozonteck-recife.netlify.app",
+  "deployedApplicationCommit": "4675252",
+  "deployment": "6b0e3726f877847c0048a384",
+  "products": [
+    {
+      "code": "CAP-WO3-EQ-300",
+      "active": true,
+      "pageStatus": 200,
+      "eanRendered": true,
+      "summaryRendered": true,
+      "labelRendered": true,
+      "imageStatus": 200,
+      "imageType": "image/webp",
+      "inSitemap": true
+    },
+    {
+      "code": "CAP-WO3-DTX-300",
+      "active": true,
+      "pageStatus": 200,
+      "eanRendered": true,
+      "summaryRendered": true,
+      "labelRendered": true,
+      "imageStatus": 200,
+      "imageType": "image/webp",
+      "inSitemap": true
+    },
+    {
+      "code": "CAP-WO3-LIP-300",
+      "active": true,
+      "pageStatus": 200,
+      "eanRendered": true,
+      "summaryRendered": true,
+      "labelRendered": true,
+      "imageStatus": 200,
+      "imageType": "image/webp",
+      "inSitemap": true
+    },
+    {
+      "code": "CAP-WO3-AMR-300",
+      "active": true,
+      "pageStatus": 200,
+      "eanRendered": true,
+      "summaryRendered": true,
+      "labelRendered": true,
+      "imageStatus": 200,
+      "imageType": "image/webp",
+      "inSitemap": true
+    },
+    {
+      "code": "CAP-WO3-HYD-300",
+      "active": true,
+      "pageStatus": 200,
+      "eanRendered": true,
+      "summaryRendered": true,
+      "labelRendered": true,
+      "imageStatus": 200,
+      "imageType": "image/webp",
+      "inSitemap": true
+    },
+    {
+      "code": "CAP-WO3-PTN-300",
+      "active": true,
+      "pageStatus": 200,
+      "eanRendered": true,
+      "summaryRendered": true,
+      "labelRendered": true,
+      "imageStatus": 200,
+      "imageType": "image/webp",
+      "inSitemap": true
+    },
+    {
+      "code": "P100-SUPREMO",
+      "active": true,
+      "pageStatus": 200,
+      "eanRendered": true,
+      "summaryRendered": true,
+      "labelRendered": true,
+      "imageStatus": 200,
+      "imageType": "image/webp",
+      "inSitemap": true
+    },
+    {
+      "code": "NUT-VISARIS",
+      "active": true,
+      "pageStatus": 200,
+      "eanRendered": true,
+      "summaryRendered": true,
+      "labelRendered": true,
+      "imageStatus": 200,
+      "imageType": "image/webp",
+      "inSitemap": true
+    }
+  ],
+  "contactEvidence": {
+    "ticket": "cfe9cc62-3619-4490-8f2c-9a93449df34e",
+    "ticketState": [
+      {
+        "status": "aberto"
+      }
+    ],
+    "queue": [
+      {
+        "audience": "customer",
+        "event": "support_received",
+        "state": "sent",
+        "attempts": 1,
+        "sent_at": "2026-12-01T02:58:43.360Z",
+        "error_code": null
+      },
+      {
+        "audience": "store",
+        "event": "support_received",
+        "state": "sent",
+        "attempts": 1,
+        "sent_at": "2026-12-01T02:58:45.951Z",
+        "error_code": null
+      }
+    ],
+    "notices": [
+      {
+        "kind": "support_received",
+        "created_at": "2026-12-01T02:58:38.705Z",
+        "read": false
+      }
+    ],
+    "ownInterest": [
+      {
+        "audience": "customer",
+        "event": "join_received",
+        "state": "sent",
+        "attempts": 1,
+        "sent_at": "2026-12-01T03:00:24.547Z",
+        "error_code": null
+      },
+      {
+        "audience": "store",
+        "event": "join_received",
+        "state": "sent",
+        "attempts": 1,
+        "sent_at": "2026-12-01T03:05:18.043Z",
+        "error_code": null
+      }
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 # Revisão consolidada — 30/11/2026
 
+**Atualização de 01/12/2026:** a versão `4675252` foi publicada em produção. Interesse e abertura de atendimento tiveram recebimento comprovado nas caixas do cliente e da loja. Veja [publicação e conferência final](publicacao-verificacao-final.md) e [resultados HTTP e fila persistida](publicacao-verificacao-final.json). As verificações abaixo preservam o histórico local; a seção final foi atualizada com o que ainda depende de conferência.
+
 ## Concluído nesta continuação
 
 - **Sete vídeos analisados:** seis rótulos individuais e uma visão geral. Os seis capilares já cadastrados receberam pH, finalidade descrita na embalagem, precauções, sequência das máscaras e ingredientes destacados legíveis. Shampoo Equilibrium e Detox: pH 4,5–5,5. Máscaras: pH 3,8–4,8. Sequência numerada: Amino Repair (1), Protein Force (2), Lipid Control (3), Hydra Balance (4). As máscaras mantêm pausa de cinco minutos. A lista de ingredientes é explicitamente parcial: a resolução dos vídeos não permite transcrever com segurança todas as linhas pequenas.
@@ -25,7 +27,7 @@ As migrações `202611300001_contact_delivery_completion.sql` e `202611300002_ac
 | Dispositivos | Controles em conjunto preservados; acrescentadas lista real e revogação individual de outra sessão. |
 | Novos produtos | Oito já registrados com fotos oficiais; Visaris mantém informações das fotos anteriores e os seis capilares foram enriquecidos com os vídeos atuais. |
 | Computador e celular | Componentes responsivos compartilhados e prévias da mesma compilação; teste físico completo não foi certificado nesta etapa. |
-| Entrada em conta mostrando versão antiga | Correção anterior do retorno de login para a mesma prévia preservada. O endereço público ainda depende de publicação dessa versão. |
+| Entrada em conta mostrando versão antiga | Correção do retorno de login para a mesma prévia preservada. Versão atual publicada no endereço público; conta autenticada conferida com indicação de benefício, preço original riscado e percentual. |
 
 ## Verificações
 
@@ -38,10 +40,10 @@ As migrações `202611300001_contact_delivery_completion.sql` e `202611300002_ac
 
 ## O que permanece sem comprovação final
 
-1. **Publicação:** esta continuação atualizou a prévia local e os dados indicados no banco; não publicou a nova compilação no endereço da Netlify. O impedimento anterior registrado era a pausa de publicações por créditos; não foi reconferido agora.
-2. **E-mails reais:** testes usaram transporte simulado. A configuração local de SMTP estava desativada/incompleta; recebimento nas caixas da loja e do cliente e execução do agendamento público não foram comprovados. Não foram enviados e-mails de teste a clientes nesta etapa.
+1. **Painel administrativo autenticado:** falta conferir visualmente o ciclo de resposta do atendimento de teste, seu aviso no painel e os filtros do relatório na versão publicada. A sessão disponível é de cliente; o painel exige entrada com uma conta administradora existente. O aviso do teste já existe no banco como não lido. A navegação foi retomada com autorização do usuário; não há mais o impedimento anterior da ferramenta.
+2. **Resposta por e-mail:** abertura de atendimento e interesse chegaram às duas caixas reais. Falta comprovar nas caixas o evento de resposta do administrador, que depende da entrada indicada acima. A fila automática de interesse executou após a publicação, com os dois registros enviados em uma tentativa; não houve reenvio em massa do histórico.
 3. **Pagamento e histórico:** continuam sem nova comprovação a liberação de débito pelo provedor, compensação de boleto e os oito pedidos antigos sem documento suficiente. Não houve cobrança real nem criação de aprovações artificiais.
-4. **Navegador e aparelhos:** a ferramenta de conferência visual interrompeu o acesso por não conseguir confirmar o endereço da janela. Não houve contorno dessa interrupção. Revisão administrativa autenticada, organização adicional de abas, instalação física e desempenho em Android/iPhone permanecem sem nova prova.
+4. **Aparelhos físicos:** busca e ficha de produto foram conferidas no navegador em largura de celular, sem rolagem horizontal; o selo da hospedagem que cobria a navegação foi desativado na configuração oficial. Lista paginada de sessões reais conferida; nenhuma sessão do usuário foi encerrada para testar. Instalação física e desempenho em Android/iPhone continuam sem certificação.
 5. **Conteúdo restante:** faltam trechos integralmente legíveis da composição dos capilares e o rótulo completo do Supremo 100 ml. Isso não impede os cadastros já ativos; não foram inventadas informações.
 
-Prévias locais: computador `http://localhost:3017/`; celular na mesma rede `http://192.168.100.8:3018/`. Esses endereços dependem deste computador ligado e dos servidores de prévia em execução.
+**Endereço público atualizado:** https://ozonteck-recife.netlify.app/ . Publicação `6b0e3726f877847c0048a384`, aplicação `main@4675252`. Prévias locais continuam opcionais: computador `http://localhost:3017/`; celular na mesma rede `http://192.168.100.8:3018/`, dependentes deste computador ligado.
