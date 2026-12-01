@@ -1,0 +1,90 @@
+{
+  "observedAt": "2026-12-01T07:41:43.756Z",
+  "applicationCommit": "052a8e8",
+  "deployment": "6b0e765010dcdd7aef54df50",
+  "protocol": "cfe9cc62-3619-4490-8f2c-9a93449df34e",
+  "ticket": {
+    "status": "resolvido"
+  },
+  "emails": [
+    {
+      "id": "1858c9db-e954-458c-8802-bee3299d4bef",
+      "event": "support_received",
+      "audience": "customer",
+      "state": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-01T02:58:43.360Z",
+      "error_code": null
+    },
+    {
+      "id": "b792ef00-612b-477e-9da1-996b684700bc",
+      "event": "support_received",
+      "audience": "store",
+      "state": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-01T02:58:45.951Z",
+      "error_code": null
+    },
+    {
+      "id": "36787668-0e68-4396-a25c-579d5b4a0903",
+      "event": "support_updated",
+      "audience": "customer",
+      "state": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-01T07:28:20.359Z",
+      "error_code": null
+    },
+    {
+      "id": "a016671c-ad43-421c-9a7b-4e6c2437d1cd",
+      "event": "support_updated",
+      "audience": "store",
+      "state": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-01T07:28:22.936Z",
+      "error_code": null
+    }
+  ],
+  "notices": [
+    {
+      "kind": "support_received",
+      "read": true
+    },
+    {
+      "kind": "support_updated",
+      "read": true
+    }
+  ],
+  "sales": {
+    "confirmed": 1,
+    "total": "9.99",
+    "needs_review": 8
+  },
+  "browserEvidence": {
+    "clientUpdatedWithoutReload": true,
+    "responseObservedAfterMs": 1205,
+    "mobileReport": {
+      "viewport": 390,
+      "clientWidth": 375,
+      "scrollWidth": 375
+    },
+    "csv": {
+      "downloaded": true,
+      "dataRows": 1
+    }
+  },
+  "inboxEvidence": {
+    "customer": {
+      "subject": "Resposta ao seu atendimento — Ozonteck Recife",
+      "gmailId": "1a230812918faff2",
+      "messageId": "<36787668-0e68-4396-a25c-579d5b4a0903@ozonteck-recife.netlify.app>",
+      "matchesOutboxJob": true,
+      "inbox": true,
+      "receivedAt": "2026-12-01T07:28:19Z"
+    },
+    "store": {
+      "subject": "Resposta registrada — Ozonteck Recife",
+      "inbox": true,
+      "receivedAtLocal": "2026-12-01 04:28 America/Fortaleza"
+    }
+  }
+}

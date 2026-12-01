@@ -31,12 +31,31 @@ O sinal contém somente assunto, público, revisão e identificadores técnicos.
 - Verificação SQL descartável: isolamento de titular, terceiro, visitante, administrador e segunda etapa; proibição de sinais forjados; manutenção dos dois e-mails de resposta; atualização após exclusão e moderação.
 - Arquivo de conferência remota: [verificacao-sincronizacao-2026-12-01.json](verificacao-sincronizacao-2026-12-01.json).
 
-Publicação e ensaio visual da resposta real serão registrados abaixo após sua execução. Os testes locais não representam recebimento em caixa de entrada nem homologação de cobrança.
+Os testes locais não representam recebimento em caixa de entrada nem homologação de cobrança. As provas externas acrescentadas estão a seguir.
+
+## Publicação e prova entre duas contas
+
+- **Publicado `main@052a8e8`** em https://ozonteck-recife.netlify.app/ . [Publicação Netlify](https://app.netlify.com/projects/ozonteck-recife/deploys/6b0e765010dcdd7aef54df50), concluída automaticamente em 1min11s. Não foi disparada uma segunda compilação da hospedagem.
+- Entradas de administrador e cliente foram mantidas em perfis de navegador separados. Pelo aviso administrativo foi aberto o atendimento técnico `cfe9cc62-3619-4490-8f2c-9a93449df34e`, e seu aviso foi marcado como lido somente após o carregamento do registro.
+- **Responder e resolver** executado uma única vez. A resposta apareceu no cliente em **1.205 ms, sem recarregar ou navegar a página**; situação alterada para `resolvido`.
+- A central passou de dois para um atendimento aberto, recebeu o aviso da resposta e abriu o mesmo registro. Sua leitura foi confirmada, com redução do contador de não lidas. Os dois avisos do ensaio estão lidos no banco.
+- **Resposta recebida nas duas caixas reais.** Cliente: “Resposta ao seu atendimento — Ozonteck Recife”, Gmail `1a230812918faff2`, INBOX, 07:28:19 UTC. O Message-ID corresponde exatamente ao registro da fila `36787668-0e68-4396-a25c-579d5b4a0903`. Loja: “Resposta registrada — Ozonteck Recife”, INBOX às 04:28 locais, corpo e link com o protocolo correto. Mensagens antigas com assunto semelhante não foram usadas como essa prova.
+- Banco confirma quatro envios do ensaio (abertura e resposta, cliente e loja), todos `sent`, uma tentativa cada e sem erro. O formulário não foi repetido para enviar e-mail novamente.
+- **Relatório, banco e CSV coincidem:** um pagamento aprovado, R$ 9,99; os oito pedidos antigos sem comprovação permanecem separados do faturamento. O botão Exportar CSV gerou `vendas-2000-01-01-2026-12-01.csv`, com cabeçalho e uma linha correta. A captura do evento de download da ferramenta expirou, mas o arquivo realmente gravado na pasta Downloads foi aberto e conferido; não houve repetição do clique.
+- Relatório administrativo conferido em janela de 390 × 844: largura útil e conteúdo iguais a 375 px, sem rolagem horizontal. A configuração temporária de tamanho foi removida depois da revisão.
+- As duas prévias locais foram reiniciadas com a compilação nova, para evitar a versão antiga aberta no computador e na rede local. Somente os dois processos previamente identificados foram substituídos.
+- **Dezessete roteiros SQL de integração passaram**. Compilação de produção final e revisão do código corrigido passaram. HTTP da publicação nova confirmou novamente a identidade, os arquivos de marca e a permissão de rastreamento.
+
+Evidência persistida: [teste-fluxos-publicados-2026-12-01.json](teste-fluxos-publicados-2026-12-01.json). Não houve cobrança nova, mudança de preço, estoque ou aprovação artificial de pedidos para realizar esse ensaio.
 
 ## Demanda adicional: nome no Google
 
 O usuário pediu que o nome mostrado acima do resultado seja **Ozonteck Recife**, em vez de Netlify, e que a loja seja encontrada pela busca da marca. A versão pública anterior já passou na conferência HTTP de `WebSite.name`, `og:site_name`, título, ícones e permissão de rastreamento com essa identidade. O resultado fotografado conserva o título e o texto antigos indexados pelo Google.
 
-A próxima ação é conferir a propriedade no Search Console e, se disponível, solicitar o novo rastreamento da página inicial. O Google escolhe automaticamente o nome exibido e a posição; marcação correta e pedido de rastreamento não garantem mudança imediata nem primeiro lugar. Nenhum domínio ou anúncio foi comprado.
+A propriedade foi aberta no Search Console pela conta já autorizada. A página inicial está indexada, mas sua **última leitura era de 30/10/2026 às 07:06:28**, anterior à atualização de identidade publicada em novembro. Esse registro sugere que a apresentação fotografada conserva a versão anterior às mudanças; a nova publicação informa `Ozonteck Recife` em título, nome estruturado e Open Graph, comprovados por HTTP.
+
+O pedido individual de novo rastreamento de 01/12 foi **recusado por cota diária excedida**. Não foi repetido. O sitemap existente havia sido lido em 28/11, antes dos oito cadastros novos; o mesmo `/sitemap.xml` atualizado foi reenviado uma vez. O Google confirmou **“Sitemap enviado”**, e a tabela passou a registrar envio em 01/12/2026. Isso confirma o aceite do mapa, não uma nova leitura ou indexação das páginas.
+
+O Google escolhe automaticamente o nome exibido e a posição; marcação correta e sitemap não garantem mudança imediata nem primeiro lugar. Nenhum domínio ou anúncio foi comprado. O acompanhamento da próxima leitura continua dependente do Google.
 
 Referências oficiais: [nome do site](https://developers.google.com/search/docs/appearance/site-names), [pedido de novo rastreamento](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl), [Postgres Changes e autorização](https://supabase.com/docs/guides/realtime/postgres-changes).

@@ -1,5 +1,7 @@
 # Publicação e conferência final
 
+**Registro histórico da etapa `4675252`.** A aplicação avançou para `052a8e8` em 01/12, e a resposta real, os dois e-mails, a sincronização entre contas, notificações e relatório já foram conferidos. Estado atual: [integração entre administração e cliente](integracao-adm-cliente-2026-12-01.md).
+
 Conferência realizada entre a noite de 30/11 e a madrugada de 01/12/2026, horário de Fortaleza. Este registro complementa a [revisão consolidada](revisao-consolidada-2026-11-30.md), sem substituir os resultados locais anteriores.
 
 ## Publicação concluída

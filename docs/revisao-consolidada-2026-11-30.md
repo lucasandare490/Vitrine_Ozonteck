@@ -1,6 +1,6 @@
 # Revisão consolidada — 30/11/2026
 
-**Atualização de 01/12/2026:** a versão `4675252` foi publicada em produção. Interesse e abertura de atendimento tiveram recebimento comprovado nas caixas do cliente e da loja. Veja [publicação e conferência final](publicacao-verificacao-final.md) e [resultados HTTP e fila persistida](publicacao-verificacao-final.json). As verificações abaixo preservam o histórico local; a seção final foi atualizada com o que ainda depende de conferência.
+**Atualização de 01/12/2026:** aplicação **`052a8e8` publicada**, com sinais de atualização entre painel e conta do cliente. Interesse, abertura e resposta de atendimento tiveram recebimento comprovado nas duas caixas. A resposta apareceu no cliente sem recarga em cerca de 1,2 segundo. Relatório e CSV foram confrontados com o banco. Veja o [registro atual da integração](integracao-adm-cliente-2026-12-01.md) e a [prova do ensaio publicado](teste-fluxos-publicados-2026-12-01.json). A [publicação anterior](publicacao-verificacao-final.md) conserva o histórico da etapa `4675252`.
 
 ## Concluído nesta continuação
 
@@ -40,10 +40,10 @@ As migrações `202611300001_contact_delivery_completion.sql` e `202611300002_ac
 
 ## O que permanece sem comprovação final
 
-1. **Painel administrativo autenticado:** falta conferir visualmente o ciclo de resposta do atendimento de teste, seu aviso no painel e os filtros do relatório na versão publicada. A sessão disponível é de cliente; o painel exige entrada com uma conta administradora existente. O aviso do teste já existe no banco como não lido. A navegação foi retomada com autorização do usuário; não há mais o impedimento anterior da ferramenta.
-2. **Resposta por e-mail:** abertura de atendimento e interesse chegaram às duas caixas reais. Falta comprovar nas caixas o evento de resposta do administrador, que depende da entrada indicada acima. A fila automática de interesse executou após a publicação, com os dois registros enviados em uma tentativa; não houve reenvio em massa do histórico.
+1. **Google:** nome `Ozonteck Recife`, metadados e rastreamento conferidos na versão publicada. A indexação ainda utilizava leitura de 30/10; solicitação individual recusada por cota diária. Sitemap atualizado reenviado e aceito em 01/12. Próxima leitura, nome escolhido no resultado e posição continuam dependentes do Google.
+2. **Demais transações comerciais:** abertura e resposta do administrador comprovadas nas duas caixas; notificações, protocolo, situação resolvida, atualização da tela do cliente e CSV conferidos. Isso não homologa novas cobranças nem recebimento de todos os tipos de evento de pagamento por e-mail, que continuam condicionados ao provedor e às situações reais abaixo. Não houve reenvio em massa do histórico.
 3. **Pagamento e histórico:** continuam sem nova comprovação a liberação de débito pelo provedor, compensação de boleto e os oito pedidos antigos sem documento suficiente. Não houve cobrança real nem criação de aprovações artificiais.
 4. **Aparelhos físicos:** busca e ficha de produto foram conferidas no navegador em largura de celular, sem rolagem horizontal; o selo da hospedagem que cobria a navegação foi desativado na configuração oficial. Lista paginada de sessões reais conferida; nenhuma sessão do usuário foi encerrada para testar. Instalação física e desempenho em Android/iPhone continuam sem certificação.
 5. **Conteúdo restante:** faltam trechos integralmente legíveis da composição dos capilares e o rótulo completo do Supremo 100 ml. Isso não impede os cadastros já ativos; não foram inventadas informações.
 
-**Endereço público atualizado:** https://ozonteck-recife.netlify.app/ . Publicação `6b0e3726f877847c0048a384`, aplicação `main@4675252`. Prévias locais continuam opcionais: computador `http://localhost:3017/`; celular na mesma rede `http://192.168.100.8:3018/`, dependentes deste computador ligado.
+**Endereço público atualizado:** https://ozonteck-recife.netlify.app/ . Publicação `6b0e765010dcdd7aef54df50`, aplicação `main@052a8e8`. Prévias locais reiniciadas com a mesma compilação: computador `http://localhost:3017/`; celular na mesma rede `http://192.168.100.8:3018/`, dependentes deste computador ligado.
