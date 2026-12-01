@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, ChevronRight, FileText, MapPin, MessageCircle, Package, ShieldCheck, Star, Truck } from 'lucide-react';
 import ProductActions from '@/components/ProductActions';
 import ProductGallery from '@/components/ProductGallery';
+import ProductLiveUpdates from '@/components/ProductLiveUpdates';
 import ProductFavorite from '@/components/ProductFavorite';
 import ProductCard from '@/components/ProductCard';
 import { getProduct, getRelatedProducts } from '@/lib/server/products';
@@ -56,6 +57,7 @@ export default async function ProductPage({ params }: Props) {
     ] },
   ] };
   return <main className="product-page min-h-screen bg-[#f5f8f8] pb-10 text-slate-900">
+    <ProductLiveUpdates />
     {!isTestProduct(product) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeStructuredData(structured) }} />}
     <div className="mx-auto w-full max-w-[1360px] px-4 py-5 sm:px-6 lg:px-10 lg:py-7">
       <nav aria-label="Caminho de navegação" className="mb-6 text-xs text-slate-500"><ol className="flex flex-wrap items-center gap-x-2 gap-y-1"><li><BackButton className="inline-flex min-h-11 items-center gap-1.5 rounded-md hover:text-teal-800 focus-visible:outline-teal-700"><ArrowLeft size={13} aria-hidden="true" />Voltar</BackButton></li><li aria-hidden="true"><ChevronRight size={12} /></li><li className="break-words" aria-current="page">{product.name}</li></ol></nav>

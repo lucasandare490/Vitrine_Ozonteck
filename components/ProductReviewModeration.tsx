@@ -1,7 +1,8 @@
 'use client';
 import Pagination from './Pagination';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 import { supabase } from '@/lib/supabase';
 type Review = { id: string; pedido_id: string; produto_id: string; nome: string; nota: number; comentario: string; publicado: boolean; produto?: string };
 
@@ -11,18 +12,29 @@ export default function ProductReviewModeration() {
   const [page, setPage] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  async function load(next = 0) {
+  const readState = useRef({ active: false, version: 0 });
+  useEffect(() => { const state=readState.current; state.active=true; return()=>{state.active=false;state.version++;}; },[]);
+  const load = useCallback(async (next = 0) => {
+    const state=readState.current, version=++state.version;
     setOpen(true); setBusy(true); setError('');
     try {
       const { data, error } = await supabase.from('avaliacoes_produtos').select('id, pedido_id, produto_id, nome, nota, comentario, publicado, produtos(name, code)').order('created_at', { ascending: false }).order('id').range(next * 20, next * 20 + 19);
+      if (!state.active || version!==state.version) return;
       if (error) throw error;
       setItems((data || []).map(item => {
         const product = Array.isArray(item.produtos) ? item.produtos[0] : item.produtos;
         return { ...item, produto: `${product ? `${product.name} (${product.code})` : item.produto_id} · Pedido #${item.pedido_id.split('-')[0]}` };
       })); setPage(next);
-    } catch { setError('Não foi possível consultar as avaliações de produtos.'); }
-    finally { setBusy(false); }
-  }
+    } catch { if(state.active && version===state.version)setError('Não foi possível consultar as avaliações de produtos.'); }
+    finally { if(state.active && version===state.version)setBusy(false); }
+  },[]);
+  useEffect(() => {
+    if(!open)return;
+    const update=()=>void load(page);
+    const stopSync=subscribeStoreUpdates(['reviews'],update);
+    const timer=window.setInterval(()=>{if(!document.hidden)update();},30000);
+    return()=>{stopSync();window.clearInterval(timer);};
+  },[open,page,load]);
   async function moderate(review: Review) {
     setBusy(true); setError('');
     try {

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { History } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 import { orderAddressText, type OrderContactAddress } from '@/lib/order-contact';
 type Change = { id: string; pedido_id: string; novo_pedido_id: string | null; motivo: string; created_at: string; antes: { endereco?: OrderContactAddress }; nova: { endereco_entrega: OrderContactAddress | null } | null };
 export default function AdminOrderChanges() {
@@ -16,7 +17,8 @@ export default function AdminOrderChanges() {
     void load();
     const refresh = () => { if (!document.hidden) void load(); };
     const timer = setInterval(refresh, 30000); window.addEventListener('focus', refresh);
-    return () => { active = false; clearInterval(timer); window.removeEventListener('focus', refresh); };
+    const stopSync = subscribeStoreUpdates(['orders'], refresh);
+    return () => { active = false; stopSync(); clearInterval(timer); window.removeEventListener('focus', refresh); };
   }, []);
   const labels: Record<string, string> = { pagamento: 'Forma de pagamento', endereco: 'Endereço', dados: 'Dados do comprador' };
   return <section id="compras-alteradas" className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-neutral-700 dark:bg-neutral-900" aria-label="Compras com alterações">

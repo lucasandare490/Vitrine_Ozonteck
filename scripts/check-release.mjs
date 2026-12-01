@@ -28,6 +28,7 @@ const sql = [
   ['contact-notifications', 'check-contact-notifications.mjs'],
   ['delivery-completion', 'check-delivery-completion.mjs'],
   ['account-sessions', 'check-account-sessions.mjs'],
+  ['store-update-signals', 'check-store-update-signals.mjs'],
   ['pickup-ready', 'check-pickup-ready.mjs'],
   ['email-queue', 'check-email-outbox.mjs'],
   ['rate-limit', 'check-database-rate-limit.mjs'],

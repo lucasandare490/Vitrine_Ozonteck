@@ -3,6 +3,7 @@ import AppDialog from '@/components/AppDialog';
 
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { supabase } from '@/lib/supabase';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 import { Package, Plus, Search, Edit, Trash2, Image as ImageIcon, Loader2, AlertCircle, Filter, ArchiveRestore, ArchiveX, UploadCloud, ExternalLink } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { PRODUCT_IMAGE_POLICY, validateImageUpload } from '@/lib/uploads';
@@ -35,6 +36,7 @@ export default function ProdutosAdmin() {
   const [produtos, setProdutos] = useState<AdminProduct[]>([]);
   const [categorias, setCategorias] = useState<CategoryOption[]>([]); 
   const [loading, setLoading] = useState(true);
+  const readState = useRef({ active: false, version: 0 });
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -57,8 +59,9 @@ export default function ProdutosAdmin() {
     isOpen: boolean; id: string; name: string; type: 'soft' | 'hard' | null;
   }>({ isOpen: false, id: '', name: '', type: null });
 
-  const fetchData = async () => {
-    setLoading(true);
+  const fetchData = async (background = false) => {
+    const state = readState.current, version = ++state.version;
+    if (!background) setLoading(true);
     const [resProdutos, resCategorias] = await Promise.all([
       supabase
         .from('produtos')
@@ -67,6 +70,7 @@ export default function ProdutosAdmin() {
       supabase.from('categorias').select('name').is('archived_at', null).order('name', { ascending: true })
     ]);
 
+    if (!state.active || version !== state.version) return;
     if (resProdutos.error) toast.error(`Erro produtos: ${resProdutos.error.message}`);
     else setProdutos(resProdutos.data || []);
 
@@ -77,9 +81,13 @@ export default function ProdutosAdmin() {
   };
 
   useEffect(() => {
+    const state = readState.current; state.active = true;
     const category = new URLSearchParams(window.location.search).get('categoria');
     const timer = window.setTimeout(() => { if (category) setSelectedCategory(category); void fetchData(); }, 0);
-    return () => window.clearTimeout(timer);
+    const update = () => { if (!document.hidden) void fetchData(true); };
+    const stopSync = subscribeStoreUpdates(['catalog'], update);
+    const fallback = window.setInterval(update, 30000);
+    return () => { state.active = false; state.version++; stopSync(); window.clearInterval(fallback); window.clearTimeout(timer); };
   }, []);
 
   const filterCategories = [...new Set([...categorias.map(category => category.name), ...produtos.map(product => product.category)].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));

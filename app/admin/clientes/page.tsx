@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { supabase } from '@/lib/supabase';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 import { Users, Search, Loader2, AlertCircle, Mail, Phone, MapPin, Calendar } from 'lucide-react';
 import toast from 'react-hot-toast';
 import PaginatedGrid from '@/components/PaginatedGrid';
@@ -29,12 +30,17 @@ export default function CarteiraClientes() {
   const [benefitRevision, setBenefitRevision] = useState(0);
   const activity = useMemo(() => customerActivity(purchases), [purchases]);
   const fetching = useRef(false);
+  const readState = useRef({ active: false, queued: false });
 
-  const fetchClientes = async (background = false) => {
-    if (fetching.current) return;
+  const fetchClientes = useCallback(async (background = false): Promise<void> => {
+    const state=readState.current;
+    if(!state.active)return;
+    if (fetching.current) {state.queued=true;return;}
     fetching.current = true;
     if (!background) setLoading(true);
     setLoadError('');
+    do {
+    state.queued=false;
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error('Entre novamente para acessar os clientes.');
@@ -58,24 +64,29 @@ export default function CarteiraClientes() {
         allPurchases.push(...(data || []));
         if (!data || data.length < 500) break;
       }
+      if(state.active){
       setClientes(allClients);
       setPurchases(allPurchases);
       setBenefitRevision(value => value + 1);
+      }
     } catch (cause) {
-      setLoadError(cause instanceof Error ? cause.message : 'Não foi possível carregar os clientes.');
+      if(state.active)setLoadError(cause instanceof Error ? cause.message : 'Não foi possível carregar os clientes.');
     } finally {
-      fetching.current = false;
-      setLoading(false);
+      if(state.active)setLoading(false);
     }
-  };
+    }while(state.active&&state.queued);
+    fetching.current=false;
+  }, []);
 
   useEffect(() => {
+    const state=readState.current;state.active=true;
     const timer = window.setTimeout(() => void fetchClientes(), 0);
     const refresh = () => { if (document.visibilityState === 'visible') void fetchClientes(true); };
     const interval = window.setInterval(refresh, 30000);
     window.addEventListener('focus', refresh);
-    return () => { window.clearTimeout(timer); window.clearInterval(interval); window.removeEventListener('focus', refresh); };
-  }, []);
+    const stopSync = subscribeStoreUpdates(['customers','orders'], refresh);
+    return () => { state.active=false;state.queued=false;stopSync(); window.clearTimeout(timer); window.clearInterval(interval); window.removeEventListener('focus', refresh); };
+  }, [fetchClientes]);
 
   // OTIMIZAÇÃO: Memoriza a lista de clientes para evitar lags no input
   const clientesFiltrados = useMemo(() => {

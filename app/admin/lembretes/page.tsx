@@ -1,4 +1,5 @@
 'use client';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 import Pagination from '@/components/Pagination';
 import { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -32,8 +33,10 @@ export default function RemindersPage() {
     refresh.current = load;
     const first = setTimeout(() => void load(), 0);
     const timer = setInterval(() => { if (!document.hidden) void load(); }, 30000);
+    const stopSync = subscribeStoreUpdates(['reminders'], load);
     return () => {
       active = false; refresh.current = null;
+      stopSync();
       clearTimeout(first); clearInterval(timer);
     };
   }, [done, page]);

@@ -1,4 +1,5 @@
 'use client';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BadgeCheck, Info, Loader2 } from 'lucide-react';
@@ -52,8 +53,9 @@ export default function CustomerBenefitControl({ userId, customerName, refreshKe
     state.mounted = true;
     state.userId = userId;
     const timer = window.setTimeout(() => void load(), 0);
-    return () => { state.mounted = false; state.request++; window.clearTimeout(timer); };
-  }, [load, refreshKey, userId]);
+    const stopSync = detailed ? subscribeStoreUpdates(['customers'], load) : () => {};
+    return () => { state.mounted = false; state.request++; stopSync(); window.clearTimeout(timer); };
+  }, [load, refreshKey, userId, detailed]);
 
   async function save() {
     const state = session.current;

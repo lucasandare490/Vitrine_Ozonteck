@@ -7,6 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import { useNotificationArrival } from '@/lib/admin-notification-navigation';
 import { notifyContact } from '@/lib/contact-notification';
 import { supabase } from '@/lib/supabase';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 
 type Ticket = { id: string; subject: string; message: string; status: string; response: string | null; created_at: string };
 export default function SupportTickets({ admin = false }: { admin?: boolean }) {
@@ -68,6 +69,7 @@ function SupportTicketsContent({ admin }: { admin: boolean }) {
     const timer = window.setInterval(() => { if (!document.hidden) void load(); }, 30000);
     const focus = () => { void load(); };
     window.addEventListener('focus', focus);
+    const stopSync = subscribeStoreUpdates(['support'], focus);
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (!['SIGNED_IN', 'SIGNED_OUT', 'USER_UPDATED'].includes(event)) return;
       const nextUser = session?.user.id ?? null;
@@ -83,6 +85,7 @@ function SupportTicketsContent({ admin }: { admin: boolean }) {
     });
     return () => {
       mounted.current = false; currentLoad.current = null; requestGeneration.current++;
+      stopSync();
       subscription.unsubscribe(); window.clearTimeout(initial); window.clearTimeout(authTimer);
       window.clearInterval(timer); window.removeEventListener('focus', focus);
     };

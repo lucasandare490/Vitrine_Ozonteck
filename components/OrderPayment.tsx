@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Copy, ExternalLink, RefreshCw, CheckCircle2, Clock } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import OrderChangeActions from './OrderChangeActions';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 
 type PaymentDetails = {
   orderId: string; orderStatus: string; status: string; amount: number; method: string; type: string;
@@ -51,7 +52,8 @@ export default function OrderPayment({ orderId, onStatusChange }: { orderId: str
     const refresh = () => void update();
     window.addEventListener('focus', refresh);
     document.addEventListener('visibilitychange', refresh);
-    return () => { active = false; controller.abort(); clearInterval(interval); window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); };
+    const stopSync = subscribeStoreUpdates(['orders'], refresh);
+    return () => { active = false; stopSync(); controller.abort(); clearInterval(interval); window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); };
   }, [orderId, retry]);
   const copy = useCallback(async (value: string) => {
     try { await navigator.clipboard.writeText(value); setCopied(true); }

@@ -91,4 +91,14 @@ export async function deliverOneCustomerEmail(target?: ContactTarget): Promise<E
   }
 }
 
-export default async function deliverCustomerEmail() { await deliverOneCustomerEmail(); }
+/** Drain a small batch; the database still enforces leases, daily caps and priority. */
+export async function drainCustomerEmails(deliver = deliverOneCustomerEmail, now = Date.now) {
+  const deadline = now() + 5000;
+  // Start another SMTP attempt only in this short window. Even a slow final
+  // attempt keeps its existing transport timeouts; no parallel duplicate sends.
+  for (let count = 0; count < 4 && now() < deadline; count++) {
+    const result = await deliver();
+    if (result !== 'sent' && result !== 'skipped') break;
+  }
+}
+export default async function deliverCustomerEmail() { await drainCustomerEmails(); }

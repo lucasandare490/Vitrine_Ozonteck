@@ -1,7 +1,8 @@
 'use client';
 import Pagination from './Pagination';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 import { supabase } from '@/lib/supabase';
 
 type Review = { id: string; pedido_id: string | null; nome_cliente: string; nota: number; comentario: string | null; publicado: boolean };
@@ -12,15 +13,26 @@ export default function StoreReviewModeration() {
   const [page,setPage]=useState(0);
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
-  async function load(next=0) {
+  const readState=useRef({active:false,version:0});
+  useEffect(()=>{const state=readState.current;state.active=true;return()=>{state.active=false;state.version++;};},[]);
+  const load=useCallback(async(next=0)=>{
+    const state=readState.current,version=++state.version;
     setOpen(true);setBusy(true);setError('');
     try {
       const {data,error}=await supabase.from('avaliacoes').select('id,pedido_id,nome_cliente,nota,comentario,publicado').order('created_at',{ascending:false}).order('id').range(next*20,next*20+19);
+      if(!state.active||version!==state.version)return;
       if(error) throw error;
       setItems(data || []);setPage(next);
-    } catch { setError('Não foi possível carregar a moderação da loja. Confirme a instalação da atualização de avaliações no banco.'); }
-    finally {setBusy(false);}
-  }
+    } catch {if(state.active&&version===state.version)setError('Não foi possível carregar a moderação da loja. Confirme a instalação da atualização de avaliações no banco.');}
+    finally {if(state.active&&version===state.version)setBusy(false);}
+  },[]);
+  useEffect(()=>{
+    if(!open)return;
+    const update=()=>void load(page);
+    const stopSync=subscribeStoreUpdates(['reviews'],update);
+    const timer=window.setInterval(()=>{if(!document.hidden)update();},30000);
+    return()=>{stopSync();window.clearInterval(timer);};
+  },[open,page,load]);
   async function moderate(item:Review) {
     setBusy(true);setError('');
     try {

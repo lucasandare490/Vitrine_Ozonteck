@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Star } from 'lucide-react';
 import { reviewImageUrl, type ReviewPage } from '@/lib/product-reviews';
 import ReviewImages from './ReviewImages';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 
 export default function ProductReviews({ code }: { code: string }) {
   const section = useRef<HTMLElement>(null);
@@ -19,6 +20,10 @@ export default function ProductReviews({ code }: { code: string }) {
   const [retry, setRetry] = useState(0);
   const requestKey = `${code}:${stars}:${sort}:${images}:${page}:${retry}`;
   const loading = visible && resolvedKey !== requestKey;
+  useEffect(() => {
+    if (!visible) return;
+    return subscribeStoreUpdates(['reviews'], () => setRetry(value => value + 1));
+  }, [visible]);
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect(); } }, { rootMargin: '300px' });
     if (section.current) observer.observe(section.current);

@@ -55,11 +55,11 @@ function worker(options: { event?: string; supportOwner?: string; order?: object
     '../../lib/customer-email': { renderCustomerEmail },
     '../../lib/customer-email-delivery': { emailRetry, shouldDeliverOrderEmail, customerEmailConfiguration },
   };
-  const exported: { default?: () => Promise<void> } = {};
+  const exported: { default?: () => Promise<void>; drainCustomerEmails?: (deliver:()=>Promise<string>,now?:()=>number)=>Promise<void> } = {};
   vm.runInNewContext(code, { exports: exported, URL, Date, process: { env: {
     CUSTOMER_EMAIL_ENABLED: options.enabled === false ? 'false' : 'true', NEXT_PUBLIC_SUPABASE_URL: 'https://db.example.invalid', SUPABASE_SERVICE_ROLE_KEY: 'fixture', SMTP_USER: 'store@example.invalid', SMTP_APP_PASSWORD: 'fixture', NEXT_PUBLIC_SITE_URL: 'https://store.example.invalid',
   } }, require: (name: keyof typeof mocks) => { assert.ok(name in mocks); return mocks[name]; } });
-  return { run: () => exported.default!(), messages, updates, claims: () => claims };
+  return { run: () => exported.default!(), drain: exported.drainCustomerEmails!, messages, updates, claims: () => claims };
 }
 
 test('support worker sends to confirmed owner, acknowledges lease and does not resend sent job', async () => {
@@ -105,4 +105,18 @@ test('SMTP accepted with failed acknowledgement is held for review instead of re
 test('disabled worker neither claims nor sends', async () => {
   const fixture = worker({ enabled: false }); await fixture.run();
   assert.equal(fixture.claims(), 0); assert.equal(fixture.messages.length, 0);
+});
+
+test('scheduled delivery drains at most four jobs and stops on transport or queue failure', async () => {
+  const fixture=worker();let calls=0;
+  await fixture.drain(async()=>{calls++;return 'sent';});assert.equal(calls,4);
+  for(const status of ['configuration_pending','no_due_job','queue_unavailable','retry_pending','failed','accepted_ack_uncertain']) {
+    calls=0;await fixture.drain(async()=>{calls++;return status;});assert.equal(calls,1,status);
+  }
+});
+
+test('scheduled delivery does not start another SMTP attempt after its batch window', async () => {
+  const fixture=worker();let calls=0,time=0;
+  await fixture.drain(async()=>{calls++;time+=6000;return 'sent';},()=>time);
+  assert.equal(calls,1);
 });

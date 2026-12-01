@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 import { supabase } from '@/lib/supabase';
 import { Tag, Plus, Archive, ArchiveRestore, Loader2, AlertCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -17,17 +18,20 @@ type Categoria = {
 export default function CategoriasAdmin() {
   const [categorias, setCategorias] = useState<Categoria[]>([]);
   const [loading, setLoading] = useState(true);
+  const readState = useRef({ active: false, version: 0 });
   const [novaCategoria, setNovaCategoria] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [archived, setArchived] = useState(false);
   const [pending, setPending] = useState<Categoria | null>(null);
 
-  const fetchCategorias = async () => {
-    setLoading(true);
+  const fetchCategorias = async (background = false) => {
+    const state = readState.current, version = ++state.version;
+    if (!background) setLoading(true);
     const { data, error } = await supabase
       .from('categorias')
       .select('id, name, created_at, archived_at')
       .order('name', { ascending: true });
+    if (!state.active || version !== state.version) return;
     if (error) {
       toast.error(`Erro ao carregar categorias: ${error.message}`);
     } else {
@@ -37,8 +41,12 @@ export default function CategoriasAdmin() {
   };
 
   useEffect(() => {
+    const state = readState.current; state.active = true;
     const timer = window.setTimeout(() => void fetchCategorias(), 0);
-    return () => window.clearTimeout(timer);
+    const update = () => { if (!document.hidden) void fetchCategorias(true); };
+    const stopSync = subscribeStoreUpdates(['catalog'], update);
+    const fallback = window.setInterval(update, 30000);
+    return () => { state.active = false; state.version++; stopSync(); window.clearInterval(fallback); window.clearTimeout(timer); };
   }, []);
 
   const handleAddCategoria = async (e: React.FormEvent) => {

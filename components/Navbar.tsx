@@ -1,4 +1,5 @@
 'use client';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 
 import { isRetiredProduct } from '@/lib/catalog-availability';
 import { isHiddenTestProduct as isTestProduct } from '@/lib/products';
@@ -117,6 +118,7 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
 
   useEffect(() => {
     const version = ++sessionVersion.current;
+    const versionRef = sessionVersion, viewerRef = viewer;
     const loadSession = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       if (version !== sessionVersion.current) return;
@@ -145,7 +147,10 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
       }
     });
 
-    return () => { sessionVersion.current++; viewer.current = null; subscription.unsubscribe(); };
+    const stopSync = subscribeStoreUpdates(['profile','catalog'], () => {
+      if (viewer.current) { void fetchProfile(viewer.current); void fetchQuickBuy(viewer.current); }
+    });
+    return () => { versionRef.current++; viewerRef.current = null; stopSync(); subscription.unsubscribe(); };
   }, [clearUserData, fetchProfile, fetchQuickBuy, pathname]);
 
   useEffect(() => {

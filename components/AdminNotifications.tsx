@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { getOrderStatus } from '@/lib/order-status';
 import Pagination from './Pagination';
 import { notificationHref } from '@/lib/admin-notification-navigation';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 
 type Order = { id: string; status: string; status_pagamento: string; created_at: string };
 type Notice = { id: string; kind: string; source_id: string; created_at: string; read_at: string | null };
@@ -54,7 +55,8 @@ export default function AdminNotifications() {
     void load();
     const update=()=>{if(!document.hidden)void load();};
     const timer=window.setInterval(update,30000); window.addEventListener('focus',update); window.addEventListener('store-notifications-changed',update);
-    return ()=>{active=false;window.clearInterval(timer);window.removeEventListener('focus',update);window.removeEventListener('store-notifications-changed',update);};
+    const stopSync=subscribeStoreUpdates(['notifications','support','interests','orders'],update);
+    return ()=>{active=false;stopSync();window.clearInterval(timer);window.removeEventListener('focus',update);window.removeEventListener('store-notifications-changed',update);};
   },[refresh,page,unreadOnly,view]);
   useEffect(()=>{
     if(!open)return;

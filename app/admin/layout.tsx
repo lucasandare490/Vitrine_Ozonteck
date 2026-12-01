@@ -1,4 +1,5 @@
 'use client';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 import BackButton from '@/components/BackButton';
 
 import Link from 'next/link';
@@ -60,7 +61,8 @@ const { theme, toggleTheme } = useThemeStore();
       } catch { if (active) { setAuthError('Não foi possível conferir seu acesso ao painel. Verifique a conexão e tente novamente.'); setIsAuthorized(false); } }
     };
     void checkAuth();
-    return () => { active = false; };
+    const stopSync = subscribeStoreUpdates(['profile'], checkAuth);
+    return () => { active = false; stopSync(); };
   }, [router]);
 
   const handleLogout = async () => {

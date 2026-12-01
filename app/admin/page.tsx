@@ -1,7 +1,8 @@
 'use client';
 import AppDialog from '@/components/AppDialog';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 import { supabase } from '@/lib/supabase';
 import { LayoutDashboard, TrendingUp, Package, Truck, Clock, AlertCircle, Eye, MapPin, User, CheckCircle2, Loader2, ArrowUpDown } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -35,6 +36,7 @@ type AdminOrder = {
 export default function VisaoGeralAdmin() {
   const [pedidos, setPedidos] = useState<AdminOrder[]>([]);
   const [loading, setLoading] = useState(true);
+  const readState = useRef({ active: false, version: 0 });
 
   const [pedidoSelecionado, setPedidoSelecionado] = useState<AdminOrder | null>(null);
   const [isAtualizando, setIsAtualizando] = useState(false);
@@ -42,11 +44,13 @@ export default function VisaoGeralAdmin() {
   const [ordemFila, setOrdemFila] = useState<'antigos' | 'recentes'>('antigos');
 
   async function fetchDashboardData() {
+    const state = readState.current, version = ++state.version;
     const { data, error } = await loadAllRows((from, to) => supabase
       .from('pedidos')
       .select('id, status, status_pagamento, retirada_pronta_em, valor_total, itens, endereco_entrega, created_at')
       .order('created_at', { ascending: false }).order('id').range(from, to));
 
+    if (!state.active || version !== state.version) return;
     if (error) {
       toast.error(`Erro ao carregar pedidos: ${error.message}`);
     } else {
@@ -57,11 +61,13 @@ export default function VisaoGeralAdmin() {
   }
 
   useEffect(() => {
+    const state = readState.current; state.active = true;
     const timer = window.setTimeout(() => void fetchDashboardData(), 0);
     const refresh = () => { if (document.visibilityState === 'visible') void fetchDashboardData(); };
     const interval = window.setInterval(refresh, 30000);
     window.addEventListener('focus', refresh);
-    return () => { window.clearTimeout(timer); window.clearInterval(interval); window.removeEventListener('focus', refresh); };
+    const stopSync = subscribeStoreUpdates(['orders'], refresh);
+    return () => { state.active = false; state.version++; stopSync(); window.clearTimeout(timer); window.clearInterval(interval); window.removeEventListener('focus', refresh); };
   }, []);
 
   const handleAtualizarStatus = async (id: string, novoStatus: string) => {

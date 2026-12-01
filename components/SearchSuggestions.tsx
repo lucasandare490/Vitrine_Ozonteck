@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { isRetiredProduct } from '@/lib/catalog-availability';
 import { isHiddenTestProduct as isTestProduct, productPath } from '@/lib/products';
 import { StorePrice } from '@/components/StorePricing';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 
 type Item = { code: string; name: string; category: string; price: number; image_url?: string | null };
 const normalize = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -22,7 +23,8 @@ export default function SearchSuggestions({ query, onSelect }: { query: string; 
       setStatus('');
     }
     void load();
-    return () => { active = false; };
+    const stopSync = subscribeStoreUpdates(['catalog'], load);
+    return () => { active = false; stopSync(); };
   }, []);
   const matches = items.filter(p => normalize(`${p.name} ${p.category} ${p.code}`).includes(normalize(query))).slice(0, 6);
   return <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[min(20rem,50dvh)] overflow-y-auto overscroll-contain rounded-lg border border-slate-200 bg-white text-slate-900 shadow-lg">

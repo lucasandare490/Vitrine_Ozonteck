@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { BarChart3, CalendarDays, Download, RefreshCw, TrendingUp, ShoppingBag, Users, ReceiptText, Package, ArrowUpRight } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 import { buildSalesReport, reportCsv, saleDate, type ReportOrder } from '@/lib/sales-report';
 
 const money = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -21,8 +22,9 @@ export default function SalesReports() {
   useEffect(() => {
     let active = true;
     let running = false;
+    let queued = false;
     async function load(background = false) {
-      if (running) return;
+      if (running) {queued=true;return;}
       running = true;
       if (!background) setLoading(true);
       setError('');
@@ -48,13 +50,14 @@ export default function SalesReports() {
         }
         if (active) setOrders(rows);
       } catch (cause) { if (active) setError(cause instanceof Error ? cause.message : 'Falha ao carregar vendas.'); }
-      finally { running = false; if (active) setLoading(false); }
+      finally { running = false; if (active) {setLoading(false);if(queued){queued=false;void load(true);}} }
     }
     void load();
     const refresh = () => { if (document.visibilityState === 'visible') void load(true); };
     const interval = window.setInterval(refresh, 30000);
     window.addEventListener('focus', refresh);
-    return () => { active = false; window.clearInterval(interval); window.removeEventListener('focus', refresh); };
+    const stopSync = subscribeStoreUpdates(['orders'], refresh);
+    return () => { active = false; stopSync(); window.clearInterval(interval); window.removeEventListener('focus', refresh); };
   }, [reload]);
   const invalidRange = !from || !to || from > to;
   const report = useMemo(() => buildSalesReport(orders, from, to), [orders, from, to]);
@@ -65,7 +68,7 @@ export default function SalesReports() {
   }
   return <div className="space-y-6">
     <header className={`${panel} flex items-start gap-4`}><span className="rounded-xl bg-teal-50 p-3 text-teal-700 dark:bg-teal-950 dark:text-teal-300"><BarChart3 size={25} aria-hidden="true" /></span><div><p className="text-[10px] font-bold uppercase tracking-widest text-teal-700 dark:text-teal-300">Gestão de vendas</p><h1 className="mt-1 text-2xl font-black tracking-tight">Relatórios de vendas</h1>
-      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-500">Acompanhe as vendas pagas, os produtos mais vendidos e os clientes que voltam à loja.</p><p className="mt-2 text-xs text-slate-500">Mesmos pedidos da auditoria · Atualização automática a cada 30 segundos</p></div>
+      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-500">Acompanhe as vendas pagas, os produtos mais vendidos e os clientes que voltam à loja.</p><p className="mt-2 text-xs text-slate-500">Mesmos pedidos da auditoria · Atualização automática com conferência periódica</p></div>
     </header>
     <section className={`${panel} flex flex-wrap items-end gap-3`} aria-label="Período do relatório">
       <label className="min-w-40 flex-1 text-xs font-semibold text-slate-500 sm:flex-none">De<input className={dateInput} type="date" value={from} onChange={event => setFrom(event.target.value)} /></label>

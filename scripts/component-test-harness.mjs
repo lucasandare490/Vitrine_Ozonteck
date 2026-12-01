@@ -17,6 +17,7 @@ export function elements(tree, type) {
 
 export function createComponentHarness(path, { supabase, imports = {}, window: windowOverrides = {}, env = {}, document: documentOverrides = {}, navigator: navigatorOverrides = {}, beforeEffects = () => {}, entry = 'default' }) {
   const slots = [], timeouts = new Map(), intervals = new Map(), listeners = new Map();
+  const storeListeners = new Set();
   let cursor = 0, pendingEffects = [], timerId = 0, mounted = true, updatesAfterUnmount = 0;
   const sameDeps = (before, after) => before && after && before.length === after.length
     && before.every((value, index) => Object.is(value, after[index]));
@@ -81,6 +82,7 @@ export function createComponentHarness(path, { supabase, imports = {}, window: w
       if (name === 'react') return hooks;
       if (name === 'react/jsx-runtime') return require(name);
       if (name === '@/lib/supabase') return { supabase };
+      if (name === '@/lib/store-updates') return { subscribeStoreUpdates(topics, refresh) { const listener={topics,refresh}; storeListeners.add(listener); return () => storeListeners.delete(listener); } };
       if (name === '@/lib/dialog-focus') return { keepDialogFocus() {} }; // Keyboard loop is tested against its real DOM helper separately.
       if (name === 'next/link') return { __esModule: true, default: 'a' };
       throw new Error(`Provide an explicit test double for ${name}`);
@@ -111,6 +113,7 @@ export function createComponentHarness(path, { supabase, imports = {}, window: w
     },
     poll() { [...intervals.values()].forEach(callback => callback()); },
     dispatchWindowEvent(event, payload) { listeners.get(event)?.forEach(callback => callback(payload)); },
+    emitStoreUpdate(topic) { storeListeners.forEach(listener => { if(listener.topics.includes(topic))listener.refresh(); }); },
     unmount() {
       for (const slot of slots) slot?.cleanup?.();
       mounted = false;

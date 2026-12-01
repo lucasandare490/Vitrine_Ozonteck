@@ -1,4 +1,5 @@
 'use client';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 import Pagination from './Pagination';
 
 import GoogleStoreReviewsLink from '@/components/GoogleStoreReviewsLink';
@@ -292,14 +293,16 @@ function HomeContent() {
 
   useEffect(() => {
     let active = true;
-    async function loadProducts() {
-      setIsLoading(true); setCatalogError('');
+    let generation = 0;
+    async function loadProducts(background = false) {
+      const run = ++generation;
+      if (!background) setIsLoading(true); setCatalogError('');
       try {
       const { data, error } = await supabase
         .from('produtos')
         .select('id, code, name, description, category, price, image_url, estoque')
         .neq('is_deleted', true);
-      if (!active) return;
+      if (!active || run !== generation) return;
       if (error) throw error;
       if (data) {
         const sortedData = data.sort((a, b) => {
@@ -310,8 +313,8 @@ function HomeContent() {
         const formattedProducts = sortedData.filter((item) => !isRetiredProduct(item) && !isTestProduct(item)).map(toProduct);
         setProducts(formattedProducts);
       }
-      } catch { if (active) setCatalogError('Não foi possível carregar os produtos. Confira sua conexão e tente novamente.'); }
-      finally { if (active) setIsLoading(false); }
+      } catch { if (active && run === generation) setCatalogError('Não foi possível carregar os produtos. Confira sua conexão e tente novamente.'); }
+      finally { if (active && run === generation) setIsLoading(false); }
     }
 
     void loadProducts();
@@ -327,46 +330,14 @@ function HomeContent() {
       else setFavorites([]);
     });
 
-    const channel = supabase
-      .channel('schema-db-changes')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'produtos' }, (payload) => {
-          if (payload.eventType === 'INSERT') {
-            if (payload.new.is_deleted === true || isRetiredProduct(payload.new as DatabaseProduct) || isTestProduct(payload.new as DatabaseProduct)) return;
-            setProducts((prev) => {
-              const newProduct = toProduct(payload.new as DatabaseProduct);
-              return [...prev, newProduct].sort((a, b) => {
-                if (a.category < b.category) return -1; if (a.category > b.category) return 1; return a.name.localeCompare(b.name);
-              });
-            });
-          } 
-          else if (payload.eventType === 'UPDATE') {
-            setProducts((currentProducts) => {
-              if (payload.new.is_deleted === true || isRetiredProduct(payload.new as DatabaseProduct) || isTestProduct(payload.new as DatabaseProduct)) return currentProducts.filter(p => p.id !== payload.new.id);
-              const exists = currentProducts.find(p => p.id === payload.new.id);
-              if (exists) {
-                return currentProducts.map((product) => {
-                  if (product.id === payload.new.id) {
-                    return toProduct(payload.new as DatabaseProduct);
-                  }
-                  return product;
-                });
-              } else {
-                const restoredProduct = toProduct(payload.new as DatabaseProduct);
-                return [...currentProducts, restoredProduct].sort((a, b) => {
-                  if (a.category < b.category) return -1; if (a.category > b.category) return 1; return a.name.localeCompare(b.name);
-                });
-              }
-            });
-          }
-          else if (payload.eventType === 'DELETE') {
-            setProducts((prev) => prev.filter((p) => p.id !== payload.old.id));
-          }
-        }
-      ).subscribe();
+    const update = () => { if (!document.hidden) void loadProducts(true); };
+    const stopSync = subscribeStoreUpdates(['catalog'], update);
+    const fallback = window.setInterval(update, 30000);
 
     return () => {
       active = false;
-      supabase.removeChannel(channel);
+      stopSync();
+      window.clearInterval(fallback);
       subscription.unsubscribe();
     };
   }, [reloadCatalog]);

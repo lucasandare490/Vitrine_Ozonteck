@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import { useNotificationArrival } from '@/lib/admin-notification-navigation';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 
 type Interest = { id: string; name: string; phone: string; email: string; interest: string; status: string; created_at: string };
 export default function InterestedPeople() {
@@ -48,8 +49,10 @@ function InterestedPeopleContent() {
     refresh.current = load;
     const start = setTimeout(() => void load(), 0);
     const timer = setInterval(() => { if (!document.hidden) void load(); }, 30000);
+    const stopSync = subscribeStoreUpdates(['interests'], load);
     return () => {
       active = false; refresh.current = null;
+      stopSync();
       clearTimeout(start); clearInterval(timer);
     };
   }, [filter, page, target, view]);

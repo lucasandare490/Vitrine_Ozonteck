@@ -1,4 +1,5 @@
 'use client';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Save, RotateCcw, Search } from 'lucide-react';
@@ -45,11 +46,11 @@ export default function AdminPricing() {
   const [search, setSearch] = useState('');
   const [missing, setMissing] = useState(false);
   const session = useRef({ mounted: false, request: 0, writing: false });
-  const load = useCallback(async () => {
+  const load = useCallback(async (background = false) => {
     const state = session.current;
     if (!state.mounted) return false;
     const ticket = ++state.request;
-    setLoading(true); setLoadError('');
+    if (!background) setLoading(true); setLoadError('');
     try {
       const { data, error } = await supabase.rpc('admin_pricing', { p_user_id: null });
       if (!state.mounted || state.request !== ticket) return false;
@@ -71,7 +72,10 @@ export default function AdminPricing() {
     const state = session.current;
     state.mounted = true;
     const timer = setTimeout(() => void load(), 0);
-    return () => { state.mounted = false; state.request++; clearTimeout(timer); };
+    const update = () => { if (!document.hidden && !state.writing) void load(true); };
+    const stopSync = subscribeStoreUpdates(['pricing','catalog'], update);
+    const fallback = setInterval(update, 30000);
+    return () => { state.mounted = false; state.request++; stopSync(); clearInterval(fallback); clearTimeout(timer); };
   }, [load]);
   async function save(code: string, price: number | null) {
     const state = session.current;

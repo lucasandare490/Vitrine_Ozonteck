@@ -1,4 +1,5 @@
 'use client';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 import AppDialog from '@/components/AppDialog';
 
 import { Suspense, useState, useEffect, useMemo, useRef } from 'react';
@@ -73,6 +74,11 @@ function AuditoriaPedidosContent() {
       if (!state.active || version !== state.version) return;
       if (orders.error || reviews.error) throw new Error();
       setPedidos(orders.data || []); setAvaliacoes(reviews.data || []); setLoadError('');
+      setPedidoSelecionado(current => {
+        if (!current) return null;
+        const updated = orders.data?.find(order => order.id === current.id);
+        return updated ? { ...updated, avaliacao: reviews.data?.find(review => review.pedido_id === current.id) } : null;
+      });
     } catch {
       if (state.active && version === state.version) setLoadError('Não foi possível atualizar a auditoria. Confira a conexão e tente novamente.');
     } finally { if (state.active && version === state.version) setLoading(false); }
@@ -85,7 +91,8 @@ function AuditoriaPedidosContent() {
     const refresh = () => { if (document.visibilityState === 'visible') void fetchData(true); };
     const interval = window.setInterval(refresh, 30000);
     window.addEventListener('focus', refresh);
-    return () => { state.active = false; state.version++; window.clearTimeout(timer); window.clearInterval(interval); window.removeEventListener('focus', refresh); };
+    const stopSync = subscribeStoreUpdates(['orders','reviews'], refresh);
+    return () => { state.active = false; state.version++; stopSync(); window.clearTimeout(timer); window.clearInterval(interval); window.removeEventListener('focus', refresh); };
   }, []);
 
   useEffect(() => {

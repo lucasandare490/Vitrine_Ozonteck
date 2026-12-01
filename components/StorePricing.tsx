@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { supabase } from '@/lib/supabase';
 import { formatPrice } from '@/lib/products';
 import { benefitPrice } from '@/lib/benefit-price';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 
 type Pricing = { prices: Record<string, number>; enabled: boolean; ready: boolean; error: boolean };
 const PricingContext = createContext<Pricing>({ prices: {}, enabled: false, ready: false, error: false });
@@ -43,7 +44,8 @@ export function StorePricing({ children }: { children: ReactNode }) {
     const interval = window.setInterval(focus, 30000);
     window.addEventListener('focus', focus);
     window.addEventListener('store-pricing-changed', focus);
-    return () => { active = false; generation++; subscription.unsubscribe(); window.clearInterval(interval); window.removeEventListener('focus', focus); window.removeEventListener('store-pricing-changed', focus); };
+    const stopSync = subscribeStoreUpdates(['pricing'], focus);
+    return () => { active = false; generation++; stopSync(); subscription.unsubscribe(); window.clearInterval(interval); window.removeEventListener('focus', focus); window.removeEventListener('store-pricing-changed', focus); };
   }, []);
   return <PricingContext.Provider value={state}>{children}</PricingContext.Provider>;
 }

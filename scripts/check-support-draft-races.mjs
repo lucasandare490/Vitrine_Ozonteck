@@ -43,6 +43,20 @@ function writeDraft(render, subject, message) {
   elements(tree, 'input')[0].props.onChange({ target: { value: subject } });
   elements(tree, 'textarea')[0].props.onChange({ target: { value: message } });
 }
+
+test('live support update reloads the record while preserving an admin draft', async () => {
+  const m = await mount(true);
+  elements(m.render(), 'textarea')[0].props.onChange({target:{value:'Resposta ainda sendo escrita'}});
+  const before=m.authReads;
+  m.harness.emitStoreUpdate('support'); await flushAsync();
+  assert.equal(m.authReads,before+1);
+  assert.equal(elements(m.render(), 'textarea')[0].props.value, 'Resposta ainda sendo escrita');
+  const reads = m.authReads;
+  m.harness.emitStoreUpdate('orders'); await flushAsync();
+  assert.equal(m.authReads, reads);
+  m.harness.unmount(); m.harness.emitStoreUpdate('support'); await flushAsync();
+  assert.equal(m.harness.updatesAfterUnmount, 0);
+});
 function submit(render) { elements(render(), 'form')[0].props.onSubmit({ preventDefault() {} }); }
 
 test('same-user SIGNED_IN retains the customer subject and message', async () => {

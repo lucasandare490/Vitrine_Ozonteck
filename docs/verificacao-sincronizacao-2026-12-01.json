@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-12-01T07:19:27.162Z",
+  "migration": "202612010001_store_update_signals.sql",
+  "checksumVerified": true,
+  "triggerCount": 14,
+  "publicationTables": [
+    "produtos",
+    "store_update_signals"
+  ],
+  "acl": {
+    "rls": true,
+    "anonymous_write": false,
+    "authenticated_write": false,
+    "anonymous_emit": false,
+    "authenticated_emit": false
+  },
+  "probe": {
+    "anonymousSocketReceived": true,
+    "topic": "catalog",
+    "latencyMs": 354,
+    "sourceRecordsChanged": false
+  }
+}

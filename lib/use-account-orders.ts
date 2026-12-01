@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from './supabase';
+import { subscribeStoreUpdates } from './store-updates';
 
 export type AccountOrder = {
   id: string; status: string; status_pagamento: string | null; valor_total: number; created_at: string;
@@ -49,6 +50,7 @@ export function useAccountOrders(latestOnly = false) {
     window.addEventListener('focus', update);
     window.addEventListener('order-payment-updated', update);
     document.addEventListener('visibilitychange', update);
+    const stopSync = subscribeStoreUpdates(['orders'], update);
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'SIGNED_OUT' || event === 'SIGNED_IN') {
         ++generation.current;
@@ -58,6 +60,7 @@ export function useAccountOrders(latestOnly = false) {
     });
     return () => {
       stopped = true;
+      stopSync();
       ++requestVersion.current;
       clearTimeout(initial); clearInterval(timer); subscription.unsubscribe();
       window.removeEventListener('focus', update);
