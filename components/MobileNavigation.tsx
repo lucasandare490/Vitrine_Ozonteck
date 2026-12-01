@@ -50,7 +50,7 @@ export default function MobileNavigation() {
       </div>
       {pathname === '/' && <Link href="/busca" className="mobile-search-entry"><Search size={20} aria-hidden="true" /><span>O que você está procurando?</span></Link>}
     </header>
-    <nav className="mobile-bottom-nav" aria-label="Navegação principal no celular">
+    {section !== 'auth' && <nav className="mobile-bottom-nav" aria-label="Navegação principal no celular">
       {mobileDestinations.map(destination => {
         const Icon = icons[destination.icon]; const active = isMobileDestinationActive(pathname, destination.href);
         return <Link key={destination.href} href={destination.href === '/#catalogo' ? mobileCatalogHref(pathname, returnToCatalog) : destination.href} aria-current={active ? 'page' : undefined} className={active ? 'is-active' : undefined}>
@@ -58,6 +58,6 @@ export default function MobileNavigation() {
           <span>{destination.label}</span>
         </Link>;
       })}
-    </nav>
+    </nav>}
   </>;
 }

@@ -202,10 +202,25 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
 
   if (pathname.startsWith('/admin')) return null;
 
+  if (pathname === '/login') return (
+    <header className="hidden md:block bg-teal-950 text-white border-b border-teal-800">
+      <nav aria-label="Acesso à loja" className="mx-auto flex max-w-[1600px] min-h-20 items-center justify-between gap-6 px-6 py-3">
+        <Link href="/" aria-label="Ozonteck Recife, início" className="flex items-center gap-2 font-black text-xl tracking-tight">
+          <Image src="/brand-icon.svg" width={28} height={28} alt="" />
+          <span>OZONTECK<span className="text-teal-400">.</span><span className="ml-3 text-xs tracking-widest text-teal-300">RECIFE</span></span>
+        </Link>
+        <div className="flex items-center gap-6 text-sm font-bold text-teal-100">
+          <Link href="/#catalogo" className="inline-flex min-h-11 items-center hover:text-white">Voltar à loja</Link>
+          <Link href="/suporte" className="inline-flex min-h-11 items-center gap-2 hover:text-white"><HelpCircle size={18} /> Precisa de ajuda?</Link>
+        </div>
+      </nav>
+    </header>
+  );
+
   return (
     <>
       <header className="hidden md:block w-full bg-gradient-to-r from-teal-950 to-teal-900 border-b border-teal-800 sticky top-0 z-50 transition-all shadow-md">
-        <nav className="w-full grid grid-cols-[auto_minmax(0,1fr)] items-center px-3 sm:px-4 lg:px-6 py-2 md:py-3 min-h-16 md:min-h-20 gap-x-5 gap-y-3 min-[1920px]:grid-cols-[auto_minmax(18rem,1fr)_auto]">
+        <nav aria-label="Navegação da loja" className="mx-auto w-full max-w-[1800px] grid grid-cols-[auto_minmax(14rem,32rem)_max-content] justify-between items-center px-4 lg:px-6 py-3 min-h-20 gap-x-4">
           
           <div className="flex flex-col sm:flex-row sm:items-center sm:gap-4 shrink-0">
             <button onClick={() => router.push('/')} className="text-lg sm:text-xl lg:text-2xl font-black tracking-tighter text-white flex items-center gap-1.5 hover:opacity-80 transition-opacity cursor-pointer">
@@ -217,13 +232,13 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
               <span className="hidden sm:inline">OZONTECK<span className="text-teal-400">.</span></span>
               <span className="sm:hidden text-lg">OZK<span className="text-teal-400">.</span></span>
             </button>
-            <span className="text-[9px] lg:text-[11px] font-bold text-teal-300 sm:border-l sm:border-teal-700 sm:pl-4 uppercase tracking-widest mt-0.5 sm:mt-0 hidden lg:block">
+            <span className="text-[11px] font-bold text-teal-300 border-l border-teal-700 pl-4 uppercase tracking-widest hidden min-[1600px]:block">
               Unidade Recife
             </span>
           </div>
 
-          <div className="col-span-2 row-start-2 w-full min-w-0 min-[1920px]:col-span-1 min-[1920px]:col-start-2 min-[1920px]:row-start-1">
-            <form onSubmit={handleSearchSubmit} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setSearchOpen(false); }} onKeyDown={e => { if (e.key === 'Escape') setSearchOpen(false); }} className="relative w-full group">
+          <div className="w-full min-w-0">
+            <form role="search" onSubmit={handleSearchSubmit} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setSearchOpen(false); }} onKeyDown={e => { if (e.key === 'Escape') setSearchOpen(false); }} className="relative w-full group">
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                 <Search size={18} className="text-slate-400 group-focus-within:text-teal-600 transition-colors" />
               </div>
@@ -234,7 +249,7 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
                 onFocus={() => setSearchOpen(true)}
                 onChange={(e) => { setNavSearch(e.target.value); setSearchOpen(true); }}
                 aria-label="Buscar produtos"
-                placeholder="Buscar óleos, séruns, kits..."
+                placeholder="Buscar produtos..."
                 className="w-full min-h-11 pl-11 pr-20 py-2 bg-white border-2 border-transparent focus:border-teal-400 rounded-lg md:rounded-full text-base md:text-sm font-medium text-slate-800 outline-none transition-all placeholder:text-slate-400 shadow-inner"
               />
               <button type="submit" className="absolute inset-y-0 right-1.5 my-1.5 px-4 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-md md:rounded-full transition-colors cursor-pointer shadow-sm">
@@ -244,26 +259,26 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
             </form>
           </div>
           
-          <div className="col-start-2 row-start-1 flex min-w-0 items-center justify-end gap-1 sm:gap-3 min-[1920px]:col-start-3">
+          <div className="flex min-w-0 items-center justify-end gap-3">
             
-            <Link href="/sobre_cliente" className="text-[10px] sm:text-xs lg:text-[12px] font-bold text-teal-100 hover:text-white transition-colors hidden xl:flex items-center gap-1.5 border-r border-teal-800 pr-4 lg:pr-6">
+            <Link href="/sobre_cliente" className="text-[10px] sm:text-xs lg:text-[12px] font-bold text-teal-100 hover:text-white transition-colors hidden min-[1600px]:flex items-center gap-1.5 border-r border-teal-800 pr-4 lg:pr-6">
               <Info size={14} /> Nossa História
             </Link>
 
-            <Link href="/suporte" className="text-[10px] sm:text-xs lg:text-[12px] font-bold text-teal-100 hover:text-white transition-colors hidden xl:flex items-center gap-1.5 border-r border-teal-800 pr-4 lg:pr-6">
+            <Link href="/suporte" className="text-[10px] sm:text-xs lg:text-[12px] font-bold text-teal-100 hover:text-white transition-colors hidden min-[1600px]:flex items-center gap-1.5 border-r border-teal-800 pr-4 lg:pr-6">
               <HelpCircle size={14} /> Central de Ajuda
             </Link>
 
-            <Link href="/junte-se-a-nos" className="hidden xl:flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-teal-400/60 bg-transparent px-3 text-xs font-bold text-teal-100 whitespace-nowrap transition-colors hover:border-teal-300 hover:bg-teal-400/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-200"><Users size={14} className="shrink-0 text-teal-300" aria-hidden="true" /> Junte-se a nós</Link>
+            <Link href="/junte-se-a-nos" className="hidden min-[1600px]:flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-teal-400/60 bg-transparent px-3 text-xs font-bold text-teal-100 whitespace-nowrap transition-colors hover:border-teal-300 hover:bg-teal-400/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-200"><Users size={14} className="shrink-0 text-teal-300" aria-hidden="true" /> Junte-se a nós</Link>
 
-            <div className="text-[10px] sm:text-xs lg:text-[12px] font-bold text-teal-100 hidden 2xl:flex items-center gap-1.5 border-r border-teal-800 pr-4 lg:pr-6">
+            <div className="text-xs font-bold text-teal-100 hidden min-[2200px]:flex items-center gap-1.5 border-r border-teal-800 pr-4">
               <CheckCircle2 className="text-teal-400 w-3.5 h-3.5 lg:w-4 lg:h-4"/>
               Distribuidor Autorizado
             </div>
 
             <button 
               onClick={() => setIsMobileMenuOpen(true)} 
-              className="xl:hidden min-h-11 min-w-11 flex items-center justify-center text-teal-100 hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-white"
+              className="min-[1600px]:hidden min-h-11 min-w-11 flex items-center justify-center text-teal-100 hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-white"
               aria-label="Abrir Menu"
             >
               <Menu size={24} />
@@ -397,7 +412,7 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
       </header>
 
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-[999999] flex xl:hidden">
+        <div className="fixed inset-0 z-[999999] flex min-[1600px]:hidden">
           <div 
             className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300" 
             onClick={() => setIsMobileMenuOpen(false)} 

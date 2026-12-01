@@ -30,6 +30,7 @@
   html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
   body { padding-bottom: calc(var(--app-nav-height) + var(--app-product-action, 0px)); background: #f5f8f8; }
   html[data-screen="product"] { --app-product-action: 5.25rem; }
+  html[data-screen="auth"] { --app-nav-height: 0px; }
   .mobile-app-header { display: block; position: sticky; top: 0; z-index: 80; padding: env(safe-area-inset-top, 0px) max(1rem, env(safe-area-inset-right, 0px)) 0 max(1rem, env(safe-area-inset-left, 0px)); background: #064e49; color: white; box-shadow: 0 3px 16px #032f3312; }
   .mobile-app-header-row { display: flex; min-height: 4rem; align-items: center; gap: .5rem; }
   .mobile-wordmark { display: inline-flex; align-items: center; gap: .5rem; margin-right: auto; font-size: 1.125rem; font-weight: 850; letter-spacing: -.04em; }
