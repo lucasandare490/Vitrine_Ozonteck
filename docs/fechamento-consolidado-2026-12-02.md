@@ -65,10 +65,13 @@ Evidências complementares em `../tmp/performance-2026-12-02/final-prepublish-co
 
 Evidências persistidas em `evidencias/fechamento-2026-12-02/`: `prepublicacao.json`, `public-browser.json`, `public-admin.json`, `public-http.json`, `published-performance.json`, `google-index-request.txt` e `mercadopago-validation-gate.txt`.
 
+## Reavaliação oficial concluída
+
+Mercado Pago: reavaliação oficial concluída após a validação da conta, usando `ORDTST01M8VNNKE72V4ZS78QQPD8A4HH`: **98/100, zero dos 14 requisitos obrigatórios pendentes**. Notificações reconhecidas; callback automático confirmado com HTTP 200. Produção mantém seu receptor/segredo e passou novamente na sonda de assinatura. A consulta da nota deixou de ser pendência. Evidência: `evidencias/fechamento-2026-12-02/mercadopago-quality-98.json`.
+
 ## O que realmente permanece
 
-1. Mercado Pago: assinatura de teste configurada após autorização e callback automático confirmado com HTTP 200 para `ORDTST01M8VNNKE72V4ZS78QQPD8A4HH`. Produção mantém seu receptor/segredo e passou novamente na sonda de assinatura. Falta somente consultar a nova nota no painel, que voltou a pedir validação da conta; 93/100 é a última nota efetivamente observada, anterior ao callback aprovado. Não foi deduzida nota nova.
-2. Débito: elegibilidade recusada pelo provedor; data de cadastro adicional: propriedade recusada pela API. Não há correção legítima comprovada que permita declarar esses itens concluídos ou prometer 100/100.
-3. Google: processamento externo da nova leitura/nome. Cota recusada nesta data, sem repetição.
-4. Testes físicos de Safari/iPhone, Chrome/Android e PWA instalado; rótulos completos ainda ilegíveis e pesquisa futura com clientes. Não impedem reconhecer o redesign implementado e suas verificações digitais concluídas.
-5. Medição pública de desempenho completa: as tentativas deste computador ficaram incompletas. Uma tentativa alternativa pela API pública PageSpeed do Google retornou 429 por cota; não foi repetida. Não equivale a um recurso comercial ausente nem a uma meta de velocidade atingida.
+1. Débito: elegibilidade recusada pelo provedor; data de cadastro adicional: propriedade recusada pela API. Não há correção legítima comprovada que permita declarar esses itens concluídos ou prometer 100/100.
+2. Google: processamento externo da nova leitura/nome. Cota recusada nesta data, sem repetição.
+3. Testes físicos de Safari/iPhone, Chrome/Android e PWA instalado; rótulos completos ainda ilegíveis e pesquisa futura com clientes. Não impedem reconhecer o redesign implementado e suas verificações digitais concluídas.
+4. Medição pública de desempenho completa: as tentativas deste computador ficaram incompletas. Uma tentativa alternativa pela API pública PageSpeed do Google retornou 429 por cota; não foi repetida. Não equivale a um recurso comercial ausente nem a uma meta de velocidade atingida.

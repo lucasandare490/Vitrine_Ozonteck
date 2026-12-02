@@ -1,0 +1,28 @@
+{
+  "observedDate": "2026-12-02",
+  "source": "Authenticated Mercado Pago Developers quality panel, observed directly after Measure again / Measure quality",
+  "applicationId": "5434862532008862",
+  "environment": "test",
+  "orderId": "ORDTST01M8VNNKE72V4ZS78QQPD8A4HH",
+  "previousScore": 93,
+  "score": 98,
+  "maximum": 100,
+  "providerLabel": "Perto do ideal",
+  "mandatoryRequirements": { "total": 14, "pending": 0 },
+  "recommendations": { "total": 7, "pending": 1 },
+  "notificationRequirement": "achieved",
+  "remainingRecommendation": {
+    "name": "data de registro do pagador",
+    "points": 2,
+    "field": "additional_info.payer.registration_date",
+    "actualApiResult": "unsupported_properties",
+    "apiEvidence": "../../payment-registration-field-2026-12-02.json",
+    "implementedInProduction": false
+  },
+  "automaticCallbackEvidence": "mercadopago-automatic-webhook.json",
+  "realChargeCreated": false,
+  "limitations": [
+    "Test integration score does not certify production debit eligibility or real settlement.",
+    "No unsupported field or fabricated payer data was added to force a perfect score."
+  ]
+}
