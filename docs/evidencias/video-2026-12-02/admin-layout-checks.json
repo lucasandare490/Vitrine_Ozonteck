@@ -1,0 +1,1124 @@
+{
+  "matrix": [
+    {
+      "route": "/admin",
+      "requested": 320,
+      "client": 305,
+      "h1": " VisÃ£o Geral",
+      "mainClient": 305,
+      "mainScroll": 305,
+      "scroll": 305,
+      "width": 320
+    },
+    {
+      "route": "/admin",
+      "requested": 360,
+      "client": 345,
+      "h1": " VisÃ£o Geral",
+      "mainClient": 345,
+      "mainScroll": 345,
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin",
+      "requested": 375,
+      "client": 360,
+      "h1": " VisÃ£o Geral",
+      "mainClient": 360,
+      "mainScroll": 360,
+      "scroll": 360,
+      "width": 375
+    },
+    {
+      "route": "/admin",
+      "requested": 390,
+      "client": 375,
+      "h1": " VisÃ£o Geral",
+      "mainClient": 375,
+      "mainScroll": 375,
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin",
+      "requested": 414,
+      "client": 399,
+      "h1": " VisÃ£o Geral",
+      "mainClient": 399,
+      "mainScroll": 399,
+      "scroll": 399,
+      "width": 414
+    },
+    {
+      "route": "/admin",
+      "requested": 430,
+      "client": 415,
+      "h1": " VisÃ£o Geral",
+      "mainClient": 415,
+      "mainScroll": 415,
+      "scroll": 415,
+      "width": 430
+    },
+    {
+      "route": "/admin",
+      "requested": 768,
+      "client": 753,
+      "h1": " VisÃ£o Geral",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin",
+      "requested": 1024,
+      "client": 1009,
+      "h1": " VisÃ£o Geral",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 1009,
+      "width": 1024
+    },
+    {
+      "route": "/admin",
+      "requested": 1440,
+      "client": 1425,
+      "h1": " VisÃ£o Geral",
+      "mainClient": 1169,
+      "mainScroll": 1169,
+      "scroll": 1425,
+      "width": 1440
+    },
+    {
+      "route": "/admin/pedidos",
+      "requested": 320,
+      "client": 305,
+      "h1": " Auditoria de Pedidos",
+      "mainClient": 305,
+      "mainScroll": 305,
+      "scroll": 305,
+      "width": 320
+    },
+    {
+      "route": "/admin/pedidos",
+      "requested": 360,
+      "client": 345,
+      "h1": " Auditoria de Pedidos",
+      "mainClient": 345,
+      "mainScroll": 345,
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin/pedidos",
+      "requested": 375,
+      "client": 360,
+      "h1": " Auditoria de Pedidos",
+      "mainClient": 360,
+      "mainScroll": 360,
+      "scroll": 360,
+      "width": 375
+    },
+    {
+      "route": "/admin/pedidos",
+      "requested": 390,
+      "client": 375,
+      "h1": " Auditoria de Pedidos",
+      "mainClient": 375,
+      "mainScroll": 375,
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/pedidos",
+      "requested": 414,
+      "client": 399,
+      "h1": " Auditoria de Pedidos",
+      "mainClient": 399,
+      "mainScroll": 399,
+      "scroll": 399,
+      "width": 414
+    },
+    {
+      "route": "/admin/pedidos",
+      "requested": 430,
+      "client": 415,
+      "h1": " Auditoria de Pedidos",
+      "mainClient": 415,
+      "mainScroll": 415,
+      "scroll": 415,
+      "width": 430
+    },
+    {
+      "route": "/admin/pedidos",
+      "requested": 768,
+      "client": 753,
+      "h1": " Auditoria de Pedidos",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/pedidos",
+      "requested": 1024,
+      "client": 1009,
+      "h1": " Auditoria de Pedidos",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 1009,
+      "width": 1024
+    },
+    {
+      "route": "/admin/pedidos",
+      "requested": 1440,
+      "client": 1425,
+      "h1": " Auditoria de Pedidos",
+      "mainClient": 1169,
+      "mainScroll": 1169,
+      "scroll": 1425,
+      "width": 1440
+    },
+    {
+      "route": "/admin/produtos",
+      "requested": 320,
+      "client": 305,
+      "h1": " CatÃ¡logo e Estoque",
+      "mainClient": 305,
+      "mainScroll": 305,
+      "scroll": 305,
+      "width": 320
+    },
+    {
+      "route": "/admin/produtos",
+      "requested": 360,
+      "client": 345,
+      "h1": " CatÃ¡logo e Estoque",
+      "mainClient": 345,
+      "mainScroll": 345,
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin/produtos",
+      "requested": 375,
+      "client": 360,
+      "h1": " CatÃ¡logo e Estoque",
+      "mainClient": 360,
+      "mainScroll": 360,
+      "scroll": 360,
+      "width": 375
+    },
+    {
+      "route": "/admin/produtos",
+      "requested": 390,
+      "client": 375,
+      "h1": " CatÃ¡logo e Estoque",
+      "mainClient": 375,
+      "mainScroll": 375,
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/produtos",
+      "requested": 414,
+      "client": 399,
+      "h1": " CatÃ¡logo e Estoque",
+      "mainClient": 399,
+      "mainScroll": 399,
+      "scroll": 399,
+      "width": 414
+    },
+    {
+      "route": "/admin/produtos",
+      "requested": 430,
+      "client": 415,
+      "h1": " CatÃ¡logo e Estoque",
+      "mainClient": 415,
+      "mainScroll": 415,
+      "scroll": 415,
+      "width": 430
+    },
+    {
+      "route": "/admin/produtos",
+      "requested": 768,
+      "client": 753,
+      "h1": " CatÃ¡logo e Estoque",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/produtos",
+      "requested": 1024,
+      "client": 1009,
+      "h1": " CatÃ¡logo e Estoque",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 1009,
+      "width": 1024
+    },
+    {
+      "route": "/admin/produtos",
+      "requested": 1440,
+      "client": 1425,
+      "h1": " CatÃ¡logo e Estoque",
+      "mainClient": 1169,
+      "mainScroll": 1169,
+      "scroll": 1425,
+      "width": 1440
+    },
+    {
+      "route": "/admin/categorias",
+      "requested": 320,
+      "client": 305,
+      "h1": " GestÃ£o de Categorias",
+      "mainClient": 305,
+      "mainScroll": 305,
+      "scroll": 305,
+      "width": 320
+    },
+    {
+      "route": "/admin/categorias",
+      "requested": 360,
+      "client": 345,
+      "h1": " GestÃ£o de Categorias",
+      "mainClient": 345,
+      "mainScroll": 345,
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin/categorias",
+      "requested": 375,
+      "client": 360,
+      "h1": " GestÃ£o de Categorias",
+      "mainClient": 360,
+      "mainScroll": 360,
+      "scroll": 360,
+      "width": 375
+    },
+    {
+      "route": "/admin/categorias",
+      "requested": 390,
+      "client": 375,
+      "h1": " GestÃ£o de Categorias",
+      "mainClient": 375,
+      "mainScroll": 375,
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/categorias",
+      "requested": 414,
+      "client": 399,
+      "h1": " GestÃ£o de Categorias",
+      "mainClient": 399,
+      "mainScroll": 399,
+      "scroll": 399,
+      "width": 414
+    },
+    {
+      "route": "/admin/categorias",
+      "requested": 430,
+      "client": 415,
+      "h1": " GestÃ£o de Categorias",
+      "mainClient": 415,
+      "mainScroll": 415,
+      "scroll": 415,
+      "width": 430
+    },
+    {
+      "route": "/admin/categorias",
+      "requested": 768,
+      "client": 753,
+      "h1": " GestÃ£o de Categorias",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/categorias",
+      "requested": 1024,
+      "client": 1009,
+      "h1": " GestÃ£o de Categorias",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 1009,
+      "width": 1024
+    },
+    {
+      "route": "/admin/categorias",
+      "requested": 1440,
+      "client": 1425,
+      "h1": " GestÃ£o de Categorias",
+      "mainClient": 1169,
+      "mainScroll": 1169,
+      "scroll": 1425,
+      "width": 1440
+    },
+    {
+      "route": "/admin/precos",
+      "requested": 320,
+      "client": 305,
+      "h1": "Tabela geral de preÃ§os de consultor",
+      "mainClient": 305,
+      "mainScroll": 305,
+      "scroll": 305,
+      "width": 320
+    },
+    {
+      "route": "/admin/precos",
+      "requested": 360,
+      "client": 345,
+      "h1": "Tabela geral de preÃ§os de consultor",
+      "mainClient": 345,
+      "mainScroll": 345,
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin/precos",
+      "requested": 375,
+      "client": 360,
+      "h1": "Tabela geral de preÃ§os de consultor",
+      "mainClient": 360,
+      "mainScroll": 360,
+      "scroll": 360,
+      "width": 375
+    },
+    {
+      "route": "/admin/precos",
+      "requested": 390,
+      "client": 375,
+      "h1": "Tabela geral de preÃ§os de consultor",
+      "mainClient": 375,
+      "mainScroll": 375,
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/precos",
+      "requested": 414,
+      "client": 399,
+      "h1": "Tabela geral de preÃ§os de consultor",
+      "mainClient": 399,
+      "mainScroll": 399,
+      "scroll": 399,
+      "width": 414
+    },
+    {
+      "route": "/admin/precos",
+      "requested": 430,
+      "client": 415,
+      "h1": "Tabela geral de preÃ§os de consultor",
+      "mainClient": 415,
+      "mainScroll": 415,
+      "scroll": 415,
+      "width": 430
+    },
+    {
+      "route": "/admin/precos",
+      "requested": 768,
+      "client": 753,
+      "h1": "Tabela geral de preÃ§os de consultor",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/precos",
+      "requested": 1024,
+      "client": 1009,
+      "h1": "Tabela geral de preÃ§os de consultor",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 1009,
+      "width": 1024
+    },
+    {
+      "route": "/admin/precos",
+      "requested": 1440,
+      "client": 1425,
+      "h1": "Tabela geral de preÃ§os de consultor",
+      "mainClient": 1169,
+      "mainScroll": 1169,
+      "scroll": 1425,
+      "width": 1440
+    },
+    {
+      "route": "/admin/clientes",
+      "requested": 320,
+      "client": 305,
+      "h1": " Carteira de Clientes",
+      "mainClient": 305,
+      "mainScroll": 305,
+      "scroll": 305,
+      "width": 320
+    },
+    {
+      "route": "/admin/clientes",
+      "requested": 360,
+      "client": 345,
+      "h1": " Carteira de Clientes",
+      "mainClient": 345,
+      "mainScroll": 345,
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin/clientes",
+      "requested": 375,
+      "client": 360,
+      "h1": " Carteira de Clientes",
+      "mainClient": 360,
+      "mainScroll": 360,
+      "scroll": 360,
+      "width": 375
+    },
+    {
+      "route": "/admin/clientes",
+      "requested": 390,
+      "client": 375,
+      "h1": " Carteira de Clientes",
+      "mainClient": 375,
+      "mainScroll": 375,
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/clientes",
+      "requested": 414,
+      "client": 399,
+      "h1": " Carteira de Clientes",
+      "mainClient": 399,
+      "mainScroll": 399,
+      "scroll": 399,
+      "width": 414
+    },
+    {
+      "route": "/admin/clientes",
+      "requested": 430,
+      "client": 415,
+      "h1": " Carteira de Clientes",
+      "mainClient": 415,
+      "mainScroll": 415,
+      "scroll": 415,
+      "width": 430
+    },
+    {
+      "route": "/admin/clientes",
+      "requested": 768,
+      "client": 753,
+      "h1": " Carteira de Clientes",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/clientes",
+      "requested": 1024,
+      "client": 1009,
+      "h1": " Carteira de Clientes",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 1009,
+      "width": 1024
+    },
+    {
+      "route": "/admin/clientes",
+      "requested": 1440,
+      "client": 1425,
+      "h1": " Carteira de Clientes",
+      "mainClient": 1169,
+      "mainScroll": 1169,
+      "scroll": 1425,
+      "width": 1440
+    },
+    {
+      "route": "/admin/relatorios",
+      "requested": 320,
+      "client": 305,
+      "h1": "RelatÃ³rios de vendas",
+      "mainClient": 305,
+      "mainScroll": 305,
+      "scroll": 305,
+      "width": 320
+    },
+    {
+      "route": "/admin/relatorios",
+      "requested": 360,
+      "client": 345,
+      "h1": "RelatÃ³rios de vendas",
+      "mainClient": 345,
+      "mainScroll": 345,
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin/relatorios",
+      "requested": 375,
+      "client": 360,
+      "h1": "RelatÃ³rios de vendas",
+      "mainClient": 360,
+      "mainScroll": 360,
+      "scroll": 360,
+      "width": 375
+    },
+    {
+      "route": "/admin/relatorios",
+      "requested": 390,
+      "client": 375,
+      "h1": "RelatÃ³rios de vendas",
+      "mainClient": 375,
+      "mainScroll": 375,
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/relatorios",
+      "requested": 414,
+      "client": 399,
+      "h1": "RelatÃ³rios de vendas",
+      "mainClient": 399,
+      "mainScroll": 399,
+      "scroll": 399,
+      "width": 414
+    },
+    {
+      "route": "/admin/relatorios",
+      "requested": 430,
+      "client": 415,
+      "h1": "RelatÃ³rios de vendas",
+      "mainClient": 415,
+      "mainScroll": 415,
+      "scroll": 415,
+      "width": 430
+    },
+    {
+      "route": "/admin/relatorios",
+      "requested": 768,
+      "client": 753,
+      "h1": "RelatÃ³rios de vendas",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/relatorios",
+      "requested": 1024,
+      "client": 1009,
+      "h1": "RelatÃ³rios de vendas",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 1009,
+      "width": 1024
+    },
+    {
+      "route": "/admin/relatorios",
+      "requested": 1440,
+      "client": 1425,
+      "h1": "RelatÃ³rios de vendas",
+      "mainClient": 1169,
+      "mainScroll": 1169,
+      "scroll": 1425,
+      "width": 1440
+    },
+    {
+      "route": "/admin/suporte",
+      "requested": 320,
+      "client": 305,
+      "h1": "Suporte",
+      "mainClient": 305,
+      "mainScroll": 305,
+      "scroll": 305,
+      "width": 320
+    },
+    {
+      "route": "/admin/suporte",
+      "requested": 360,
+      "client": 345,
+      "h1": "Suporte",
+      "mainClient": 345,
+      "mainScroll": 345,
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin/suporte",
+      "requested": 375,
+      "client": 360,
+      "h1": "Suporte",
+      "mainClient": 360,
+      "mainScroll": 360,
+      "scroll": 360,
+      "width": 375
+    },
+    {
+      "route": "/admin/suporte",
+      "requested": 390,
+      "client": 375,
+      "h1": "Suporte",
+      "mainClient": 375,
+      "mainScroll": 375,
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/suporte",
+      "requested": 414,
+      "client": 399,
+      "h1": "Suporte",
+      "mainClient": 399,
+      "mainScroll": 399,
+      "scroll": 399,
+      "width": 414
+    },
+    {
+      "route": "/admin/suporte",
+      "requested": 430,
+      "client": 415,
+      "h1": "Suporte",
+      "mainClient": 415,
+      "mainScroll": 415,
+      "scroll": 415,
+      "width": 430
+    },
+    {
+      "route": "/admin/suporte",
+      "requested": 768,
+      "client": 753,
+      "h1": "Suporte",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/suporte",
+      "requested": 1024,
+      "client": 1009,
+      "h1": "Suporte",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 1009,
+      "width": 1024
+    },
+    {
+      "route": "/admin/suporte",
+      "requested": 1440,
+      "client": 1425,
+      "h1": "Suporte",
+      "mainClient": 1169,
+      "mainScroll": 1169,
+      "scroll": 1425,
+      "width": 1440
+    },
+    {
+      "route": "/admin/interessados",
+      "requested": 320,
+      "client": 305,
+      "h1": "Interessados em consumo e distribuiÃ§Ã£o",
+      "mainClient": 305,
+      "mainScroll": 305,
+      "scroll": 305,
+      "width": 320
+    },
+    {
+      "route": "/admin/interessados",
+      "requested": 360,
+      "client": 345,
+      "h1": "Interessados em consumo e distribuiÃ§Ã£o",
+      "mainClient": 345,
+      "mainScroll": 345,
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin/interessados",
+      "requested": 375,
+      "client": 360,
+      "h1": "Interessados em consumo e distribuiÃ§Ã£o",
+      "mainClient": 360,
+      "mainScroll": 360,
+      "scroll": 360,
+      "width": 375
+    },
+    {
+      "route": "/admin/interessados",
+      "requested": 390,
+      "client": 375,
+      "h1": "Interessados em consumo e distribuiÃ§Ã£o",
+      "mainClient": 375,
+      "mainScroll": 375,
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/interessados",
+      "requested": 414,
+      "client": 399,
+      "h1": "Interessados em consumo e distribuiÃ§Ã£o",
+      "mainClient": 399,
+      "mainScroll": 399,
+      "scroll": 399,
+      "width": 414
+    },
+    {
+      "route": "/admin/interessados",
+      "requested": 430,
+      "client": 415,
+      "h1": "Interessados em consumo e distribuiÃ§Ã£o",
+      "mainClient": 415,
+      "mainScroll": 415,
+      "scroll": 415,
+      "width": 430
+    },
+    {
+      "route": "/admin/interessados",
+      "requested": 768,
+      "client": 768,
+      "h1": "Interessados em consumo e distribuiÃ§Ã£o",
+      "mainClient": 768,
+      "mainScroll": 768,
+      "scroll": 768,
+      "width": 768
+    },
+    {
+      "route": "/admin/interessados",
+      "requested": 1024,
+      "client": 1024,
+      "h1": "Interessados em consumo e distribuiÃ§Ã£o",
+      "mainClient": 768,
+      "mainScroll": 768,
+      "scroll": 1024,
+      "width": 1024
+    },
+    {
+      "route": "/admin/interessados",
+      "requested": 1440,
+      "client": 1440,
+      "h1": "Interessados em consumo e distribuiÃ§Ã£o",
+      "mainClient": 1184,
+      "mainScroll": 1184,
+      "scroll": 1440,
+      "width": 1440
+    },
+    {
+      "route": "/admin/lembretes",
+      "requested": 320,
+      "client": 305,
+      "h1": "Lembretes da loja",
+      "mainClient": 305,
+      "mainScroll": 305,
+      "scroll": 305,
+      "width": 320
+    },
+    {
+      "route": "/admin/lembretes",
+      "requested": 360,
+      "client": 345,
+      "h1": "Lembretes da loja",
+      "mainClient": 345,
+      "mainScroll": 345,
+      "scroll": 345,
+      "width": 360
+    },
+    {
+      "route": "/admin/lembretes",
+      "requested": 375,
+      "client": 360,
+      "h1": "Lembretes da loja",
+      "mainClient": 360,
+      "mainScroll": 360,
+      "scroll": 360,
+      "width": 375
+    },
+    {
+      "route": "/admin/lembretes",
+      "requested": 390,
+      "client": 375,
+      "h1": "Lembretes da loja",
+      "mainClient": 375,
+      "mainScroll": 375,
+      "scroll": 375,
+      "width": 390
+    },
+    {
+      "route": "/admin/lembretes",
+      "requested": 414,
+      "client": 399,
+      "h1": "Lembretes da loja",
+      "mainClient": 399,
+      "mainScroll": 399,
+      "scroll": 399,
+      "width": 414
+    },
+    {
+      "route": "/admin/lembretes",
+      "requested": 430,
+      "client": 415,
+      "h1": "Lembretes da loja",
+      "mainClient": 415,
+      "mainScroll": 415,
+      "scroll": 415,
+      "width": 430
+    },
+    {
+      "route": "/admin/lembretes",
+      "requested": 768,
+      "client": 753,
+      "h1": "Lembretes da loja",
+      "mainClient": 753,
+      "mainScroll": 753,
+      "scroll": 753,
+      "width": 768
+    },
+    {
+      "route": "/admin/lembretes",
+      "requested": 1024,
+      "client": 1024,
+      "h1": "Lembretes da loja",
+      "mainClient": 768,
+      "mainScroll": 768,
+      "scroll": 1024,
+      "width": 1024
+    },
+    {
+      "route": "/admin/lembretes",
+      "requested": 1440,
+      "client": 1440,
+      "h1": "Lembretes da loja",
+      "mainClient": 1184,
+      "mainScroll": 1184,
+      "scroll": 1440,
+      "width": 1440
+    }
+  ],
+  "loaded": [
+    {
+      "mainClient": 305,
+      "mainScroll": 305,
+      "root": 305,
+      "route": "/admin/produtos",
+      "rows": 119,
+      "width": 320
+    },
+    {
+      "mainClient": 305,
+      "mainScroll": 305,
+      "root": 305,
+      "route": "/admin",
+      "rows": 1,
+      "width": 320
+    },
+    {
+      "mainClient": 375,
+      "mainScroll": 375,
+      "root": 375,
+      "route": "/admin",
+      "rows": 1,
+      "width": 390
+    },
+    {
+      "mainClient": 305,
+      "mainScroll": 305,
+      "root": 305,
+      "route": "/admin/pedidos",
+      "rows": 1,
+      "width": 320
+    },
+    {
+      "mainClient": 375,
+      "mainScroll": 375,
+      "root": 375,
+      "route": "/admin/pedidos",
+      "rows": 1,
+      "width": 390
+    },
+    {
+      "mainClient": 305,
+      "mainScroll": 305,
+      "root": 305,
+      "route": "/admin/produtos",
+      "rows": 119,
+      "width": 320
+    },
+    {
+      "mainClient": 375,
+      "mainScroll": 375,
+      "root": 375,
+      "route": "/admin/produtos",
+      "rows": 119,
+      "width": 390
+    },
+    {
+      "mainClient": 305,
+      "mainScroll": 305,
+      "root": 305,
+      "route": "/admin/categorias",
+      "rows": 8,
+      "width": 320
+    },
+    {
+      "mainClient": 375,
+      "mainScroll": 375,
+      "root": 375,
+      "route": "/admin/categorias",
+      "rows": 8,
+      "width": 390
+    },
+    {
+      "mainClient": 305,
+      "mainScroll": 305,
+      "root": 305,
+      "route": "/admin/precos",
+      "rows": 0,
+      "width": 320
+    },
+    {
+      "mainClient": 375,
+      "mainScroll": 375,
+      "root": 375,
+      "route": "/admin/precos",
+      "rows": 0,
+      "width": 390
+    },
+    {
+      "mainClient": 305,
+      "mainScroll": 305,
+      "root": 305,
+      "route": "/admin/clientes",
+      "rows": 0,
+      "width": 320
+    },
+    {
+      "mainClient": 375,
+      "mainScroll": 375,
+      "root": 375,
+      "route": "/admin/clientes",
+      "rows": 0,
+      "width": 390
+    },
+    {
+      "mainClient": 305,
+      "mainScroll": 305,
+      "root": 305,
+      "route": "/admin/relatorios",
+      "rows": 0,
+      "width": 320
+    },
+    {
+      "mainClient": 375,
+      "mainScroll": 375,
+      "root": 375,
+      "route": "/admin/relatorios",
+      "rows": 0,
+      "width": 390
+    },
+    {
+      "mainClient": 305,
+      "mainScroll": 305,
+      "root": 305,
+      "route": "/admin/suporte",
+      "rows": 0,
+      "width": 320
+    },
+    {
+      "mainClient": 375,
+      "mainScroll": 375,
+      "root": 375,
+      "route": "/admin/suporte",
+      "rows": 0,
+      "width": 390
+    },
+    {
+      "mainClient": 305,
+      "mainScroll": 305,
+      "root": 305,
+      "route": "/admin/interessados",
+      "rows": 0,
+      "width": 320
+    },
+    {
+      "mainClient": 375,
+      "mainScroll": 375,
+      "root": 375,
+      "route": "/admin/interessados",
+      "rows": 0,
+      "width": 390
+    },
+    {
+      "mainClient": 305,
+      "mainScroll": 305,
+      "root": 305,
+      "route": "/admin/lembretes",
+      "rows": 0,
+      "width": 320
+    },
+    {
+      "mainClient": 375,
+      "mainScroll": 375,
+      "root": 375,
+      "route": "/admin/lembretes",
+      "rows": 0,
+      "width": 390
+    },
+    {
+      "mainClient": 305,
+      "mainScroll": 305,
+      "root": 305,
+      "route": "/admin/clientes/[id]/precos",
+      "settled": true,
+      "width": 320
+    },
+    {
+      "mainClient": 375,
+      "mainScroll": 375,
+      "root": 375,
+      "route": "/admin/clientes/[id]/precos",
+      "settled": true,
+      "width": 390
+    },
+    {
+      "mainClient": 1184,
+      "mainScroll": 1184,
+      "root": 1440,
+      "route": "/admin/clientes/[id]/precos",
+      "settled": true,
+      "width": 1440
+    }
+  ],
+  "productEditor": {
+    "widths": [
+      320,
+      390
+    ],
+    "noOverflow": true,
+    "cancelClosed": true,
+    "savePerformed": false
+  },
+  "productSearch": "Visaris returned one matching row",
+  "pricingSearch": [
+    "Visaris 60 cÃ¡psulas de 590 mg"
+  ],
+  "darkTheme": {
+    "fixed": true,
+    "verifiedRoute": "/admin/lembretes",
+    "mainBackground": "rgb(16, 26, 23)",
+    "formBackground": "rgb(23, 34, 30)",
+    "formText": "rgb(240, 240, 240)"
+  },
+  "desktopBackdrop": {
+    "backdrop": "rgba(0, 0, 0, 0)",
+    "modal": true,
+    "width": 1440
+  },
+  "boundary": "Rendered UI with normal admin session; no commercial writes, provider events or physical device tests. Initial matrix complemented by loaded-state measurements."
+}

@@ -1,6 +1,6 @@
 # Ozonteck Recife — revisão mobile de 2 de dezembro de 2026
 
-Estado: mudanças implementadas na prévia local e validação digital em andamento. **A revisão visual das rotas administrativas ainda exige uma entrada normal na conta administrativa em localhost.** Não é uma declaração de lançamento concluído. Nenhuma publicação deste redesign foi feita na Netlify.
+Estado: mudanças implementadas na prévia local, com revisão digital das rotas públicas, de conta e administrativas concluída no escopo descrito abaixo. Não é uma declaração de lançamento concluído. Nenhuma publicação deste redesign foi feita na Netlify. A rodada complementar do vídeo está em [correcoes-video-2026-12-02.md](correcoes-video-2026-12-02.md).
 
 ## Continuidade e regras preservadas
 
@@ -36,7 +36,7 @@ Foram inspecionadas 18 capturas públicas adicionais dos três aplicativos de co
 - Carrinho com controles de quantidade preservados e nova ação móvel de continuar junto do total. A mesma função de avanço atende a ação inferior e a do desktop. Preço unitário usa a apresentação compartilhada de benefício, sem mudar cálculo nem confirmação de preço no servidor. Preço comum e imagens acompanham os sinais de catálogo/preço, com guarda contra respostas antigas, sem recarregar o rascunho de endereço.
 - Conta com identidade compacta, tarefas como links reais e explicação do benefício recolhível no celular. Dados, endereços, favoritos, pedidos e segurança usam o ritmo de campos/ações do sistema mobile.
 - Login, cadastro, ajuda, instalação, página do consultor e convite da equipe recebem proporções, espaçamentos e controles próprios para celular.
-- Administrativo: atalhos de tarefas no dashboard, resumo compacto, menu Mais agrupado por assunto, listagens como cartões com rótulos e formulários com labels legíveis. Busca, preços, edição, confirmação e salvamento existentes continuam ligados às mesmas funções. A inspeção autenticada do novo layout ainda não foi concluída.
+- Administrativo: atalhos de tarefas no dashboard, resumo compacto, menu Mais agrupado por assunto, listagens como cartões com rótulos e formulários com labels legíveis. Busca, preços, edição, confirmação e salvamento existentes continuam ligados às mesmas funções. A inspeção autenticada das onze rotas foi concluída na rodada complementar, sem gravações comerciais de teste. A revisão também corrigiu o contraste dos fundos e campos no tema escuro mobile.
 - Acessibilidade: entrada permanente no cabeçalho mobile e gatilho lateral preservado no desktop. Painel inferior modal, seções com retorno, perfis preservados, regiões inativas `inert`, radios por setas/Home/End e controle explícito de foco. O auxiliar de foco exclui campos em regiões inativas.
 - Libras: ativado pelo menu de acessibilidade no celular; automático no desktop. Corrigida a integração com o host Shadow DOM criado pelo plugin oficial 7.12.2. Botão mobile de 44 px acima da navegação. Abertura do serviço e avatar verificados; não é uma avaliação da precisão linguística de suas traduções.
 - Ampliação de texto: removida a multiplicação adicional das classes em rem, que já seguem a escala da raiz. Classes em pixels mantêm suas condições de breakpoint. Em texto ampliado, catálogo usa uma coluna e ações comerciais fixas retornam ao fluxo para preservar espaço.
@@ -54,7 +54,7 @@ Foram inspecionadas 18 capturas públicas adicionais dos três aplicativos de co
 | Apresentação de benefício incompleta / reconhecimento | 2 | Preço comum, redução e porcentagem em produto, cards e apresentação de preço do carrinho. |
 | Elementos clicáveis não semânticos na conta / eficiência | 2 | Cartões de tarefas convertidos em links. |
 | Falta de contraste em textos/ações / percepção | 3 | Cores de texto secundário, ações e login corrigidas após auditoria. |
-| Densidade/nomes administrativos / reconhecimento | 2 | Atalhos por tarefa e grupos de menu; conferência autenticada ainda pendente. |
+| Densidade/nomes administrativos / reconhecimento | 2 | Atalhos por tarefa e grupos de menu; conferência autenticada concluída. |
 
 Gravidade de inspeção: 1 acabamento, 2 dificuldade, 3 obstrução relevante, 4 risco de dados/isolamento. Não é pontuação de pesquisa com usuários.
 
@@ -70,6 +70,8 @@ Matriz de navegador e resultados estão em `evidencias/mobile-2026-12-02/validac
 - Verificador estático: 101 declarações de formulário, zero associações ausentes, 26 rotas. Não equivale a leitor de tela ou certificação WCAG.
 - 219 testes unitários aprovados, zero falhas e um HTTP condicionado fora desta execução; 95 testes de componentes aprovados, zero falhas. Dois testes novos impedem a multiplicação duplicada do texto e a aplicação de classes de desktop fora do breakpoint. Compilação e lint registrados nos logs em `tmp/mobile-redesign-2026-12-01/`. Onze avisos anteriores de lint sobre navegação completa em transições de autenticação/compra e limpeza de referência permanecem; não há erros de lint no código da aplicação. Artefatos `.next-*` e `tmp` foram retirados do escopo de fonte do lint, sem desabilitar regras na aplicação.
 
+Na rodada complementar do vídeo: 225 testes unitários e 96 de componentes aprovados; um HTTP condicionado não executado nessa suíte; build com TypeScript concluído e lint com zero erros e um aviso anterior. Esses números atualizam a rodada inicial acima. Ver `correcoes-video-2026-12-02.md`.
+
 ### Desempenho medido
 
 A consulta pública usada no catálogo caiu de **46.388 para 24.018 bytes de JSON, 48%**, ao deixar de buscar descrições que essa tela não utiliza. São bytes de resposta medidos em 119 registros da consulta, não uma alegação de 48% de redução do tempo de página. Os filtros comerciais mantêm 115 itens visíveis no catálogo.
@@ -84,9 +86,9 @@ Lighthouse 12.8.2, Chrome headless, perfil de teste sem sessão, compilação lo
 
 O ambiente injeta um script Kaspersky de aproximadamente 245 KB, apontado como bloqueante e origem das requisições HTTP inseguras pelo relatório. Ele não está no código do site e não foi bloqueado nem desativado para melhorar a nota. Os números acima incluem essa interferência; não isolam sua contribuição. SEO do login é reduzido porque essa rota **intencionalmente não deve ser indexada**, não porque se deva publicar contas nos buscadores. As notas de laboratório não representam INP de campo, percentil de clientes, desempenho em aparelho físico ou conformidade WCAG completa. A alteração de prioridade da imagem não demonstrou melhoria mensurável de nota nessa rodada; não é apresentada como ganho medido.
 
-## O que ainda precisa acontecer
+## Estado final e próximos passos externos
 
-1. Entrar normalmente na conta administrativa na prévia local para concluir a revisão visual e de navegação das onze rotas administrativas, sem gravar alterações comerciais de teste em dados reais. A sessão de Rogério está no domínio público; ela não foi copiada para localhost nem houve contorno de autenticação.
+1. A revisão administrativa local foi concluída após a sessão normal de Rogério estar disponível: dez telas em nove larguras, complemento com dados carregados em 320/390 px e tela de benefício em 320/390/1440 px. Busca, menu, edição com cancelamento e tema foram conferidos. Nenhuma sessão foi copiada nem houve contorno de autenticação. Detalhes e limites estão no relatório complementar; essa inspeção não repetiu operações de escrita ou e-mails da integração anterior.
 2. Reflow de texto a 200% conferido em nove rotas públicas em 320 px na prévia de desenvolvimento, verificando a escala 2 efetivamente aplicada em cada rota: nenhum transbordamento horizontal. A home foi reconferida na compilação de produção: 305 px de área útil, 305 px de conteúdo e ícones do cabeçalho com 44 px sem sobreposição. Isso não substitui zoom do navegador nem aparelho real.
 3. Após a revisão do lote e autorização de publicação apropriada, publicar uma única entrega consolidada. O link público continua exibindo a versão anterior durante essa etapa.
 4. Validação física posterior pelo usuário: Safari/iPhone e Chrome/Android, navegador e PWA instalado, teclado, toque, orientação, retorno e atualização. Pesquisa com pessoas é posterior ao desenvolvimento.

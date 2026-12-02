@@ -8,7 +8,7 @@
       "form_controls": 1,
       "tables": 1,
       "lines": 181,
-      "browser_full_validation": "local_administrative_sign_in_required"
+      "browser_full_validation": "authenticated_ui_review_completed_2026_12_02_without_commercial_writes"
     },
     {
       "route": "/admin/clientes/[id]/precos",
@@ -17,7 +17,7 @@
       "form_controls": 0,
       "tables": 0,
       "lines": 6,
-      "browser_full_validation": "local_administrative_sign_in_required"
+      "browser_full_validation": "authenticated_ui_review_completed_2026_12_02_without_commercial_writes"
     },
     {
       "route": "/admin/clientes",
@@ -26,7 +26,7 @@
       "form_controls": 3,
       "tables": 0,
       "lines": 221,
-      "browser_full_validation": "local_administrative_sign_in_required"
+      "browser_full_validation": "authenticated_ui_review_completed_2026_12_02_without_commercial_writes"
     },
     {
       "route": "/admin/interessados",
@@ -35,7 +35,7 @@
       "form_controls": 1,
       "tables": 0,
       "lines": 78,
-      "browser_full_validation": "local_administrative_sign_in_required"
+      "browser_full_validation": "authenticated_ui_review_completed_2026_12_02_without_commercial_writes"
     },
     {
       "route": "/admin/lembretes",
@@ -44,7 +44,7 @@
       "form_controls": 4,
       "tables": 0,
       "lines": 80,
-      "browser_full_validation": "local_administrative_sign_in_required"
+      "browser_full_validation": "authenticated_ui_review_completed_2026_12_02_without_commercial_writes"
     },
     {
       "route": "/admin",
@@ -53,7 +53,7 @@
       "form_controls": 2,
       "tables": 1,
       "lines": 374,
-      "browser_full_validation": "local_administrative_sign_in_required"
+      "browser_full_validation": "authenticated_ui_review_completed_2026_12_02_without_commercial_writes"
     },
     {
       "route": "/admin/pedidos",
@@ -62,7 +62,7 @@
       "form_controls": 3,
       "tables": 1,
       "lines": 408,
-      "browser_full_validation": "local_administrative_sign_in_required"
+      "browser_full_validation": "authenticated_ui_review_completed_2026_12_02_without_commercial_writes"
     },
     {
       "route": "/admin/precos",
@@ -71,7 +71,7 @@
       "form_controls": 0,
       "tables": 0,
       "lines": 2,
-      "browser_full_validation": "local_administrative_sign_in_required"
+      "browser_full_validation": "authenticated_ui_review_completed_2026_12_02_without_commercial_writes"
     },
     {
       "route": "/admin/produtos",
@@ -80,7 +80,7 @@
       "form_controls": 9,
       "tables": 1,
       "lines": 539,
-      "browser_full_validation": "local_administrative_sign_in_required"
+      "browser_full_validation": "authenticated_ui_review_completed_2026_12_02_without_commercial_writes"
     },
     {
       "route": "/admin/relatorios",
@@ -89,7 +89,7 @@
       "form_controls": 2,
       "tables": 1,
       "lines": 101,
-      "browser_full_validation": "local_administrative_sign_in_required"
+      "browser_full_validation": "authenticated_ui_review_completed_2026_12_02_without_commercial_writes"
     },
     {
       "route": "/admin/suporte",
@@ -98,7 +98,7 @@
       "form_controls": 0,
       "tables": 0,
       "lines": 5,
-      "browser_full_validation": "local_administrative_sign_in_required"
+      "browser_full_validation": "authenticated_ui_review_completed_2026_12_02_without_commercial_writes"
     },
     {
       "route": "/busca",

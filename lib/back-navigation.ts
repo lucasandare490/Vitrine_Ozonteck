@@ -11,11 +11,17 @@ function entry(state: unknown): Entry | null {
     && value.previous.length <= 100 && value.previous.every(path => typeof path === 'string' && path.startsWith('/') && !path.startsWith('//')) ? value : null;
 }
 function transient(path: string) { return /^\/(?:login|auth)(?:\/|$)/.test(path); }
+function returnable(path: string, currentPath: string) {
+  // From authentication, a protected screen would immediately send a visitor
+  // back to login. Also skip old entries created before guards used replace.
+  return path !== currentPath && !transient(path)
+    && !(transient(currentPath) && /^\/(?:conta|admin)(?:\/|$)/.test(path));
+}
 
 /** Negative history delta to the previous screen, skipping anchors/filter edits and login redirects. */
 export function previousScreenDelta(paths: string[], currentPath: string): number | null {
   for (let index = paths.length - 1; index >= 0; index--) {
-    if (paths[index] !== currentPath && !transient(paths[index])) return index - paths.length;
+    if (returnable(paths[index], currentPath)) return index - paths.length;
   }
   return null;
 }
@@ -31,7 +37,7 @@ export function backDelta(browser: Browser): number | null {
       if (!url) return null;
       const destination = new URL(url, browser.location.href);
       if (destination.origin !== browser.location.origin) return null;
-      if (destination.pathname !== browser.location.pathname && !transient(destination.pathname)) return index - current;
+      if (returnable(destination.pathname, browser.location.pathname)) return index - current;
     }
     return null;
   }

@@ -23,7 +23,7 @@ export default function MeusDadosPage() {
   useEffect(() => {
     const fetchDados = async () => {
       const { data: { session } } = await supabase.auth.getSession();
-      if (!session) return router.push('/login?redirect=%2Fconta%2Fdados');
+      if (!session) return router.replace('/login?redirect=%2Fconta%2Fdados');
 
       const { data } = await supabase
         .from('profiles')

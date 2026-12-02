@@ -191,3 +191,24 @@ test('checkout return: changing screens removes the previous step handler and co
   const confirmedBack = new Event('ozonteck:back', { cancelable: true }); harness.dispatchWindowEvent('ozonteck:back', confirmedBack);
   assert.deepEqual(calls, ['address', 'cart']); assert.equal(confirmedBack.defaultPrevented, false); harness.unmount();
 });
+
+test('favorites screen: a guest replaces the protected entry with login and never reads favorite records', async () => {
+  const destinations = [];
+  let queries = 0;
+  const harness = createComponentHarness('app/conta/favoritos/page.tsx', {
+    supabase: { auth: { getSession: async () => ({ data: { session: null } }) }, from() { queries++; throw new Error('Guest must not read favorites'); } },
+    imports: {
+      'next/navigation': { useRouter: () => ({ push: href => destinations.push(['push', href]), replace: href => destinations.push(['replace', href]) }) },
+      '@/components/BackButton': { __esModule: true, default: 'back-button' },
+      '@/components/ProductCard': { __esModule: true, default: 'product-card' },
+      '@/components/PaginatedGrid': { __esModule: true, default: 'paginated-grid' },
+      '@/lib/catalog-availability': { isRetiredProduct: () => false },
+      '@/lib/products': { isHiddenTestProduct: () => false },
+      'lucide-react': { Heart: 'svg', ShoppingBag: 'svg', ArrowLeft: 'svg', Search: 'svg' },
+      'react-hot-toast': { __esModule: true, default: { error() {}, success() {} } },
+    },
+  });
+  harness.render(); await flushAsync();
+  assert.deepEqual(destinations, [['replace', '/login?redirect=%2Fconta%2Ffavoritos']]);
+  assert.equal(queries, 0); harness.unmount();
+});

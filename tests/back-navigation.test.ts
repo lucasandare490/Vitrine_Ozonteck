@@ -44,6 +44,26 @@ function browserFixture(modern = false, initial = '/?categoria=capilares#catalog
 }
 
 for (const modern of [false, true]) {
+  test(`back (${modern ? 'Navigation API' : 'legacy'}): login skips a protected favorite entry instead of bouncing back to login`, () => {
+    const b = browserFixture(modern);
+    b.history.pushState({}, '', '/conta/favoritos');
+    b.history.pushState({}, '', '/login?redirect=%2Fconta%2Ffavoritos');
+    b.back();
+    assert.equal(b.browser.location.href, 'https://loja.example/?categoria=capilares#catalogo');
+    assert.deepEqual(b.moves, [-2]); b.cleanup();
+  });
+  test(`back (${modern ? 'Navigation API' : 'legacy'}): a replaced authentication redirect returns to the catalog in one step`, () => {
+    const b = browserFixture(modern);
+    b.history.pushState({}, '', '/conta/favoritos');
+    b.history.replaceState({}, '', '/login?redirect=%2Fconta%2Ffavoritos');
+    b.back(); assert.equal(b.browser.location.pathname, '/');
+    assert.deepEqual(b.moves, [-1]); b.cleanup();
+  });
+  test(`back (${modern ? 'Navigation API' : 'legacy'}): an authenticated product can still return to favorites`, () => {
+    const b = browserFixture(modern);
+    b.history.pushState({}, '', '/conta/favoritos'); b.history.pushState({}, '', '/produto/A');
+    b.back(); assert.equal(b.browser.location.pathname, '/conta/favoritos'); b.cleanup();
+  });
   test(`back (${modern ? 'Navigation API' : 'legacy'}): cart returns to the exact product; product returns to filtered catalog`, () => {
     const b = browserFixture(modern);
     b.history.pushState({ router: 'product' }, '', '/produto/VISARIS');

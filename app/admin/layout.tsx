@@ -44,7 +44,7 @@ const { theme, toggleTheme } = useThemeStore();
       try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!active) return;
-      if (!session) return router.push('/login');
+      if (!session) return router.replace('/login');
       
       const { data: profile, error } = await supabase.from('profiles').select('nome, avatar_url, role').eq('id', session.user.id).single();
       if (!active) return;

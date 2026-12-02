@@ -68,7 +68,7 @@ export default function EnderecosPage() {
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!state.mounted || ticket !== state.request) return;
-      if (!session) { router.push('/login?redirect=%2Fconta%2Fenderecos'); return; }
+      if (!session) { router.replace('/login?redirect=%2Fconta%2Fenderecos'); return; }
       const { data, error } = await supabase
         .from('enderecos')
         .select('id, user_id, apelido, cep, rua, numero, complemento, bairro, cidade, estado, principal, created_at')

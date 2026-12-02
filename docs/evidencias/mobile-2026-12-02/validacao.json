@@ -1188,7 +1188,7 @@
         "width": 1440
       }
     ],
-    "admin": "Requires a normal administrative sign-in on localhost"
+    "admin": "Completed authenticated UI review; see ../video-2026-12-02/admin-layout-checks.json"
   },
   "enlarged": {
     "boundary": "Actual widget text scale 2 verified on each page, CSS viewport 320px, dev preview. Not browser zoom or physical device.",
@@ -1329,7 +1329,7 @@
       "existingWarnings": 11
     }
   },
-  "administrativeBrowserValidation": "Waiting for normal administrative login on the local preview",
+  "administrativeBrowserValidation": "Completed with normal administrative session: 90 matrix checks, 24 loaded-state checks; no commercial writes",
   "published": false,
   "enlargedProduction": {
     "client": 305,

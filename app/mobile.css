@@ -2,7 +2,7 @@
 .mobile-catalog-tools { display: none; }
 .checkout-mobile-action { display: none; }
 .a11y-panel:not([open]) { display: none; }
-.a11y-panel::backdrop { background: #052e2bb3; }
+.a11y-panel::backdrop { background: transparent; }
 .a11y-panel { inset-inline-end: auto; color: #0f172a; }
 [vw][hidden] { display: none !important; }
 html:has(dialog[open]) { overflow: hidden; }
@@ -18,11 +18,26 @@ html:has(dialog[open]) { overflow: hidden; }
     --app-nav-height: calc(4rem + env(safe-area-inset-bottom, 0px));
   }
   html { scroll-padding-top: 5rem; }
+  .a11y-panel::backdrop { background: rgb(15 23 42 / .28); }
   body { padding-bottom: calc(var(--app-nav-height) + var(--app-product-action, 0px)); background: #f5f8f7; }
   html[data-screen="auth"] { --app-nav-height: 0px; }
   html[data-screen="product"] { --app-product-action: 4.5rem; }
   html:has(.checkout-mobile-action) { --app-product-action: 4.5rem; }
   main { background: #f5f8f7; }
+  .dark { --mobile-ink: #e1f2ec; --mobile-muted: #adc9c0; --mobile-line: #3b5148; --mobile-surface: #17221e; }
+  .dark body, .dark main { background: #101a17; }
+  .dark main [class~="bg-white"] { background-color: var(--mobile-surface); }
+  .dark main :is(.text-slate-900,.text-slate-800,.text-slate-700) { color: #e1f2ec; }
+  .dark main :is(.text-slate-600,.text-slate-500,.text-slate-400) { color: var(--mobile-muted); }
+  .dark .storefront-hero { background: #172c25; border-color: var(--mobile-line); }
+  .dark .storefront-hero h1, .dark .storefront-hero p { color: #e1f2ec; }
+  .dark :is(.mobile-filter-trigger,.mobile-category-chips button,.product-gallery > div,.product-mobile-action,.checkout-mobile-action) { background: var(--mobile-surface); color: #e1f2ec; border-color: var(--mobile-line); }
+  .dark .mobile-category-chips button[aria-pressed="true"] { background: #0b655d; color: white; }
+  .dark .product-card { background: var(--mobile-surface); }
+  .dark .product-card h3 a { color: #e1f2ec; }
+  .dark .product-card > div > span { color: var(--mobile-muted); }
+  .dark .product-actions [class~="w-36"] { background: var(--mobile-surface); }
+  .dark .admin-menu-group h3 { color: var(--mobile-muted); }
   main .text-slate-500, footer .text-slate-500 { color: #526662; }
   main .text-slate-400 { color: #586c69; }
   main :is(button,a).bg-teal-600 { background-color: #0f766e; }

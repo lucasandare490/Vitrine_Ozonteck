@@ -65,7 +65,7 @@ export default function FavoritosPage() {
       if (!active) return;
       
       if (!session?.user) {
-        router.push('/login?redirect=%2Fconta%2Ffavoritos');
+        router.replace('/login?redirect=%2Fconta%2Ffavoritos');
         return;
       }
       

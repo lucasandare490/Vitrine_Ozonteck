@@ -34,7 +34,7 @@ export default function PainelConta() {
   useEffect(() => {
     const fetchUserData = async () => {
       const { data: { session } } = await supabase.auth.getSession();
-      if (!session) return router.push('/login');
+      if (!session) return router.replace('/login');
 
       setUserEmail(session.user.email || '');
 
