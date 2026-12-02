@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-02T22:20:34.595Z",
+  "scope": "Authenticated GET requests only; verified production seller and application.",
+  "productionSellerConfirmed": true,
+  "debitCatalog": [
+    {
+      "id": "debelo",
+      "name": "Elo Débito",
+      "status": "active",
+      "processingModes": [
+        "aggregator"
+      ]
+    }
+  ],
+  "availableTypes": [
+    "credit_card",
+    "prepaid_card",
+    "bank_transfer",
+    "ticket",
+    "debit_card",
+    "account_money"
+  ],
+  "canCreateProductionPaymentConfirmed": false,
+  "realChargeCreated": false,
+  "limitation": "Catalog availability is not a transaction-level collector authorization or a promise that all debit brands are accepted."
+}

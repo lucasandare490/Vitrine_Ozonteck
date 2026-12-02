@@ -75,7 +75,7 @@ O checkout obtém a data real exclusivamente da sessão autenticada confirmada n
 
 ## O que realmente permanece
 
-1. Débito: elegibilidade recusada pelo provedor no vendedor fictício, sem confirmação de habilitação produtiva. Isso é separado da avaliação de qualidade, que chegou a 100/100.
+1. Débito: a consulta autenticada posterior da conta real retornou **Elo Débito ativo**. A recusa do vendedor fictício não comprova bloqueio produtivo. Consulta sem cobrança concluída; autorização de uma transação real não foi testada. Nenhuma ação de configuração do usuário foi identificada como necessária. Ver [continuidade de débito e desempenho](debito-desempenho-continuidade-2026-12-02.md).
 2. Google: processamento externo da nova leitura/nome. Cota recusada nesta data, sem repetição.
 3. Testes físicos de Safari/iPhone, Chrome/Android e PWA instalado; rótulos completos ainda ilegíveis e pesquisa futura com clientes. Não impedem reconhecer o redesign implementado e suas verificações digitais concluídas.
-4. Medição pública de desempenho completa: as tentativas deste computador ficaram incompletas. Uma tentativa alternativa pela API pública PageSpeed do Google retornou 429 por cota; não foi repetida. Não equivale a um recurso comercial ausente nem a uma meta de velocidade atingida.
+4. Medição pública completa obtida posteriormente pela interface oficial do PageSpeed: **home 95, produto 90**, com 100 em acessibilidade automatizada, boas práticas e SEO nas duas páginas. A pendência de obter uma medição externa foi resolvida. Os LCP de 2,556/3,001 s ainda não comprovam a meta de 2,5 s; os limites e as correções adicionais estão no relatório de continuidade.

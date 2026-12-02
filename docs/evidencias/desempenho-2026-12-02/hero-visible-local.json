@@ -1,0 +1,31 @@
+{
+  "runs": [
+    {
+      "name": "debit-followup-baseline-home",
+      "version": "12.8.2",
+      "url": "https://ozonteck-recife.netlify.app/",
+      "date": "2026-12-02T22:23:20.712Z",
+      "performance": 0.78,
+      "lcpMs": 3796.9195,
+      "tbtMs": 124.5,
+      "cls": 0.06561360874848117,
+      "warnings": [
+        "The page loaded too slowly to finish within the time limit. Results may be incomplete."
+      ],
+      "error": null
+    },
+    {
+      "name": "hero-visible-home",
+      "version": "12.8.2",
+      "url": "http://127.0.0.1:3021/",
+      "date": "2026-12-02T22:25:21.545Z",
+      "performance": 0.72,
+      "lcpMs": 5366.609164999795,
+      "tbtMs": 135.5,
+      "cls": 0.0656443388607868,
+      "warnings": [],
+      "error": null
+    }
+  ],
+  "boundary": "Diagnostic only. Public baseline versus local changed build are different origins. Incomplete runs are not accepted as final speed scores. No endpoint protection was changed."
+}

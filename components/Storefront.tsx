@@ -57,19 +57,6 @@ function toProduct(item: DatabaseProduct): Product {
   };
 }
 
-const FadeInOnLoad = ({ children, delay = 0 }: { children: ReactNode; delay?: number }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 50); 
-    return () => clearTimeout(timer);
-  }, []);
-  return (
-    <div style={{ transitionDelay: `${delay}ms` }} className={`transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 sm:translate-y-12'}`}>
-      {children}
-    </div>
-  );
-};
-
 const RevealOnScroll = ({ children, delay = 0 }: { children: ReactNode; delay?: number }) => {
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -359,29 +346,29 @@ function HomeContent() {
       <section className="storefront-hero relative w-full pt-6 pb-8 sm:pt-16 sm:pb-20 z-10">
         <div className="max-w-[1800px] mx-auto px-5 sm:px-10 lg:px-16 flex flex-col items-center text-center">
 
-          <FadeInOnLoad delay={100}>
+          <div>
             <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-teal-50 border border-teal-100 text-teal-700 text-[10px] sm:text-xs font-bold tracking-widest uppercase shadow-sm">
               <CheckCircle2 size={14} className="text-teal-500" /> Distribuidor Autorizado • Rogério André
             </div>
-          </FadeInOnLoad>
+          </div>
 
-          <FadeInOnLoad delay={200}>
+          <div>
             <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black tracking-tight text-slate-900 mb-4 sm:mb-6 leading-[1.05]">
               A ciência do ozônio.<br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-cyan-400">
                 O seu bem-estar.
               </span>
             </h1>
-          </FadeInOnLoad>
+          </div>
 
-          <FadeInOnLoad delay={300}>
+          <div>
             <p className="text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl font-medium leading-relaxed mb-5 sm:mb-10 px-2 sm:px-0">
               <span className="md:hidden">Cosméticos, cuidado capilar e suplementos. Com orientação de Rogério André, em Recife.</span>
               <span className="hidden md:inline">Alta performance aplicada a cosméticos, saúde capilar e suplementação. A mesma excelência do nosso espaço físico, agora com a comodidade de comprar online.</span>
             </p>
-          </FadeInOnLoad>
+          </div>
 
-          <FadeInOnLoad delay={400}>
+          <div>
             <div className="hero-actions grid grid-cols-2 sm:flex items-center justify-center gap-2 sm:gap-4 w-full sm:w-auto">
               <button 
                 onClick={() => scrollToObject('catalogo')}
@@ -396,7 +383,7 @@ function HomeContent() {
                 <MapPin size={18} className="text-teal-600 shrink-0" /> <span><span className="hidden sm:inline">Visitar </span>Loja Física</span>
               </button>
             </div>
-          </FadeInOnLoad>
+          </div>
         </div>
       </section>
 

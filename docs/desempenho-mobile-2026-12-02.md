@@ -1,6 +1,6 @@
 # Desempenho mobile — 2 de dezembro de 2026
 
-O lote está implementado e disponível nas prévias locais. Não foi publicado na Netlify. Houve melhora nas métricas observadas, mas o LCP de laboratório continua acima do ideal; não foi declarado desempenho perfeito ou nota 100.
+Atualização: o lote foi publicado na Netlify. A continuidade obteve medições externas completas do Google PageSpeed: home 95 e produto 90 em desempenho mobile, ambas com acessibilidade automatizada, boas práticas e SEO 100. A correção posterior da visibilidade inicial do título e da prioridade da imagem está em [debito-desempenho-continuidade-2026-12-02.md](debito-desempenho-continuidade-2026-12-02.md). As medições locais históricas abaixo mantêm seus limites; a meta de LCP de 2,5 s não foi declarada atingida.
 
 ## Alterações aplicadas
 

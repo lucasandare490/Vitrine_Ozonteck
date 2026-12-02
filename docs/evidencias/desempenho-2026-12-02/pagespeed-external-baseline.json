@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-02",
+  "source": "Google PageSpeed Insights rendered report, read in the browser",
+  "version": "Lighthouse 13.6.0 / HeadlessChromium 157.0.8103.38",
+  "settings": "Moto G Power emulated; slow 4G; initial single-page navigation",
+  "stage": "Published version before the visible-hero and high-priority-image changes",
+  "runs": [
+    {
+      "page": "home",
+      "reportUrl": "https://pagespeed.web.dev/analysis/https-ozonteck-recife-netlify-app/mmg01xml16usf2pd568ioz?form_factor=mobile",
+      "scores": { "performance": 95, "accessibility": 100, "bestPractices": 100, "seo": 100 },
+      "fcpMs": 901, "lcpMs": 2556, "tbtMs": 138, "clsDisplayed": 0.066
+    },
+    {
+      "page": "product CAP-WO3-EQ-300",
+      "reportUrl": "https://pagespeed.web.dev/analysis/https-ozonteck-recife-netlify-app-produto-CAP-WO3-EQ-300/mswi5eibgsq16bqacwbe5t?form_factor=mobile",
+      "scores": { "performance": 90, "accessibility": 100, "bestPractices": 100, "seo": 100 },
+      "fcpMs": 934, "lcpMs": 3001, "tbtMs": 238, "clsDisplayed": 0.003,
+      "imageRecommendation": "Apply fetchpriority=high to the primary image request/preload"
+    }
+  ],
+  "completeReports": true,
+  "fieldDataAvailable": false,
+  "boundary": "External lab reports only, not physical devices, field INP, WCAG certification or a promise of search ranking. Different Lighthouse versions and environments must not be compared as a controlled performance gain."
+}

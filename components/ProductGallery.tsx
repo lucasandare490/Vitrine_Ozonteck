@@ -15,7 +15,7 @@ export default function ProductGallery({ src, name }: { src: string; name: strin
       <button type="button" disabled={!available} onClick={() => dialog.current?.showModal()}
         aria-label={`Ampliar imagem de ${name}`}
         className="group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[1.5rem] bg-white shadow-[0_12px_48px_-24px_rgba(13,71,66,.18)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 disabled:cursor-default">
-        {available ? <Image src={src} alt={name} fill preload sizes="(max-width: 767px) 92vw, (max-width: 1023px) 70vw, 54vw" className="object-contain p-6 transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none sm:p-10" onError={() => setFailed(true)} />
+        {available ? <Image src={src} alt={name} fill loading="eager" fetchPriority="high" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 70vw, 54vw" className="object-contain p-6 transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none sm:p-10" onError={() => setFailed(true)} />
           : <span className="flex flex-col items-center gap-3 text-slate-500"><Package size={48} />Imagem indisponível</span>}
         {available && <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full border border-slate-100 bg-white/95 text-teal-800 shadow-sm transition-colors group-hover:bg-teal-50"><ZoomIn aria-hidden="true" size={20} /></span>}
       </button>
