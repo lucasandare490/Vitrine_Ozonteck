@@ -25,4 +25,4 @@ for (const [name, path] of [['home', '/'], ['login', '/login'], ['product', '/pr
   }
   checks.push({ name, status: response.status, initialHtmlVerified: true });
 }
-console.log(JSON.stringify({ scope: 'Local production HTML before hydration only; not physical devices or provider settlement', checks, passed: true }, null, 2));
+console.log(JSON.stringify({ origin: base, scope: 'Delivered HTML before hydration only; not physical devices or provider settlement', checks, passed: true }, null, 2));

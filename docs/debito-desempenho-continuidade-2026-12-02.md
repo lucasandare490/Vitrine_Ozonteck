@@ -1,5 +1,7 @@
 # Débito e desempenho — conferência de 2 de dezembro de 2026
 
+Lote **`a98ceaa` publicado**, confirmado pela Netlify às 19:31:55 locais: [publicação](https://app.netlify.com/projects/ozonteck-recife/deploys/6b109c18da3ea826116cede8). Home, login e produto públicos passaram na conferência do HTML após a publicação. As prévias 3017/3018 foram reiniciadas com a mesma compilação e conferidas; a prévia temporária 3021 foi encerrada.
+
 ## Débito sem criar cobrança
 
 Foi consultada a API oficial com a credencial existente da conta real. Identidade, aplicação e país foram conferidos; vendedor fictício foi explicitamente rejeitado pelo roteiro. Apenas `GET /users/me` e `GET /v1/payment_methods` foram usados.
@@ -31,7 +33,18 @@ Build e TypeScript passaram, 230 testes de lógica passaram (um HTTP condicional
 
 O diagnóstico local posterior à primeira correção ainda teve LCP 5,367 s, sem demonstrar a meta de 2,5 s nesse computador. Uma comparação com o endereço público é de origens diferentes; o resultado não foi apresentado como ganho quantitativo. [Registro local com avisos e limites](evidencias/desempenho-2026-12-02/hero-visible-local.json).
 
-## Google
+## Resultado depois da publicação
+
+| Página | Desempenho mobile | Acessibilidade automatizada | Boas práticas | SEO | LCP | TBT | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Home | **99** | 100 | 100 | 100 | **0,901 s** | 63 ms | 0,066 |
+| Produto Equilibrium | **94** | 100 | 100 | 100 | **2,561 s** | 149 ms | 0,075 |
+
+Relatórios completos do mesmo serviço externo e versão 13.6.0, após a publicação: [home](https://pagespeed.web.dev/analysis/https-ozonteck-recife-netlify-app/151w1gwriskgkkyy2bwx32?form_factor=mobile) e [produto](https://pagespeed.web.dev/analysis/https-ozonteck-recife-netlify-app-produto-CAP-WO3-EQ-300/078znr5s2f60oyavnql807?form_factor=mobile). [Evidência sanitizada](evidencias/desempenho-2026-12-02/pagespeed-external-final.json).
+
+As notas passaram de 95/90 para 99/94 nas amostras observadas, sem tratar duas execuções como experimento causal controlado. A home atingiu a meta de LCP nessa medição; o produto ficou 61 ms acima de 2,5 s, portanto a meta não é declarada atingida nele. CLS do produto variou de 0,003 para 0,075, ainda abaixo de 0,1; não foi ocultado em favor da melhora de nota. Nenhuma proteção do computador foi desabilitada e não houve cache de dados privados ou preços.
+
+## Google — leitura de consulta
 
 Nova leitura somente de consulta no Search Console confirmou home indexada e HTTPS, mas o último rastreamento continua em 30/10/2026 às 07:06:28. Não foi repetida a solicitação já recusada por cota nesta data. Nome e indexação continuam sujeitos à próxima leitura do Google; nenhuma configuração adicional foi inventada para garantir primeira posição.
 

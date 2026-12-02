@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-02",
+  "commit": "a98ceaa",
+  "deploy": "https://app.netlify.com/projects/ozonteck-recife/deploys/6b109c18da3ea826116cede8",
+  "publishedStateObserved": "Your deploy completed successfully; Published deploy",
+  "publishedLocalTime": "2026-12-02 19:31:55 America/Fortaleza",
+  "source": "Google PageSpeed Insights completed rendered reports, read directly in the browser after publication",
+  "version": "Lighthouse 13.6.0 / HeadlessChromium 157.0.8103.38",
+  "settings": "Moto G Power emulated; slow 4G; initial single-page navigation",
+  "runs": [
+    {
+      "page": "home",
+      "reportUrl": "https://pagespeed.web.dev/analysis/https-ozonteck-recife-netlify-app/151w1gwriskgkkyy2bwx32?form_factor=mobile",
+      "scores": { "performance": 99, "accessibility": 100, "bestPractices": 100, "seo": 100 },
+      "fcpMs": 901, "lcpMs": 901, "tbtMs": 63, "clsDisplayed": 0.066, "speedIndexMs": 1545
+    },
+    {
+      "page": "product CAP-WO3-EQ-300",
+      "reportUrl": "https://pagespeed.web.dev/analysis/https-ozonteck-recife-netlify-app-produto-CAP-WO3-EQ-300/078znr5s2f60oyavnql807?form_factor=mobile",
+      "scores": { "performance": 94, "accessibility": 100, "bestPractices": 100, "seo": 100 },
+      "fcpMs": 961, "lcpMs": 2561, "tbtMs": 149, "clsDisplayed": 0.075, "speedIndexMs": 2234
+    }
+  ],
+  "completeReports": true,
+  "fieldDataAvailable": false,
+  "regressionChecks": {
+    "logicPassed": 230, "conditionalSkipped": 1, "failed": 0,
+    "buildAndTypeScript": "passed", "targetedLint": "passed",
+    "publicInitialHtml": "home, login and product passed",
+    "homeWidths": [320, 390, 1440], "productWidths": [390, 1440],
+    "horizontalOverflow": false, "productZoomOpenClose": "passed",
+    "imageRequestAndResponsivePreloadPriority": "high",
+    "localPreviewsUpdatedAndVerified": [3017, 3018], "temporaryPreview3021Stopped": true,
+    "productionWebhookSafetyAfterPublication": { "passed": true, "invalidSignatureHttp": 401, "correctSignatureWithInvalidEventHttp": 400, "checkedAt": "2026-12-02T22:35:17.962Z", "orderWrites": false }
+  },
+  "boundary": "Single external lab samples before/after are not a controlled causal experiment, field INP, physical-device validation, WCAG certification or search-ranking guarantee. Product LCP remains slightly above 2500 ms. No payment, permission, price, stock or database changes."
+}

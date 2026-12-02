@@ -1,6 +1,6 @@
 # Desempenho mobile — 2 de dezembro de 2026
 
-Atualização: o lote foi publicado na Netlify. A continuidade obteve medições externas completas do Google PageSpeed: home 95 e produto 90 em desempenho mobile, ambas com acessibilidade automatizada, boas práticas e SEO 100. A correção posterior da visibilidade inicial do título e da prioridade da imagem está em [debito-desempenho-continuidade-2026-12-02.md](debito-desempenho-continuidade-2026-12-02.md). As medições locais históricas abaixo mantêm seus limites; a meta de LCP de 2,5 s não foi declarada atingida.
+Atualização: lote final `a98ceaa` publicado na Netlify. Medições externas completas do Google PageSpeed após as correções: **home 99 e produto 94** em desempenho mobile; ambas com acessibilidade automatizada, boas práticas e SEO 100. LCP: 0,901 s na home e 2,561 s no produto. As correções, os relatórios e os limites estão em [debito-desempenho-continuidade-2026-12-02.md](debito-desempenho-continuidade-2026-12-02.md). As medições locais históricas abaixo não devem ser comparadas diretamente a outra versão/ambiente da ferramenta nem apresentadas como o estado final público. A meta de 2,5 s foi atingida nessa amostra da home, mas não na do produto.
 
 ## Alterações aplicadas
 
