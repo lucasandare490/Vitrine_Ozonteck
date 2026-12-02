@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-02T15:23:49.903Z",
+  "testSellerConfirmed": true,
+  "frontendSdk": true,
+  "deviceIdForwarded": true,
+  "orderId": "ORDTST01M8VNNKE72V4ZS78QQPD8A4HH",
+  "status": "approved",
+  "statusDetail": "accredited",
+  "scope": "Official SDK secure fields and generated device ID; fictitious test seller/card only; no shop DB or email."
+}

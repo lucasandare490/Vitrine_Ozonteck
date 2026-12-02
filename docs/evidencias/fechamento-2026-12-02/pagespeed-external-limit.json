@@ -1,0 +1,7 @@
+{
+  "provider": "Google PageSpeed Insights public API",
+  "httpStatus": 429,
+  "reason": "Daily API quota exceeded",
+  "attempts": 1,
+  "validMetricsReturned": false
+}

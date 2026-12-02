@@ -8,6 +8,9 @@ import vm from 'node:vm';
 import { MercadoPagoConfig, Order } from 'mercadopago';
 const env = parseEnv(await readFile('.env.orders-test.local', 'utf8'));
 const origin = 'http://127.0.0.1:3458';
+const reportPath = process.argv.includes('--webhook-delivery')
+  ? 'docs/payment-webhook-delivery-source-2026-12-02.json'
+  : 'docs/payment-browser-provider-2026-12-02.json';
 const get = async path => {
   const response = await fetch('https://api.mercadopago.com' + path, {
     headers: { Authorization: 'Bearer ' + env.ORDERS_TEST_ACCESS_TOKEN }, signal: AbortSignal.timeout(15000),
@@ -75,7 +78,7 @@ const server = http.createServer(async (request, response) => {
     const confirmed=normalizeOrdersResponse(await client.get({id:raw.id}),{id:raw.id,reference,totalInCents:999,accountId:String(seller.id),applicationId:env.ORDERS_TEST_APPLICATION_ID});
     const report={date:new Date().toISOString(),testSellerConfirmed:true,frontendSdk:true,deviceIdForwarded:true,orderId:confirmed.id,status:confirmed.status,
       statusDetail:confirmed.statusDetail,scope:'Official SDK secure fields and generated device ID; fictitious test seller/card only; no shop DB or email.'};
-    await writeFile('docs/payment-browser-provider-2026-12-02.json',JSON.stringify(report,null,2)+'\n');
+    await writeFile(reportPath,JSON.stringify(report,null,2)+'\n');
     send(200,JSON.stringify(report));
   } catch (error) { send(503,JSON.stringify({error:'ISOLATED_TEST_UNAVAILABLE',stage,
     codes:(Array.isArray(error?.errors)?error.errors:[]).map(item=>item?.code).filter(code=>typeof code==='string'&&/^[a-z][a-z0-9_]{0,70}$/.test(code)),

@@ -1,6 +1,6 @@
 # Fechamento consolidado — 2 de dezembro de 2026
 
-Publicado `main@5ceaa54` em https://ozonteck-recife.netlify.app/, reunindo o redesign mobile, correções do vídeo, otimizações, dados antifraude e a revisão final dos favoritos. A Netlify confirmou a publicação do lote: https://app.netlify.com/projects/ozonteck-recife/deploys/6b0ff5f89108662216fc09cd . As verificações e os limites efetivamente observados estão abaixo; a notificação oficial de teste do Mercado Pago chegou ao receptor, mas foi recusada com 401, e a configuração da assinatura específica ainda está pendente.
+Publicado `main@5ceaa54` em https://ozonteck-recife.netlify.app/, reunindo o redesign mobile, correções do vídeo, otimizações, dados antifraude e a revisão final dos favoritos. A atualização posterior da assinatura privada de teste foi aplicada na publicação https://app.netlify.com/projects/ozonteck-recife/deploys/6b10373bdb7f0bf8d0bdaafb . A notificação automática de um crédito fictício do Mercado Pago recebeu HTTP 200 no receptor isolado; a proteção de produção foi reconferida e passou. As verificações e os limites efetivamente observados estão abaixo.
 
 ## Complementos implementados
 
@@ -67,8 +67,8 @@ Evidências persistidas em `evidencias/fechamento-2026-12-02/`: `prepublicacao.j
 
 ## O que realmente permanece
 
-1. Mercado Pago: o usuário concluiu a validação, o URL de teste `/api/webhook/orders/test` foi salvo e sua persistência conferida. O evento oficial chegou ao servidor, mas recebeu 401; nova medição permaneceu 93/100. Falta autorizar a conferência e configuração da assinatura de teste, receber a notificação com sucesso e reavaliar. A revisão automática bloqueou copiar a credencial por exigir autorização específica; o rascunho de variável privada na Netlify está preparado sem valor nem salvamento. Não foi solicitado SMS, redefinido segredo ou contornada a assinatura. Produção permanece no receptor próprio.
+1. Mercado Pago: assinatura de teste configurada após autorização e callback automático confirmado com HTTP 200 para `ORDTST01M8VNNKE72V4ZS78QQPD8A4HH`. Produção mantém seu receptor/segredo e passou novamente na sonda de assinatura. Falta somente consultar a nova nota no painel, que voltou a pedir validação da conta; 93/100 é a última nota efetivamente observada, anterior ao callback aprovado. Não foi deduzida nota nova.
 2. Débito: elegibilidade recusada pelo provedor; data de cadastro adicional: propriedade recusada pela API. Não há correção legítima comprovada que permita declarar esses itens concluídos ou prometer 100/100.
 3. Google: processamento externo da nova leitura/nome. Cota recusada nesta data, sem repetição.
 4. Testes físicos de Safari/iPhone, Chrome/Android e PWA instalado; rótulos completos ainda ilegíveis e pesquisa futura com clientes. Não impedem reconhecer o redesign implementado e suas verificações digitais concluídas.
-5. Medição pública de desempenho completa: as tentativas deste computador ficaram incompletas. Não equivale a um recurso comercial ausente nem a uma meta de velocidade atingida.
+5. Medição pública de desempenho completa: as tentativas deste computador ficaram incompletas. Uma tentativa alternativa pela API pública PageSpeed do Google retornou 429 por cota; não foi repetida. Não equivale a um recurso comercial ausente nem a uma meta de velocidade atingida.

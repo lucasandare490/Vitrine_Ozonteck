@@ -1,0 +1,19 @@
+{
+  "environment": "test",
+  "source": "Verified test seller; official frontend secure fields and real device ID; SDK creation followed by independent provider GET",
+  "orderId": "ORDTST01M8VNNKE72V4ZS78QQPD8A4HH",
+  "providerStatus": "approved/accredited",
+  "delivery": {
+    "source": "Netlify observability request row",
+    "localTime": "12:23:51.557",
+    "method": "POST",
+    "status": 200,
+    "path": "/api/webhook/orders/test",
+    "durationMs": 350
+  },
+  "testSecretStoredPrivately": true,
+  "productionSecretNotChanged": true,
+  "deployment": "https://app.netlify.com/projects/ozonteck-recife/deploys/6b10373bdb7f0bf8d0bdaafb",
+  "noShopDatabaseOrEmail": true,
+  "qualityScoreAfterDelivery": "Not measured yet: provider requested account validation again."
+}
