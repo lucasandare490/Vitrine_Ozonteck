@@ -69,7 +69,7 @@ const rpcArgs = {
 const dbValue = value => value !== null && typeof value === 'object' ? JSON.stringify(value) : value;
 const adapter = {
   auth: {
-    getUser: async token => ({ data: { user: { id: token === 'other-fixture' ? other : customer, factors: [] } } }),
+    getUser: async token => ({ data: { user: { id: token === 'other-fixture' ? other : customer, factors: [], created_at: '2026-01-01T00:00:00.000Z' } } }),
     getClaims: async () => ({ data: { claims: { aal: 'aal1' } } }),
     admin: { getUserById: async id => {
       const { rows: [user] } = await db.query('select email,email_confirmed_at from auth.users where id=$1', [id]);
@@ -147,6 +147,8 @@ function load(file) {
           async create(args) {
             try {
               assert.equal(args.requestOptions?.idempotencyKey, args.body.external_reference);
+              assert.equal(args.body.additional_info?.['payer.registration_date'], '2026-01-01T00:00:00.000Z', 'Only the authenticated server account date may reach the provider');
+              assert.equal(args.body.additional_info?.payer, undefined);
               return checkedResponse(await client.create(args));
             }
             catch (error) {
@@ -227,6 +229,7 @@ try {
   });
   const start = (method, key, changeId, card) => checkout(request('/api/checkout', {
     expected_total: method === 'pix' ? 50 : 9.99, cart_items: [{code,quantity:1}], payment_method_id: method, change_id: changeId,
+    payerRegisteredAt: '2000-01-01T00:00:00Z', additional_info: { 'payer.registration_date': '2000-01-01T00:00:00Z' },
     ...(card ? { token: card.token, payment_type_id: 'credit_card' } : {}),
     payer: { email: 'test_user_br@testuser.com', first_name: card?.name ?? 'APRO', last_name: 'Teste',
       identification: { type: 'CPF', number: '52998224725' },

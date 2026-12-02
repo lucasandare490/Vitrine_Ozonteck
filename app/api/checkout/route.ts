@@ -187,6 +187,7 @@ export async function POST(request: Request) {
     const authorization = request.headers.get('authorization');
     const claimedUserId = body.metadata?.user_id ?? null;
     let verifiedUserId: string | null = null;
+    let payerRegisteredAt: string | undefined;
 
     if (authorization?.startsWith('Bearer ')) {
       const token = authorization.slice(7).trim();
@@ -202,6 +203,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'Confirme o código do autenticador antes de concluir o pedido.' }, { status: 403 });
       }
       verifiedUserId = data.user.id;
+      payerRegisteredAt = data.user.created_at;
     }
 
     if (claimedUserId && !verifiedUserId) {
@@ -354,6 +356,7 @@ export async function POST(request: Request) {
             payer: body.payer,
             deviceId: body.device_id,
             phone: body.metadata.phone,
+            payerRegisteredAt,
             items: orderItems.map(item => ({ code: item.code, title: item.nome, quantity: item.qtd,
               unitPriceInCents: Math.round(item.preco_unitario * 100),
               categoryId: ['Cuidados Capilares', 'Perfumaria', 'Bem Estar'].includes(String(productsByCode.get(item.code)?.category)) ? 'fashion' : 'others' })),

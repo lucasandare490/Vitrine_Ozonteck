@@ -14,7 +14,7 @@ Publicado `main@5ceaa54` em https://ozonteck-recife.netlify.app/, reunindo o red
 - 229 testes de lógica aprovados, zero falhas e um HTTP condicionado ignorado; 103 testes de componentes aprovados.
 - Dezessete roteiros SQL descartáveis aprovados, incluindo pedidos, reservas, estoque, benefício, suporte, e-mails, sessões e sinais privados de atualização. Evidência em `consolidated-sql-2026-12-02/result.json`.
 - O receptor de teste respondeu 401 para assinatura incorreta, 400 para evento de produção e 200 para evento fictício corretamente assinado, sem ações comerciais: `payment-test-webhook-local-2026-12-02.json`.
-- Uma requisição fictícia isolada reconfirmou que `additional_info.payer.registration_date` é recusado com `unsupported_properties`: `payment-registration-field-2026-12-02.json`. O campo não foi inserido no checkout. A referência atual de criação de Orders não o lista; a recomendação do painel permanece incompatível com o comportamento observado da API. Não foram inventados dados para pontuar.
+- A primeira requisição isolada usou `additional_info` com objeto `payer` aninhado e foi recusada com `unsupported_properties`: `payment-registration-field-2026-12-02.json`. A investigação posterior encontrou o exemplo oficial com a chave literal `payer.registration_date`, aceita pela API; a correção e a nota 100 estão registradas abaixo. A conclusão inicial de incompatibilidade geral era prematura.
 
 ## Desempenho mobile
 
@@ -67,11 +67,13 @@ Evidências persistidas em `evidencias/fechamento-2026-12-02/`: `prepublicacao.j
 
 ## Reavaliação oficial concluída
 
-Mercado Pago: reavaliação oficial concluída após a validação da conta, usando `ORDTST01M8VNNKE72V4ZS78QQPD8A4HH`: **98/100, zero dos 14 requisitos obrigatórios pendentes**. Notificações reconhecidas; callback automático confirmado com HTTP 200. Produção mantém seu receptor/segredo e passou novamente na sonda de assinatura. A consulta da nota deixou de ser pendência. Evidência: `evidencias/fechamento-2026-12-02/mercadopago-quality-98.json`.
+Mercado Pago: primeira reavaliação confirmou 98/100 com notificações reconhecidas. A investigação dos dois pontos restantes encontrou a estrutura correta no exemplo oficial de [dados de indústria](https://www.mercadopago.com.br/developers/pt/docs/checkout-api-orders/payment-management/improve-payment-approval/industry-data): `additional_info` usa a chave literal `payer.registration_date`, não um objeto `payer` aninhado. Um boleto fictício confirmou a aceitação; um novo crédito fictício aprovado pelo SDK seguro, `ORDTST01M8VQBAW3CBB2EQ14TY3DQ007`, recebeu a medição oficial **100/100, Ideal, zero dos 14 requisitos e zero das 7 recomendações pendentes**. Evidência: `evidencias/fechamento-2026-12-02/mercadopago-quality-100.json`.
+
+O checkout obtém a data real exclusivamente da sessão autenticada confirmada no servidor. Visitantes e datas inválidas/futuras não recebem uma data inventada. Testes cobrem o formato aceito e a tentativa de enviar uma data forjada no JSON: o provedor recebe somente a data da conta validada. Passaram 230 testes de lógica (um HTTP condicional ignorado), build/TypeScript e a integração descartável com crédito aprovado/recusado, conciliação, estoque, estorno parcial/total e e-mails capturados localmente. Nenhuma cobrança real ou entrega adicional de e-mail foi criada nessa rodada.
 
 ## O que realmente permanece
 
-1. Débito: elegibilidade recusada pelo provedor; data de cadastro adicional: propriedade recusada pela API. Não há correção legítima comprovada que permita declarar esses itens concluídos ou prometer 100/100.
+1. Débito: elegibilidade recusada pelo provedor no vendedor fictício, sem confirmação de habilitação produtiva. Isso é separado da avaliação de qualidade, que chegou a 100/100.
 2. Google: processamento externo da nova leitura/nome. Cota recusada nesta data, sem repetição.
 3. Testes físicos de Safari/iPhone, Chrome/Android e PWA instalado; rótulos completos ainda ilegíveis e pesquisa futura com clientes. Não impedem reconhecer o redesign implementado e suas verificações digitais concluídas.
 4. Medição pública de desempenho completa: as tentativas deste computador ficaram incompletas. Uma tentativa alternativa pela API pública PageSpeed do Google retornou 429 por cota; não foi repetida. Não equivale a um recurso comercial ausente nem a uma meta de velocidade atingida.

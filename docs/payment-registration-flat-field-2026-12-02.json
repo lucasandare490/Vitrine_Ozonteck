@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-02T15:51:48.343Z",
+  "testSellerConfirmed": true,
+  "field": "additional_info.payer.registration_date",
+  "supported": true,
+  "structure": "flat literal dotted key documented for Orders",
+  "scope": "Fictitious boleto request only; no production payment, shop database or messages.",
+  "testOrderId": "ORDTST01M8VQ8WMNTWB7GHQH8T85C85D",
+  "registrationDateReturned": false
+}

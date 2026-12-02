@@ -19,6 +19,8 @@ export type OrdersCheckoutInput = {
   deviceId?: string;
   items?: { code: string; title: string; quantity: number; unitPriceInCents: number; categoryId: 'fashion' | 'others' }[];
   phone?: string;
+  // Trusted account creation time from server-side authentication, never checkout JSON.
+  payerRegisteredAt?: string;
   card?: { id: string; token: string; installments: number };
   payer: {
     email: string;
@@ -95,6 +97,10 @@ export function buildOrdersRequest(input: OrdersCheckoutInput): OrderRequest {
   const phoneDigits = input.phone?.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
   const phone = phoneDigits && /^\d{10,11}$/.test(phoneDigits)
     ? { area_code: phoneDigits.slice(0, 2), number: phoneDigits.slice(2) } : undefined;
+  const registeredTime = typeof input.payerRegisteredAt === 'string'
+    && /^\d{4}-\d{2}-\d{2}T/.test(input.payerRegisteredAt) ? Date.parse(input.payerRegisteredAt) : NaN;
+  const registrationDate = Number.isFinite(registeredTime) && registeredTime >= 0 && registeredTime <= Date.now()
+    ? new Date(registeredTime).toISOString() : undefined;
   return {
     type: 'online',
     processing_mode: 'automatic',
@@ -104,6 +110,8 @@ export function buildOrdersRequest(input: OrdersCheckoutInput): OrderRequest {
     description: input.description,
     ...(input.card ? { config: { online: { transaction_security: { validation: 'on_fraud_risk', liability_shift: 'required' } } } } : {}),
     ...(items ? { items } : {}),
+    // Orders industry-data uses literal dotted keys, not a nested payer object.
+    ...(registrationDate ? { additional_info: { 'payer.registration_date': registrationDate } } : {}),
     payer: { ...input.payer, ...(phone ? { phone } : {}), address: { ...address, state: federal_unit.toUpperCase() } },
     transactions: { payments: [{ amount, payment_method: paymentMethod }] },
   };

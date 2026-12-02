@@ -8,7 +8,8 @@ import vm from 'node:vm';
 import { MercadoPagoConfig, Order } from 'mercadopago';
 const env = parseEnv(await readFile('.env.orders-test.local', 'utf8'));
 const origin = 'http://127.0.0.1:3458';
-const reportPath = process.argv.includes('--webhook-delivery')
+const registrationQuality = process.argv.includes('--registration-quality');
+const reportPath = registrationQuality ? 'docs/payment-registration-quality-source-2026-12-02.json' : process.argv.includes('--webhook-delivery')
   ? 'docs/payment-webhook-delivery-source-2026-12-02.json'
   : 'docs/payment-browser-provider-2026-12-02.json';
 const get = async path => {
@@ -70,6 +71,7 @@ const server = http.createServer(async (request, response) => {
     const body=buildOrdersRequest({totalInCents:999,reference,description:'Homologacao isolada pelo navegador',method:'credit_card',
       card:{id:'master',token,installments:1},items:[{code:'QA-BROWSER',title:'Produto ficticio de homologacao',quantity:1,unitPriceInCents:999,categoryId:'others'}],
       phone:'11999991234',
+      ...(registrationQuality ? {payerRegisteredAt:'2026-01-01T00:00:00.000Z'} : {}),
       payer:{email:'test_payer@example.com',first_name:'APRO-AUTH',last_name:'Teste',identification:{type:'CPF',number:'12345678909'},
         address:{zip_code:'06233030',street_name:'Rua de Teste',street_number:'123',neighborhood:'Centro',city:'Osasco',federal_unit:'SP'}}});
     const {raw}=await createOrderResponse(client,body,reference,deviceId);
@@ -77,7 +79,8 @@ const server = http.createServer(async (request, response) => {
     stage = 'read_test_order';
     const confirmed=normalizeOrdersResponse(await client.get({id:raw.id}),{id:raw.id,reference,totalInCents:999,accountId:String(seller.id),applicationId:env.ORDERS_TEST_APPLICATION_ID});
     const report={date:new Date().toISOString(),testSellerConfirmed:true,frontendSdk:true,deviceIdForwarded:true,orderId:confirmed.id,status:confirmed.status,
-      statusDetail:confirmed.statusDetail,scope:'Official SDK secure fields and generated device ID; fictitious test seller/card only; no shop DB or email.'};
+      statusDetail:confirmed.statusDetail,...(registrationQuality ? {registrationDateSent:body.additional_info?.['payer.registration_date']==='2026-01-01T00:00:00.000Z'} : {}),
+      scope:'Official SDK secure fields and generated device ID; fictitious test seller/card only; no shop DB or email.'};
     await writeFile(reportPath,JSON.stringify(report,null,2)+'\n');
     send(200,JSON.stringify(report));
   } catch (error) { send(503,JSON.stringify({error:'ISOLATED_TEST_UNAVAILABLE',stage,

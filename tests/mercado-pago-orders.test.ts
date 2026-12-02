@@ -75,6 +75,15 @@ test('provider items use exact charged cents, product identifiers and purchased 
   assert.equal(buildOrdersRequest({ ...input, phone: 'invalid' }).payer?.phone, undefined);
 });
 
+test('registered payer date uses Orders literal dotted key and never fabricates guest dates', () => {
+  const body = buildOrdersRequest({ ...input, payerRegisteredAt: '2026-01-01T00:00:00-03:00' });
+  assert.deepEqual(body.additional_info, { 'payer.registration_date': '2026-01-01T03:00:00.000Z' });
+  assert.equal('registration_date' in body.payer!, false);
+  for (const payerRegisteredAt of [undefined, '', 'not-a-date', '2026-01-01', '9999-01-01T00:00:00Z']) {
+    assert.equal(buildOrdersRequest({ ...input, payerRegisteredAt }).additional_info, undefined);
+  }
+});
+
 test('all supported states map without converting pending into approval', () => {
   for (const [state, detail, result] of [
     ['created', 'created', 'pending'], ['processed', 'accredited', 'approved'], ['processed', 'partially_refunded', 'partially_refunded'],

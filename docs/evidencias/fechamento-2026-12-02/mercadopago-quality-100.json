@@ -1,0 +1,23 @@
+{
+  "observedDate": "2026-12-02",
+  "source": "Authenticated Mercado Pago Developers quality panel after Measure again / Measure quality",
+  "applicationId": "5434862532008862",
+  "environment": "test",
+  "orderId": "ORDTST01M8VQBAW3CBB2EQ14TY3DQ007",
+  "previousScore": 98,
+  "score": 100,
+  "maximum": 100,
+  "providerLabel": "Ideal",
+  "mandatoryRequirements": { "total": 14, "pending": 0 },
+  "recommendations": { "total": 7, "pending": 0 },
+  "registrationDate": {
+    "acceptedStructure": { "additional_info": { "payer.registration_date": "2026-01-01T00:00:00.000Z" } },
+    "previouslyRejectedStructure": "additional_info with nested payer object",
+    "sourceForRealCustomers": "Authenticated Supabase user.created_at obtained by the checkout server",
+    "guestOrInvalidDate": "Omitted; no fabricated date",
+    "documentation": "https://www.mercadopago.com.br/developers/pt/docs/checkout-api-orders/payment-management/improve-payment-approval/industry-data"
+  },
+  "paymentEvidence": "../../payment-registration-quality-source-2026-12-02.json",
+  "realChargeCreated": false,
+  "limitations": ["A perfect test quality score does not establish production debit eligibility, real settlement or physical-device validation."]
+}
