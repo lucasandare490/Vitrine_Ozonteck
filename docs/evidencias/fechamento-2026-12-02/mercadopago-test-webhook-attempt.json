@@ -1,0 +1,9 @@
+{
+  "testUrl": "https://ozonteck-recife.netlify.app/api/webhook/orders/test",
+  "configurationSavedAndReopened": true,
+  "topic": "order",
+  "simulationOrder": "ORDTST01M8V2NCDAPN1QZ96G047HDA6W",
+  "providerSimulation": "failed",
+  "netlifyHttpStatus": 401,
+  "observation": "POST at 12:01:53.471 local; protected receiver rejected request. Quality remeasured: 93/100. No production configuration saved or credential reset."
+}

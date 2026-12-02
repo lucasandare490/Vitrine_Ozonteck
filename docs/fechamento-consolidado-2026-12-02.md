@@ -1,6 +1,6 @@
 # Fechamento consolidado — 2 de dezembro de 2026
 
-Publicado `main@5ceaa54` em https://ozonteck-recife.netlify.app/, reunindo o redesign mobile, correções do vídeo, otimizações, dados antifraude e a revisão final dos favoritos. A Netlify confirmou a publicação do lote: https://app.netlify.com/projects/ozonteck-recife/deploys/6b0ff5f89108662216fc09cd . As verificações e os limites efetivamente observados estão abaixo; a configuração de notificações de teste do Mercado Pago ainda requer a validação específica da conta.
+Publicado `main@5ceaa54` em https://ozonteck-recife.netlify.app/, reunindo o redesign mobile, correções do vídeo, otimizações, dados antifraude e a revisão final dos favoritos. A Netlify confirmou a publicação do lote: https://app.netlify.com/projects/ozonteck-recife/deploys/6b0ff5f89108662216fc09cd . As verificações e os limites efetivamente observados estão abaixo; a notificação oficial de teste do Mercado Pago chegou ao receptor, mas foi recusada com 401, e a configuração da assinatura específica ainda está pendente.
 
 ## Complementos implementados
 
@@ -67,7 +67,7 @@ Evidências persistidas em `evidencias/fechamento-2026-12-02/`: `prepublicacao.j
 
 ## O que realmente permanece
 
-1. Mercado Pago: salvar o URL de teste `/api/webhook/orders/test`, receber um evento enviado pelo provedor e medir novamente. O URL já está publicado e sua proteção passou. A janela indicada pelo usuário foi conferida também por controle nativo: a tela de qualidade abre, mas clicar Configuração de webhooks nessa mesma aba exige `Valide que esta é a sua conta`. Não foi solicitado SMS, trocado segredo ou contornada a validação.
+1. Mercado Pago: o usuário concluiu a validação, o URL de teste `/api/webhook/orders/test` foi salvo e sua persistência conferida. O evento oficial chegou ao servidor, mas recebeu 401; nova medição permaneceu 93/100. Falta autorizar a conferência e configuração da assinatura de teste, receber a notificação com sucesso e reavaliar. A revisão automática bloqueou copiar a credencial por exigir autorização específica; o rascunho de variável privada na Netlify está preparado sem valor nem salvamento. Não foi solicitado SMS, redefinido segredo ou contornada a assinatura. Produção permanece no receptor próprio.
 2. Débito: elegibilidade recusada pelo provedor; data de cadastro adicional: propriedade recusada pela API. Não há correção legítima comprovada que permita declarar esses itens concluídos ou prometer 100/100.
 3. Google: processamento externo da nova leitura/nome. Cota recusada nesta data, sem repetição.
 4. Testes físicos de Safari/iPhone, Chrome/Android e PWA instalado; rótulos completos ainda ilegíveis e pesquisa futura com clientes. Não impedem reconhecer o redesign implementado e suas verificações digitais concluídas.
