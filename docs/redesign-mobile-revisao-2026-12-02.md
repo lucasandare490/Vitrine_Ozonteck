@@ -1,6 +1,6 @@
 # Ozonteck Recife — revisão mobile de 2 de dezembro de 2026
 
-Estado: mudanças implementadas na prévia local, com revisão digital das rotas públicas, de conta e administrativas concluída no escopo descrito abaixo. Não é uma declaração de lançamento concluído. Nenhuma publicação deste redesign foi feita na Netlify. A rodada complementar do vídeo está em [correcoes-video-2026-12-02.md](correcoes-video-2026-12-02.md).
+Estado atualizado: redesign publicado na Netlify, junto das correções e da integração de pagamentos, com revisão digital das rotas públicas, de conta e administrativas concluída no escopo descrito abaixo. A versão pública atual contém o lote final `b596514`. As provas posteriores à publicação e as limitações reais estão em [fechamento-consolidado-2026-12-02.md](fechamento-consolidado-2026-12-02.md). A rodada complementar do vídeo está em [correcoes-video-2026-12-02.md](correcoes-video-2026-12-02.md).
 
 ## Continuidade e regras preservadas
 
@@ -92,8 +92,8 @@ O ambiente injeta um script Kaspersky de aproximadamente 245 KB, apontado como b
 
 1. A revisão administrativa local foi concluída após a sessão normal de Rogério estar disponível: dez telas em nove larguras, complemento com dados carregados em 320/390 px e tela de benefício em 320/390/1440 px. Busca, menu, edição com cancelamento e tema foram conferidos. Nenhuma sessão foi copiada nem houve contorno de autenticação. Detalhes e limites estão no relatório complementar; essa inspeção não repetiu operações de escrita ou e-mails da integração anterior.
 2. Reflow de texto a 200% conferido em nove rotas públicas em 320 px na prévia de desenvolvimento, verificando a escala 2 efetivamente aplicada em cada rota: nenhum transbordamento horizontal. A home foi reconferida na compilação de produção: 305 px de área útil, 305 px de conteúdo e ícones do cabeçalho com 44 px sem sobreposição. Isso não substitui zoom do navegador nem aparelho real.
-3. Após a revisão do lote e autorização de publicação apropriada, publicar uma única entrega consolidada. O link público continua exibindo a versão anterior durante essa etapa.
+3. Publicação consolidada concluída após a autorização. A versão pública contém o redesign e as correções posteriores; conferir o registro final de publicação no relatório consolidado.
 4. Validação física posterior pelo usuário: Safari/iPhone e Chrome/Android, navegador e PWA instalado, teclado, toque, orientação, retorno e atualização. Pesquisa com pessoas é posterior ao desenvolvimento.
 5. Dependências já externas: rótulos completos legíveis ainda ausentes; processamento do nome/indexação pelo Google; eventos reais de provedores e documentos históricos que não podem ser fabricados.
 
-O link de celular da prévia é `http://192.168.100.8:3018/`, com o telefone na mesma rede Wi-Fi e o computador ligado. Login e permissões continuam reais. Acesso pelo telefone não comprova que a aplicação foi publicada.
+Para conferir a entrega atual no celular, usar https://ozonteck-recife.netlify.app/ . O endereço local `http://192.168.100.8:3018/` citado nas etapas anteriores era uma prévia dependente da mesma rede Wi-Fi e do computador ligado; não substitui a versão pública confirmada.
