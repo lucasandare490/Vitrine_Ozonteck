@@ -19,8 +19,9 @@ import CheckoutPayment from '@/components/CheckoutPayment';
 import OrdersCheckoutPayment, { type CheckoutFormData } from '@/components/OrdersCheckoutPayment';
 import OrderPayment from '@/components/OrderPayment';
 import OrderConfirmationPreview from '@/components/OrderConfirmationPreview';
-import { useStorePricing } from '@/components/StorePricing';
+import { StorePrice, useStorePricing } from '@/components/StorePricing';
 import { syncCartForUser } from '@/lib/cart-session';
+import { subscribeStoreUpdates } from '@/lib/store-updates';
 
 import { initMercadoPago } from '@mercadopago/sdk-react';
 
@@ -94,6 +95,7 @@ export default function ListaDeInteresse() {
   const [selectedAddressId, setSelectedAddressId] = useState<string | null>('new');
 
   const [imagesMap, setImagesMap] = useState<Record<string, string>>({}); 
+  const [commonPrices, setCommonPrices] = useState<Record<string, number>>({});
   const [checkoutStep, setCheckoutStep] = useState<'cart' | 'address' | 'payment'>('cart');
   const [paymentStatus, setPaymentStatus] = useState<'idle' | 'success'>('idle');
   const [previewRequested, setPreviewRequested] = useState(false);
@@ -208,17 +210,27 @@ export default function ListaDeInteresse() {
   }, [handleSelectAddress]);
 
   useEffect(() => {
-    async function loadInitialData() {
-      const { data: prodData } = await supabase.from('produtos').select('code, image_url').eq('is_deleted', false);
-      if (prodData) {
+    let active = true, readVersion = 0;
+    async function refreshCatalogInfo() {
+      const version = ++readVersion;
+      const { data: prodData } = await supabase.from('produtos').select('code, image_url, price').eq('is_deleted', false);
+      if (active && version === readVersion && prodData) {
         const map: Record<string, string> = {};
         prodData.forEach(item => { map[item.code] = item.image_url; });
         setImagesMap(map);
+        setCommonPrices(Object.fromEntries(prodData.map(item => [item.code, Number(item.price)])));
       }
-      await loadUserData();
-      setIsMounted(true);
     }
-    loadInitialData();
+    async function loadInitialData() {
+      await refreshCatalogInfo();
+      if (!active) return;
+      await loadUserData();
+      if (active) setIsMounted(true);
+    }
+    void loadInitialData();
+    // Refresh price presentation without reloading the customer's address draft.
+    const stop = subscribeStoreUpdates(['catalog', 'pricing'], () => { void refreshCatalogInfo(); });
+    return () => { active = false; readVersion++; stop(); };
   }, [loadUserData]);
 
   const handleSelectNewAddress = () => {
@@ -478,7 +490,7 @@ export default function ListaDeInteresse() {
   };
 
   return (
-    <main className="min-h-screen text-slate-900 bg-[#FAFAFC] relative flex flex-col overflow-hidden">
+    <main className="checkout-page min-h-screen text-slate-900 bg-[#FAFAFC] relative flex flex-col overflow-hidden">
       <CheckoutBackNavigation step={checkoutStep} complete={showConfirmation} onStep={setCheckoutStep} />
 
       <section className="max-w-[1800px] w-full mx-auto px-5 sm:px-10 lg:px-16 pt-8 sm:pt-10 pb-24 relative z-10 flex-1 flex flex-col">
@@ -486,7 +498,7 @@ export default function ListaDeInteresse() {
         <RevealOnScroll delay={0} className="w-full mb-8">
           
           {!showConfirmation && (
-            <BackButton className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-teal-600 mb-5 transition-colors uppercase tracking-widest"><ArrowLeft size={12} /> Voltar</BackButton>
+            <BackButton className="checkout-desktop-back inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-teal-600 mb-5 transition-colors uppercase tracking-widest"><ArrowLeft size={12} /> Voltar</BackButton>
           )}
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-5 border-b border-slate-200/60">
@@ -576,7 +588,7 @@ export default function ListaDeInteresse() {
                           <div>
                             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Ref: {item.code}</p>
                             <h3 className="text-sm font-bold text-slate-900 leading-snug">{item.name}</h3>
-                            <div className="text-sm font-bold text-teal-700 mt-1">{pricesReady ? `R$ ${item.price.toFixed(2).replace('.', ',')}` : 'Preço a confirmar'}</div>
+                            <div className="text-sm font-bold text-slate-900 mt-1">{pricesReady ? <StorePrice code={item.code} price={commonPrices[item.code] ?? item.price} /> : 'Preço a confirmar'}</div>
                           </div>
                         </div>
 
@@ -767,7 +779,7 @@ export default function ListaDeInteresse() {
                   {!pricesReady && !confirmedOrder && <p role="status" className="text-sm text-amber-800">{pricing.error ? 'Não foi possível consultar os preços. Atualize a página para tentar novamente.' : pricing.ready ? 'Há um produto indisponível na lista. Remova-o para continuar.' : 'Consultando os preços da sua conta…'}</p>}
                   
                   {checkoutStep === 'cart' && !showConfirmation && (
-                    <button disabled={!pricesReady} onClick={handleProceedToDelivery} className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-lg transition-colors text-sm uppercase tracking-wider shadow-sm disabled:opacity-40">
+                    <button disabled={!pricesReady} onClick={handleProceedToDelivery} className="checkout-summary-continue w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-lg transition-colors text-sm uppercase tracking-wider shadow-sm disabled:opacity-40">
                       Continuar para Entrega
                     </button>
                   )}
@@ -812,6 +824,11 @@ export default function ListaDeInteresse() {
 
         </div>
       </section>
+
+      {checkoutStep === 'cart' && !showConfirmation && items.length > 0 && <section className="checkout-mobile-action" aria-label="Continuar compra">
+        <div><span className="text-xs text-slate-600">Total dos produtos</span><strong className="block text-lg text-slate-900">{pricesReady ? `R$ ${getTotal().toFixed(2).replace('.', ',')}` : 'A confirmar'}</strong></div>
+        <button type="button" disabled={!pricesReady} onClick={handleProceedToDelivery}>Continuar para entrega</button>
+      </section>}
 
       <LoginModal 
         isOpen={isLoginModalOpen} 

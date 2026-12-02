@@ -221,7 +221,7 @@ export default function SobreCliente() {
   if (!isMounted) return null;
 
   return (
-    <main className="min-h-screen text-slate-900 selection:bg-teal-600 selection:text-white relative pb-20 overflow-x-hidden">
+    <main className="about-page min-h-screen text-slate-900 selection:bg-teal-600 selection:text-white relative pb-20 overflow-x-hidden">
       <OzoneBackground />
 
       <div className="max-w-[1800px] mx-auto px-5 sm:px-10 lg:px-16 pt-10 sm:pt-14 relative z-10">
@@ -316,6 +316,8 @@ export default function SobreCliente() {
                   src="/foto-pai-sem-fundo.png" 
                   alt="Rogério André - Distribuidor Ozonteck" 
                   fill
+                  loading="eager"
+                  fetchPriority="high"
                   sizes="(max-width: 1024px) 384px, 450px"
                   className="object-contain object-bottom drop-shadow-[0_20px_40px_rgb(13,148,136,0.15)]"
                 />

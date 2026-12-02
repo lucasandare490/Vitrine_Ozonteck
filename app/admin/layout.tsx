@@ -7,7 +7,7 @@ import { ReactNode, useEffect, useState, useSyncExternalStore } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { 
   LayoutDashboard, Package, ArrowLeft, ShieldAlert, LogOut, 
-  Users, ShoppingCart, Tags, Sun, Moon, Activity
+  Users, ShoppingCart, Tags, Sun, Moon, Activity, Accessibility
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import toast from 'react-hot-toast';
@@ -158,6 +158,7 @@ const { theme, toggleTheme } = useThemeStore();
           </div>
           
           <div className="flex items-center gap-4 sm:gap-6">
+            <button type="button" className="mobile-admin-accessibility md:hidden min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-200 text-teal-800 dark:text-teal-200" aria-label="Abrir recursos de acessibilidade" aria-haspopup="dialog" aria-controls="a11y-panel" onClick={event => window.dispatchEvent(new CustomEvent('ozonteck:open-accessibility', { detail: event.currentTarget }))}><Accessibility size={21} aria-hidden="true" /></button>
             
             <button 
               onClick={toggleTheme} 

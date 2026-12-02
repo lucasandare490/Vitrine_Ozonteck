@@ -61,7 +61,7 @@ export default async function ProductPage({ params }: Props) {
     {!isTestProduct(product) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeStructuredData(structured) }} />}
     <div className="mx-auto w-full max-w-[1360px] px-4 py-5 sm:px-6 lg:px-10 lg:py-7">
       <nav aria-label="Caminho de navegação" className="mb-6 text-xs text-slate-500"><ol className="flex flex-wrap items-center gap-x-2 gap-y-1"><li><BackButton className="inline-flex min-h-11 items-center gap-1.5 rounded-md hover:text-teal-800 focus-visible:outline-teal-700"><ArrowLeft size={13} aria-hidden="true" />Voltar</BackButton></li><li aria-hidden="true"><ChevronRight size={12} /></li><li className="break-words" aria-current="page">{product.name}</li></ol></nav>
-      <header className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
+      <header className="product-heading mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
         <div className="min-w-0 w-full sm:flex-1">
           <span className="inline-flex rounded-full border border-teal-800/10 bg-teal-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-800">{product.category}</span>
           <h1 id="product-title" className="mt-3 break-words text-[1.8rem] font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">{product.name}</h1>
@@ -70,7 +70,7 @@ export default async function ProductPage({ params }: Props) {
         {!isTestProduct(product) && <a href="#reviews-title" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-600 hover:border-teal-300 hover:text-teal-800"><Star size={15} aria-hidden="true" />Ver avaliações<ArrowUpRight size={14} aria-hidden="true" /></a>}
         {!isTestProduct(product) && <ProductFavorite code={product.code} name={product.name} />}
       </header>
-      <div className="grid min-w-0 items-start gap-7 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,.85fr)] lg:gap-10">
+      <div className="product-overview grid min-w-0 items-start gap-7 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,.85fr)] lg:gap-10">
         <div className="min-w-0">
           <ProductGallery src={product.imagePlaceholder} name={product.name} />
         </div>
@@ -88,7 +88,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </aside>
       </div>
-      {highlights.length > 0 && <dl className="mt-6 grid gap-3 sm:grid-cols-3">{highlights.map(field => <div key={field.label} className="min-w-0 rounded-2xl border border-white bg-white/70 p-4"><dt className="mb-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500"><Package size={13} className="shrink-0 text-teal-600" aria-hidden="true" />{field.label}</dt><dd className="break-words text-sm font-semibold leading-relaxed text-teal-950">{field.value}</dd></div>)}</dl>}
+      {highlights.length > 0 && <dl className="product-highlights mt-6 grid gap-3 sm:grid-cols-3">{highlights.map(field => <div key={field.label} className="min-w-0 rounded-2xl border border-white bg-white/70 p-4"><dt className="mb-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500"><Package size={13} className="shrink-0 text-teal-600" aria-hidden="true" />{field.label}</dt><dd className="break-words text-sm font-semibold leading-relaxed text-teal-950">{field.value}</dd></div>)}</dl>}
       <nav aria-label="Informações deste produto" className="my-8 flex max-w-full gap-2 overflow-x-auto rounded-2xl border border-slate-200/70 bg-white p-2 sm:my-10">
         {description && <a href="#details-title" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl bg-teal-800 px-4 text-xs font-semibold text-white"><FileText size={15} aria-hidden="true" />Sobre o produto</a>}
         {specifications.length > 0 && <a href="#specifications-title" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-4 text-xs font-semibold text-slate-600 hover:bg-teal-50 hover:text-teal-900"><Package size={15} aria-hidden="true" />Ficha técnica</a>}

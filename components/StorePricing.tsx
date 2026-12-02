@@ -64,5 +64,6 @@ export function StorePrice({ code, price }: { code: string; price: number }) {
 export function BenefitStatus() {
   const pricing = useStorePricing();
   if (!pricing.ready || !pricing.enabled) return null;
-  return <section aria-label="Benefício de consultor ativo" className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-950"><p className="font-bold">Seu benefício de consultor está ativo</p><p className="mt-1 text-sm leading-relaxed">Os preços da tabela de consultor são aplicados automaticamente nesta conta. Nos produtos com redução, você verá o preço comum e a economia. Alguns produtos mantêm o preço comum.</p></section>;
+  const explanation = 'Os preços da tabela de consultor são aplicados automaticamente nesta conta. Nos produtos com redução, você verá o preço comum e a economia. Alguns produtos mantêm o preço comum.';
+  return <section aria-label="Benefício de consultor ativo" className="benefit-notice mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-950"><p className="font-bold">Seu benefício de consultor está ativo</p><p className="mt-1 hidden text-sm leading-relaxed md:block">{explanation}</p><details className="md:hidden"><summary className="cursor-pointer text-sm font-semibold">Como os preços são aplicados</summary><p className="mt-1 text-sm leading-relaxed">{explanation}</p></details></section>;
 }

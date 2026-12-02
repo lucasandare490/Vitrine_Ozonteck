@@ -1,0 +1,46 @@
+// Runs the real TSX lifecycle with a simulated external script; no network.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { createComponentHarness, elements } from './component-test-harness.mjs';
+
+function translator(initialMobile) {
+  let mobile = initialMobile, initialized = 0;
+  const scripts = [], listeners = new Map();
+  const h = createComponentHarness('components/VLibrasWidget.tsx', {
+    window: { matchMedia: () => ({ matches: mobile }), MutationObserver: class { observe() {} disconnect() {} }, VLibras: { Widget: class { constructor() { initialized++; } } } },
+    document: {
+      documentElement: { dataset: {} },
+      getElementById: () => null,
+      querySelector: () => scripts[0],
+      createElement: () => ({ dataset: {}, addEventListener: (name, callback) => listeners.set(name, callback), removeEventListener: name => listeners.delete(name) }),
+      body: { appendChild: script => scripts.push(script) },
+    },
+  });
+  const render = () => h.render();
+  const hidden = () => elements(render(), 'div')[0].props.hidden;
+  return { h, scripts, listeners, hidden, resize: value => { mobile = value; }, loaded: () => listeners.get('load')?.(), initialized: () => initialized };
+}
+
+test('mobile translator: no script or visible launcher until the accessibility action is requested', () => {
+  const m = translator(true);
+  assert.equal(m.hidden(), true); assert.equal(m.scripts.length, 0);
+  m.h.dispatchWindowEvent('ozonteck:enable-libras');
+  assert.equal(m.hidden(), false); assert.equal(m.scripts.length, 1);
+  m.loaded(); assert.equal(m.initialized(), 1);
+  m.h.dispatchWindowEvent('ozonteck:enable-libras'); m.hidden();
+  assert.equal(m.scripts.length, 1); assert.equal(m.initialized(), 1); m.h.unmount();
+});
+
+test('desktop translator: preserves automatic loading and reuses the instance through viewport changes', () => {
+  const m = translator(false);
+  assert.equal(m.hidden(), false); assert.equal(m.scripts.length, 1); m.loaded();
+  m.resize(true); assert.equal(m.hidden(), true);
+  m.resize(false); assert.equal(m.hidden(), false);
+  assert.equal(m.scripts.length, 1); assert.equal(m.initialized(), 1); m.h.unmount();
+});
+
+test('translator: unmount removes pending external callbacks and activation listener', () => {
+  const m = translator(false); m.hidden(); m.h.unmount();
+  assert.equal(m.listeners.size, 0); m.h.dispatchWindowEvent('ozonteck:enable-libras');
+  assert.equal(m.h.updatesAfterUnmount, 0); assert.equal(m.initialized(), 0);
+});

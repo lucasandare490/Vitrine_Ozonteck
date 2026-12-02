@@ -1,0 +1,1378 @@
+{
+  "recordedAt": "2026-12-02T04:11:57.528Z",
+  "browser": {
+    "boundary": "Rendered UI through browser viewport overrides; not physical devices or user research",
+    "public": [
+      {
+        "route": "/",
+        "requested": 320,
+        "client": 305,
+        "columns": "130.444px 130.444px",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/",
+        "requested": 360,
+        "client": 345,
+        "columns": "150.444px 150.444px",
+        "scroll": 345,
+        "width": 360
+      },
+      {
+        "route": "/",
+        "requested": 375,
+        "client": 360,
+        "columns": "158px 158px",
+        "scroll": 360,
+        "width": 375
+      },
+      {
+        "route": "/",
+        "requested": 390,
+        "client": 375,
+        "columns": "165.556px 165.556px",
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/",
+        "requested": 414,
+        "client": 399,
+        "columns": "177.556px 177.556px",
+        "scroll": 399,
+        "width": 414
+      },
+      {
+        "route": "/",
+        "requested": 430,
+        "client": 415,
+        "columns": "185.556px 185.556px",
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/",
+        "requested": 768,
+        "client": 753,
+        "columns": "156.222px 156.222px 156.222px 156.222px",
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/",
+        "requested": 1024,
+        "client": 1009,
+        "columns": "163.375px 163.375px 163.382px 163.375px 163.382px",
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/",
+        "requested": 1440,
+        "client": 1425,
+        "columns": "202.812px 202.812px 202.819px 202.812px 202.812px 202.819px",
+        "scroll": 1425,
+        "width": 1440
+      },
+      {
+        "route": "/produto/CAP-WO3-EQ-300",
+        "requested": 320,
+        "client": 305,
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/produto/CAP-WO3-EQ-300",
+        "requested": 360,
+        "client": 345,
+        "scroll": 345,
+        "width": 360
+      },
+      {
+        "route": "/produto/CAP-WO3-EQ-300",
+        "requested": 375,
+        "client": 360,
+        "scroll": 360,
+        "width": 375
+      },
+      {
+        "route": "/produto/CAP-WO3-EQ-300",
+        "requested": 390,
+        "client": 375,
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/produto/CAP-WO3-EQ-300",
+        "requested": 414,
+        "client": 399,
+        "scroll": 399,
+        "width": 414
+      },
+      {
+        "route": "/produto/CAP-WO3-EQ-300",
+        "requested": 430,
+        "client": 415,
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/produto/CAP-WO3-EQ-300",
+        "requested": 768,
+        "client": 753,
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/produto/CAP-WO3-EQ-300",
+        "requested": 1024,
+        "client": 1009,
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/produto/CAP-WO3-EQ-300",
+        "requested": 1440,
+        "client": 1425,
+        "scroll": 1425,
+        "width": 1440
+      },
+      {
+        "route": "/busca",
+        "requested": 320,
+        "client": 305,
+        "h1": "Encontre seu próximo cuidado",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/busca",
+        "requested": 360,
+        "client": 345,
+        "h1": "Encontre seu próximo cuidado",
+        "scroll": 345,
+        "width": 360
+      },
+      {
+        "route": "/busca",
+        "requested": 375,
+        "client": 360,
+        "h1": "Encontre seu próximo cuidado",
+        "scroll": 360,
+        "width": 375
+      },
+      {
+        "route": "/busca",
+        "requested": 390,
+        "client": 375,
+        "h1": "Encontre seu próximo cuidado",
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/busca",
+        "requested": 414,
+        "client": 399,
+        "h1": "Encontre seu próximo cuidado",
+        "scroll": 399,
+        "width": 414
+      },
+      {
+        "route": "/busca",
+        "requested": 430,
+        "client": 415,
+        "h1": "Encontre seu próximo cuidado",
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/busca",
+        "requested": 768,
+        "client": 753,
+        "h1": "Encontre seu próximo cuidado",
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/busca",
+        "requested": 1024,
+        "client": 1009,
+        "h1": "Encontre seu próximo cuidado",
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/busca",
+        "requested": 1440,
+        "client": 1425,
+        "h1": "Encontre seu próximo cuidado",
+        "scroll": 1425,
+        "width": 1440
+      },
+      {
+        "route": "/lista",
+        "requested": 320,
+        "client": 305,
+        "h1": "Checkout Seguro",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/lista",
+        "requested": 360,
+        "client": 345,
+        "h1": "Checkout Seguro",
+        "scroll": 345,
+        "width": 360
+      },
+      {
+        "route": "/lista",
+        "requested": 375,
+        "client": 360,
+        "h1": "Checkout Seguro",
+        "scroll": 360,
+        "width": 375
+      },
+      {
+        "route": "/lista",
+        "requested": 390,
+        "client": 375,
+        "h1": "Checkout Seguro",
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/lista",
+        "requested": 414,
+        "client": 399,
+        "h1": "Checkout Seguro",
+        "scroll": 399,
+        "width": 414
+      },
+      {
+        "route": "/lista",
+        "requested": 430,
+        "client": 415,
+        "h1": "Checkout Seguro",
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/lista",
+        "requested": 768,
+        "client": 753,
+        "h1": "Checkout Seguro",
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/lista",
+        "requested": 1024,
+        "client": 1009,
+        "h1": "Checkout Seguro",
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/lista",
+        "requested": 1440,
+        "client": 1425,
+        "h1": "Checkout Seguro",
+        "scroll": 1425,
+        "width": 1440
+      },
+      {
+        "route": "/login",
+        "requested": 320,
+        "client": 305,
+        "h1": "Sua vitrine desaúde e tecnologia.",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/login",
+        "requested": 360,
+        "client": 360,
+        "h1": "Sua vitrine desaúde e tecnologia.",
+        "scroll": 360,
+        "width": 360
+      },
+      {
+        "route": "/login",
+        "requested": 375,
+        "client": 375,
+        "h1": "Sua vitrine desaúde e tecnologia.",
+        "scroll": 375,
+        "width": 375
+      },
+      {
+        "route": "/login",
+        "requested": 390,
+        "client": 390,
+        "h1": "Sua vitrine desaúde e tecnologia.",
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "route": "/login",
+        "requested": 414,
+        "client": 414,
+        "h1": "Sua vitrine desaúde e tecnologia.",
+        "scroll": 414,
+        "width": 414
+      },
+      {
+        "route": "/login",
+        "requested": 430,
+        "client": 430,
+        "h1": "Sua vitrine desaúde e tecnologia.",
+        "scroll": 430,
+        "width": 430
+      },
+      {
+        "route": "/login",
+        "requested": 768,
+        "client": 768,
+        "h1": "Sua vitrine desaúde e tecnologia.",
+        "scroll": 768,
+        "width": 768
+      },
+      {
+        "route": "/login",
+        "requested": 1024,
+        "client": 1009,
+        "h1": "Sua vitrine desaúde e tecnologia.",
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/login",
+        "requested": 1440,
+        "client": 1425,
+        "h1": "Sua vitrine desaúde e tecnologia.",
+        "scroll": 1425,
+        "width": 1440
+      },
+      {
+        "route": "/suporte",
+        "requested": 320,
+        "client": 305,
+        "h1": "Oi, como podemos ajudar?",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/suporte",
+        "requested": 360,
+        "client": 345,
+        "h1": "Oi, como podemos ajudar?",
+        "scroll": 345,
+        "width": 360
+      },
+      {
+        "route": "/suporte",
+        "requested": 375,
+        "client": 360,
+        "h1": "Oi, como podemos ajudar?",
+        "scroll": 360,
+        "width": 375
+      },
+      {
+        "route": "/suporte",
+        "requested": 390,
+        "client": 375,
+        "h1": "Oi, como podemos ajudar?",
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/suporte",
+        "requested": 414,
+        "client": 399,
+        "h1": "Oi, como podemos ajudar?",
+        "scroll": 399,
+        "width": 414
+      },
+      {
+        "route": "/suporte",
+        "requested": 430,
+        "client": 415,
+        "h1": "Oi, como podemos ajudar?",
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/suporte",
+        "requested": 768,
+        "client": 753,
+        "h1": "Oi, como podemos ajudar?",
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/suporte",
+        "requested": 1024,
+        "client": 1009,
+        "h1": "Oi, como podemos ajudar?",
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/suporte",
+        "requested": 1440,
+        "client": 1425,
+        "h1": "Oi, como podemos ajudar?",
+        "scroll": 1425,
+        "width": 1440
+      },
+      {
+        "route": "/sobre_cliente",
+        "requested": 320,
+        "client": 305,
+        "h1": "Conheça Rogério André",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/sobre_cliente",
+        "requested": 360,
+        "client": 345,
+        "h1": "Conheça Rogério André",
+        "scroll": 345,
+        "width": 360
+      },
+      {
+        "route": "/sobre_cliente",
+        "requested": 375,
+        "client": 360,
+        "h1": "Conheça Rogério André",
+        "scroll": 360,
+        "width": 375
+      },
+      {
+        "route": "/sobre_cliente",
+        "requested": 390,
+        "client": 375,
+        "h1": "Conheça Rogério André",
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/sobre_cliente",
+        "requested": 414,
+        "client": 399,
+        "h1": "Conheça Rogério André",
+        "scroll": 399,
+        "width": 414
+      },
+      {
+        "route": "/sobre_cliente",
+        "requested": 430,
+        "client": 415,
+        "h1": "Conheça Rogério André",
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/sobre_cliente",
+        "requested": 768,
+        "client": 753,
+        "h1": "Conheça Rogério André",
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/sobre_cliente",
+        "requested": 1024,
+        "client": 1009,
+        "h1": "Conheça Rogério André",
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/sobre_cliente",
+        "requested": 1440,
+        "client": 1425,
+        "h1": "Conheça Rogério André",
+        "scroll": 1425,
+        "width": 1440
+      },
+      {
+        "route": "/junte-se-a-nos",
+        "requested": 320,
+        "client": 305,
+        "h1": "Equipe OZONTECK Recifecom Rogério André",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/junte-se-a-nos",
+        "requested": 360,
+        "client": 345,
+        "h1": "Equipe OZONTECK Recifecom Rogério André",
+        "scroll": 345,
+        "width": 360
+      },
+      {
+        "route": "/junte-se-a-nos",
+        "requested": 375,
+        "client": 360,
+        "h1": "Equipe OZONTECK Recifecom Rogério André",
+        "scroll": 360,
+        "width": 375
+      },
+      {
+        "route": "/junte-se-a-nos",
+        "requested": 390,
+        "client": 375,
+        "h1": "Equipe OZONTECK Recifecom Rogério André",
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/junte-se-a-nos",
+        "requested": 414,
+        "client": 399,
+        "h1": "Equipe OZONTECK Recifecom Rogério André",
+        "scroll": 399,
+        "width": 414
+      },
+      {
+        "route": "/junte-se-a-nos",
+        "requested": 430,
+        "client": 415,
+        "h1": "Equipe OZONTECK Recifecom Rogério André",
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/junte-se-a-nos",
+        "requested": 768,
+        "client": 753,
+        "h1": "Equipe OZONTECK Recifecom Rogério André",
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/junte-se-a-nos",
+        "requested": 1024,
+        "client": 1009,
+        "h1": "Equipe OZONTECK Recifecom Rogério André",
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/junte-se-a-nos",
+        "requested": 1440,
+        "client": 1425,
+        "h1": "Equipe OZONTECK Recifecom Rogério André",
+        "scroll": 1425,
+        "width": 1440
+      },
+      {
+        "route": "/instalar",
+        "requested": 320,
+        "client": 305,
+        "h1": "Sua loja, sempre por perto",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/instalar",
+        "requested": 360,
+        "client": 345,
+        "h1": "Sua loja, sempre por perto",
+        "scroll": 345,
+        "width": 360
+      },
+      {
+        "route": "/instalar",
+        "requested": 375,
+        "client": 360,
+        "h1": "Sua loja, sempre por perto",
+        "scroll": 360,
+        "width": 375
+      },
+      {
+        "route": "/instalar",
+        "requested": 390,
+        "client": 375,
+        "h1": "Sua loja, sempre por perto",
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/instalar",
+        "requested": 414,
+        "client": 399,
+        "h1": "Sua loja, sempre por perto",
+        "scroll": 399,
+        "width": 414
+      },
+      {
+        "route": "/instalar",
+        "requested": 430,
+        "client": 415,
+        "h1": "Sua loja, sempre por perto",
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/instalar",
+        "requested": 768,
+        "client": 753,
+        "h1": "Sua loja, sempre por perto",
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/instalar",
+        "requested": 1024,
+        "client": 1009,
+        "h1": "Sua loja, sempre por perto",
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/instalar",
+        "requested": 1440,
+        "client": 1425,
+        "h1": "Sua loja, sempre por perto",
+        "scroll": 1425,
+        "width": 1440
+      },
+      {
+        "route": "/lista",
+        "state": "one-guest-item-final",
+        "requested": 320,
+        "client": 305,
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/lista",
+        "state": "one-guest-item-final",
+        "requested": 360,
+        "client": 345,
+        "scroll": 345,
+        "width": 360
+      },
+      {
+        "route": "/lista",
+        "state": "one-guest-item-final",
+        "requested": 375,
+        "client": 360,
+        "scroll": 360,
+        "width": 375
+      },
+      {
+        "route": "/lista",
+        "state": "one-guest-item-final",
+        "requested": 390,
+        "client": 375,
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/lista",
+        "state": "one-guest-item-final",
+        "requested": 414,
+        "client": 399,
+        "scroll": 399,
+        "width": 414
+      },
+      {
+        "route": "/lista",
+        "state": "one-guest-item-final",
+        "requested": 430,
+        "client": 415,
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/lista",
+        "state": "one-guest-item-final",
+        "requested": 768,
+        "client": 753,
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/lista",
+        "state": "one-guest-item-final",
+        "requested": 1024,
+        "client": 1009,
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/lista",
+        "state": "one-guest-item-final",
+        "requested": 1440,
+        "client": 1425,
+        "scroll": 1425,
+        "width": 1440
+      }
+    ],
+    "customer": [
+      {
+        "route": "/conta",
+        "requested": 320,
+        "client": 305,
+        "h1": "Visão Geral",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/conta",
+        "requested": 360,
+        "client": 345,
+        "h1": "Visão Geral",
+        "scroll": 345,
+        "width": 360
+      },
+      {
+        "route": "/conta",
+        "requested": 375,
+        "client": 360,
+        "h1": "Visão Geral",
+        "scroll": 360,
+        "width": 375
+      },
+      {
+        "route": "/conta",
+        "requested": 390,
+        "client": 375,
+        "h1": "Visão Geral",
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/conta",
+        "requested": 414,
+        "client": 399,
+        "h1": "Visão Geral",
+        "scroll": 399,
+        "width": 414
+      },
+      {
+        "route": "/conta",
+        "requested": 430,
+        "client": 415,
+        "h1": "Visão Geral",
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/conta",
+        "requested": 768,
+        "client": 753,
+        "h1": "Visão Geral",
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/conta",
+        "requested": 1024,
+        "client": 1009,
+        "h1": "Visão Geral",
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/conta",
+        "requested": 1440,
+        "client": 1425,
+        "h1": "Visão Geral",
+        "scroll": 1425,
+        "width": 1440
+      },
+      {
+        "route": "/conta/dados",
+        "requested": 320,
+        "client": 305,
+        "h1": "Meus Dados",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/conta/dados",
+        "requested": 360,
+        "client": 345,
+        "h1": "Meus Dados",
+        "scroll": 345,
+        "width": 360
+      },
+      {
+        "route": "/conta/dados",
+        "requested": 375,
+        "client": 360,
+        "h1": "Meus Dados",
+        "scroll": 360,
+        "width": 375
+      },
+      {
+        "route": "/conta/dados",
+        "requested": 390,
+        "client": 375,
+        "h1": "Meus Dados",
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/conta/dados",
+        "requested": 414,
+        "client": 399,
+        "h1": "Meus Dados",
+        "scroll": 399,
+        "width": 414
+      },
+      {
+        "route": "/conta/dados",
+        "requested": 430,
+        "client": 415,
+        "h1": "Meus Dados",
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/conta/dados",
+        "requested": 768,
+        "client": 753,
+        "h1": "Meus Dados",
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/conta/dados",
+        "requested": 1024,
+        "client": 1009,
+        "h1": "Meus Dados",
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/conta/dados",
+        "requested": 1440,
+        "client": 1425,
+        "h1": "Meus Dados",
+        "scroll": 1425,
+        "width": 1440
+      },
+      {
+        "route": "/conta/enderecos",
+        "requested": 320,
+        "client": 305,
+        "h1": "Meus Endereços",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/conta/enderecos",
+        "requested": 360,
+        "client": 345,
+        "h1": "Meus Endereços",
+        "scroll": 345,
+        "width": 360
+      },
+      {
+        "route": "/conta/enderecos",
+        "requested": 375,
+        "client": 360,
+        "h1": "Meus Endereços",
+        "scroll": 360,
+        "width": 375
+      },
+      {
+        "route": "/conta/enderecos",
+        "requested": 390,
+        "client": 375,
+        "h1": "Meus Endereços",
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/conta/enderecos",
+        "requested": 414,
+        "client": 399,
+        "h1": "Meus Endereços",
+        "scroll": 399,
+        "width": 414
+      },
+      {
+        "route": "/conta/enderecos",
+        "requested": 430,
+        "client": 415,
+        "h1": "Meus Endereços",
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/conta/enderecos",
+        "requested": 768,
+        "client": 753,
+        "h1": "Meus Endereços",
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/conta/enderecos",
+        "requested": 1024,
+        "client": 1009,
+        "h1": "Meus Endereços",
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/conta/enderecos",
+        "requested": 1440,
+        "client": 1425,
+        "h1": "Meus Endereços",
+        "scroll": 1425,
+        "width": 1440
+      },
+      {
+        "route": "/conta/favoritos",
+        "requested": 320,
+        "client": 305,
+        "h1": "Meus Favoritos",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/conta/favoritos",
+        "requested": 360,
+        "client": 345,
+        "h1": "Meus Favoritos",
+        "scroll": 345,
+        "width": 360
+      },
+      {
+        "route": "/conta/favoritos",
+        "requested": 375,
+        "client": 360,
+        "h1": "Meus Favoritos",
+        "scroll": 360,
+        "width": 375
+      },
+      {
+        "route": "/conta/favoritos",
+        "requested": 390,
+        "client": 375,
+        "h1": "Meus Favoritos",
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/conta/favoritos",
+        "requested": 414,
+        "client": 399,
+        "h1": "Meus Favoritos",
+        "scroll": 399,
+        "width": 414
+      },
+      {
+        "route": "/conta/favoritos",
+        "requested": 430,
+        "client": 415,
+        "h1": "Meus Favoritos",
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/conta/favoritos",
+        "requested": 768,
+        "client": 753,
+        "h1": "Meus Favoritos",
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/conta/favoritos",
+        "requested": 1024,
+        "client": 1009,
+        "h1": "Meus Favoritos",
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/conta/favoritos",
+        "requested": 1440,
+        "client": 1425,
+        "h1": "Meus Favoritos",
+        "scroll": 1425,
+        "width": 1440
+      },
+      {
+        "route": "/conta/pedidos",
+        "requested": 320,
+        "client": 305,
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/conta/pedidos",
+        "requested": 360,
+        "client": 345,
+        "h1": "Meus Pedidos",
+        "scroll": 345,
+        "width": 360
+      },
+      {
+        "route": "/conta/pedidos",
+        "requested": 375,
+        "client": 360,
+        "h1": "Meus Pedidos",
+        "scroll": 360,
+        "width": 375
+      },
+      {
+        "route": "/conta/pedidos",
+        "requested": 390,
+        "client": 375,
+        "h1": "Meus Pedidos",
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/conta/pedidos",
+        "requested": 414,
+        "client": 399,
+        "h1": "Meus Pedidos",
+        "scroll": 399,
+        "width": 414
+      },
+      {
+        "route": "/conta/pedidos",
+        "requested": 430,
+        "client": 415,
+        "h1": "Meus Pedidos",
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/conta/pedidos",
+        "requested": 768,
+        "client": 753,
+        "h1": "Meus Pedidos",
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/conta/pedidos",
+        "requested": 1024,
+        "client": 1009,
+        "h1": "Meus Pedidos",
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/conta/pedidos",
+        "requested": 1440,
+        "client": 1425,
+        "h1": "Meus Pedidos",
+        "scroll": 1425,
+        "width": 1440
+      },
+      {
+        "route": "/conta/seguranca",
+        "requested": 320,
+        "client": 305,
+        "h1": "Central de Segurança",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/conta/seguranca",
+        "requested": 360,
+        "client": 345,
+        "h1": "Central de Segurança",
+        "scroll": 345,
+        "width": 360
+      },
+      {
+        "route": "/conta/seguranca",
+        "requested": 375,
+        "client": 360,
+        "h1": "Central de Segurança",
+        "scroll": 360,
+        "width": 375
+      },
+      {
+        "route": "/conta/seguranca",
+        "requested": 390,
+        "client": 375,
+        "h1": "Central de Segurança",
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/conta/seguranca",
+        "requested": 414,
+        "client": 399,
+        "h1": "Central de Segurança",
+        "scroll": 399,
+        "width": 414
+      },
+      {
+        "route": "/conta/seguranca",
+        "requested": 430,
+        "client": 415,
+        "h1": "Central de Segurança",
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/conta/seguranca",
+        "requested": 768,
+        "client": 753,
+        "h1": "Central de Segurança",
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/conta/seguranca",
+        "requested": 1024,
+        "client": 1009,
+        "h1": "Central de Segurança",
+        "scroll": 1009,
+        "width": 1024
+      },
+      {
+        "route": "/conta/seguranca",
+        "requested": 1440,
+        "client": 1425,
+        "h1": "Central de Segurança",
+        "scroll": 1425,
+        "width": 1440
+      },
+      {
+        "route": "/conta/dados",
+        "state": "final-focus-recheck",
+        "requested": 320,
+        "client": 305,
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/conta/dados",
+        "state": "final-focus-recheck",
+        "requested": 390,
+        "client": 375,
+        "scroll": 375,
+        "width": 390
+      },
+      {
+        "route": "/conta/dados",
+        "state": "final-focus-recheck",
+        "requested": 430,
+        "client": 415,
+        "scroll": 415,
+        "width": 430
+      },
+      {
+        "route": "/conta/dados",
+        "state": "final-focus-recheck",
+        "requested": 768,
+        "client": 753,
+        "scroll": 753,
+        "width": 768
+      },
+      {
+        "route": "/conta/dados",
+        "state": "final-focus-recheck",
+        "requested": 1440,
+        "client": 1425,
+        "scroll": 1425,
+        "width": 1440
+      }
+    ],
+    "admin": "Requires a normal administrative sign-in on localhost"
+  },
+  "enlarged": {
+    "boundary": "Actual widget text scale 2 verified on each page, CSS viewport 320px, dev preview. Not browser zoom or physical device.",
+    "checks": [
+      {
+        "route": "/",
+        "client": 305,
+        "scale": "2",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/produto/CAP-WO3-EQ-300",
+        "client": 305,
+        "scale": "2",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/login",
+        "client": 305,
+        "scale": "2",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/busca",
+        "client": 305,
+        "scale": "2",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/lista",
+        "client": 305,
+        "scale": "2",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/suporte",
+        "client": 305,
+        "scale": "2",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/instalar",
+        "client": 305,
+        "scale": "2",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/junte-se-a-nos",
+        "client": 305,
+        "scale": "2",
+        "scroll": 305,
+        "width": 320
+      },
+      {
+        "route": "/sobre_cliente",
+        "client": 305,
+        "scale": "2",
+        "scroll": 305,
+        "width": 320
+      }
+    ]
+  },
+  "lighthouse": [
+    {
+      "name": "home-reviewed",
+      "version": "12.8.2",
+      "date": "2026-12-02T03:23:51.599Z",
+      "scores": {
+        "performance": 74,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 5271.947959181311,
+        "total-blocking-time": 85.5,
+        "cumulative-layout-shift": 0.06639282415808972
+      },
+      "boundary": "Mobile lab with system antivirus script injection; not field data. No security feature disabled."
+    },
+    {
+      "name": "product-final",
+      "version": "12.8.2",
+      "date": "2026-12-02T03:29:28.706Z",
+      "scores": {
+        "performance": 63,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 6921.320199903875,
+        "total-blocking-time": 289,
+        "cumulative-layout-shift": 0.003105337216413752
+      },
+      "boundary": "Mobile lab with system antivirus script injection; not field data. No security feature disabled."
+    },
+    {
+      "name": "login-final",
+      "version": "12.8.2",
+      "date": "2026-12-02T03:29:51.010Z",
+      "scores": {
+        "performance": 75,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 63
+      },
+      "metrics": {
+        "largest-contentful-paint": 5011.131249999999,
+        "total-blocking-time": 147,
+        "cumulative-layout-shift": 0.0001775750027374086
+      },
+      "boundary": "Mobile lab with system antivirus script injection; not field data. No security feature disabled."
+    }
+  ],
+  "tests": {
+    "unit": {
+      "pass": 219,
+      "fail": 0,
+      "skippedConditionalHttp": 1
+    },
+    "components": {
+      "pass": 95,
+      "fail": 0
+    },
+    "formDeclarations": 101,
+    "missingLabels": 0,
+    "pwaHttp": 10,
+    "lint": {
+      "errors": 0,
+      "existingWarnings": 11
+    }
+  },
+  "administrativeBrowserValidation": "Waiting for normal administrative login on the local preview",
+  "published": false,
+  "enlargedProduction": {
+    "client": 305,
+    "header": [
+      {
+        "label": "Ozonteck Recife, início",
+        "left": 16,
+        "right": 155.65972900390625,
+        "width": 139.65972900390625
+      },
+      {
+        "label": "Abrir recursos de acessibilidade",
+        "left": 196.88888549804688,
+        "right": 240.88888549804688,
+        "width": 44
+      },
+      {
+        "label": "Ajuda e atendimento",
+        "left": 244.88888549804688,
+        "right": 288.8888854980469,
+        "width": 44
+      }
+    ],
+    "scale": "2",
+    "scroll": 305,
+    "width": 320
+  },
+  "buildLog": "tmp/mobile-redesign-2026-12-01/redesign-build-price-sync-final.log",
+  "pwaFinal": {
+    "date": "2026-12-02T04:16:54.446Z",
+    "boundary": "HTTP of local production build only; no browser, installation, payment, account or external service validation.",
+    "checks": [
+      "manifest-standalone",
+      "worker-update-headers",
+      "offline-fallback-noindex",
+      "/app-icons/icon-192.png",
+      "/app-icons/icon-512.png",
+      "/app-icons/maskable-512.png",
+      "/app-icons/apple-180.png",
+      "home-manifest-and-safe-area",
+      "/busca",
+      "/instalar"
+    ],
+    "passed": true
+  }
+}

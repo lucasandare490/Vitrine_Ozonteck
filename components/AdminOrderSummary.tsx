@@ -27,7 +27,7 @@ export default function AdminOrderSummary({ orders, ready }: { orders: Order[]; 
     ['Em preparação', orders.filter(order => isConfirmedSale(order) && order.status === 'preparando').length],
   ];
   return <section aria-label="Resumo dos pedidos" className="space-y-3">
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">{entries.map(([label, value]) => <Link key={label} href="/admin/pedidos" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-teal-300 dark:border-neutral-700 dark:bg-neutral-900"><span className="block text-sm">{label}</span><strong className="mt-3 block text-3xl font-extrabold text-teal-800 dark:text-teal-300">{value}</strong></Link>)}</div>
+    <div className="admin-summary-grid grid grid-cols-1 sm:grid-cols-3 gap-3">{entries.map(([label, value]) => <Link key={label} href="/admin/pedidos" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-teal-300 dark:border-neutral-700 dark:bg-neutral-900"><span className="block text-sm">{label}</span><strong className="mt-3 block text-3xl font-extrabold text-teal-800 dark:text-teal-300">{value}</strong></Link>)}</div>
     <p role="status" className="text-sm text-teal-700">{notice}</p>
   </section>;
 }

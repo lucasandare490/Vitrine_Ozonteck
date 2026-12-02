@@ -66,7 +66,7 @@ export default function ProductCard({ product }: { product: Product }) {
         )}
       </Link>
       
-      <div className={`flex flex-col flex-grow px-1 sm:px-2 ${isOutOfStock ? 'opacity-70' : ''}`}>
+      <div className={`product-card-content flex flex-col flex-grow px-1 sm:px-2 ${isOutOfStock ? 'opacity-70' : ''}`}>
         <span className="text-[8px] sm:text-[9px] font-black tracking-widest text-teal-600 uppercase mb-1 line-clamp-1">
           {product.category}
         </span>
@@ -75,7 +75,7 @@ export default function ProductCard({ product }: { product: Product }) {
           <Link href={productPath(product.code)} className="line-clamp-2 rounded-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">{product.name}</Link>
         </h3>
         
-        <div className="mt-auto pt-1.5 border-t border-slate-100 sm:border-none flex flex-wrap items-center justify-between gap-1">
+        <div className="product-card-purchase mt-auto pt-1.5 border-t border-slate-100 sm:border-none flex flex-wrap items-center justify-between gap-1">
           <p className="text-sm sm:text-[15px] font-black text-slate-900 tracking-tight">
             <StorePrice code={product.code} price={product.price} />
           </p>

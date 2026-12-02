@@ -137,7 +137,7 @@ export default function SuportePage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FAFAFC] pb-20">
+    <main className="support-page min-h-screen bg-[#FAFAFC] pb-20">
 
       <section className="bg-teal-600 pt-20 md:pt-28 pb-16 md:pb-20 px-5 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">

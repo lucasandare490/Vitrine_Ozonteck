@@ -1,6 +1,6 @@
 # Redesign mobile — preparação e correção técnica
 
-Estado: **preparação em andamento; direção visual não encerrada**. O usuário pediu para aguardar a mensagem “TERMINEI DE ENVIAR OS VÍDEOS” antes de executar o redesign definitivo. Até este registro chegaram três vídeos. Esta entrega não apresenta o mobile atual como redesign concluído.
+Registro histórico da preparação de 1/12. Em 2/12 o usuário confirmou o encerramento dos vídeos; a execução avançou para o redesign. Estado atual e provas em [revisão de 2/12](redesign-mobile-revisao-2026-12-02.md). As referências a aguardar vídeos abaixo descrevem a etapa histórica, não uma pendência atual.
 
 ## Pendências anteriores, verificadas individualmente
 

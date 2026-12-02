@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import BackButton from '@/components/BackButton';
 import { usePathname } from 'next/navigation';
-import { Heart, LayoutGrid, Search, ShoppingBag, UserRound, HelpCircle } from 'lucide-react';
+import { Heart, LayoutGrid, Search, ShoppingBag, UserRound, HelpCircle, Accessibility } from 'lucide-react';
 import { useCartStore } from '@/store/useCartStore';
 import { catalogReturn, isMobileDestinationActive, mobileCatalogHref, mobileDestinations, mobileSection, mobileTitles } from '@/lib/mobile-navigation';
 
@@ -19,6 +19,7 @@ export default function MobileNavigation() {
   const section = mobileSection(pathname);
   useEffect(() => {
     document.documentElement.dataset.screen = section;
+    document.documentElement.dataset.route = pathname;
     const updateKeyboard = () => {
       const element = document.activeElement;
       const editing = element instanceof HTMLElement && (element.matches('textarea, [contenteditable="true"]')
@@ -46,7 +47,8 @@ export default function MobileNavigation() {
       <div className="mobile-app-header-row">
         {pathname === '/' ? <Link href="/" className="mobile-wordmark" aria-label="Ozonteck Recife, início"><Image src="/brand-icon.svg" width={28} height={28} alt="" /><span>OZONTECK<span className="text-teal-300">.</span><small>RECIFE</small></span></Link>
           : <><BackButton fallback={parent} className="mobile-icon-button" iconOnly /><p className="min-w-0 flex-1 truncate font-bold">{mobileTitles[pathname] || (section === 'product' ? 'Detalhes do produto' : 'Ozonteck Recife')}</p></>}
-        <Link href="/suporte" className="mobile-icon-button" aria-label="Ajuda e atendimento"><HelpCircle size={23} /></Link>
+        <button type="button" className="mobile-icon-button" aria-label="Abrir recursos de acessibilidade" aria-haspopup="dialog" aria-controls="a11y-panel" onClick={event => window.dispatchEvent(new CustomEvent('ozonteck:open-accessibility', { detail: event.currentTarget }))}><Accessibility size={23} aria-hidden="true" /></button>
+        <Link href="/suporte" className="mobile-icon-button" aria-label="Ajuda e atendimento"><HelpCircle size={23} aria-hidden="true" /></Link>
       </div>
       {pathname === '/' && <Link href="/busca" className="mobile-search-entry"><Search size={20} aria-hidden="true" /><span>O que você está procurando?</span></Link>}
     </header>

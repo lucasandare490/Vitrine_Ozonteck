@@ -15,7 +15,7 @@ const focus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 
 export default function JoinPage() {
   return (
-    <main className="bg-white px-5 pb-14 pt-6 sm:px-8 lg:px-12 lg:pb-20">
+    <main className="join-page bg-white px-5 pb-14 pt-6 sm:px-8 lg:px-12 lg:pb-20">
       <div className="mx-auto w-full max-w-[1536px]">
         <BackButton fallback="/#catalogo" className={`mb-8 inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-teal-800 ${focus}`}>
           <ArrowLeft size={16} aria-hidden="true" /> Voltar

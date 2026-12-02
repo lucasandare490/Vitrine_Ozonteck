@@ -3,6 +3,7 @@ import AppDialog from '@/components/AppDialog';
 
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { subscribeStoreUpdates } from '@/lib/store-updates';
+import AdminTaskShortcuts from '@/components/AdminTaskShortcuts';
 import { supabase } from '@/lib/supabase';
 import { LayoutDashboard, TrendingUp, Package, Truck, Clock, AlertCircle, Eye, MapPin, User, CheckCircle2, Loader2, ArrowUpDown } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -151,6 +152,8 @@ export default function VisaoGeralAdmin() {
           </p>
         </div>
       </div>
+
+      <AdminTaskShortcuts />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white dark:bg-[#171717] p-5 rounded-2xl border border-slate-200 dark:border-[#2D2D2D] shadow-sm flex items-center gap-4 transition-colors">

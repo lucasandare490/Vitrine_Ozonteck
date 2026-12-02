@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { type A11yPreferences, serializeA11yPreferences, useAccessibilityStore } from '@/store/useAccessibilityStore';
 import { supabase } from '@/lib/supabase';
 import { startAccessibilitySync } from '@/lib/accessibility-sync';
+import { keepDialogFocus } from '@/lib/dialog-focus';
+import { accessibilityPixelTextCss } from '@/lib/accessibility-text-css';
 import toast from 'react-hot-toast';
 import { 
   X, ChevronRight, ArrowLeft, Eye, Type, Keyboard, 
@@ -30,8 +32,8 @@ const UniversalAccessIcon = ({ size = 24, className = "" }: { size?: number; cla
   </svg>
 );
 
-const NavRow = ({ icon: Icon, title, onClick }: { icon: LucideIcon; title: string; onClick: () => void }) => (
-  <button onClick={onClick} aria-label={`Abrir menu de ${title}`} className="w-full flex items-center justify-between p-4 bg-white border border-slate-200 mb-2 rounded-xl transition-colors hover:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-700 shadow-sm">
+const NavRow = ({ icon: Icon, title, onClick, ariaLabel }: { icon: LucideIcon; title: string; onClick: () => void; ariaLabel?: string }) => (
+  <button onClick={onClick} aria-label={ariaLabel || `Abrir menu de ${title}`} className="w-full flex items-center justify-between p-4 bg-white border border-slate-200 mb-2 rounded-xl transition-colors hover:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-700 shadow-sm">
     <div className="flex items-center gap-3">
       <Icon size={18} className="text-emerald-800" aria-hidden="true" />
       <span className="font-semibold text-[15px] text-slate-800">{title}</span>
@@ -78,12 +80,19 @@ const RangeSliderRow = ({ label, value, min, max, step, unit = "%", onChange }: 
 };
 
 const SelectGroup = ({ label, options, currentValue, onChange }: { label: string; options: { label: string; value: string }[]; currentValue: string; onChange: (value: string) => void }) => (
-  <div className="py-4 border-b border-slate-100" role="radiogroup" aria-label={label}>
+  <div className="py-4 border-b border-slate-100" role="radiogroup" aria-label={label} onKeyDown={event => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const index = Math.max(0, options.findIndex(option => option.value === currentValue));
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : (index + (event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1) + options.length) % options.length;
+    onChange(options[next].value);
+    event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus();
+  }}>
     <span className="text-[11px] font-bold text-slate-500 uppercase tracking-widest block mb-3" aria-hidden="true">{label}</span>
     <div className="flex flex-wrap gap-2">
       {options.map((opt) => (
         <button 
-          key={opt.value} role="radio" aria-checked={currentValue === opt.value}
+          key={opt.value} role="radio" aria-checked={currentValue === opt.value} tabIndex={currentValue === opt.value ? 0 : -1}
           onClick={() => onChange(opt.value)} 
           className={`px-3 py-2 rounded-lg text-[13px] font-semibold border transition-all focus:outline-none focus:ring-2 focus:ring-emerald-700 ${currentValue === opt.value ? 'bg-emerald-800 border-emerald-900 text-white shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}
         >
@@ -127,8 +136,8 @@ export default function AccessibilityWidget() {
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const previousIsOpen = useRef(isOpen);
+  const panelRef = useRef<HTMLDialogElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
 
   // =========================================================================
   // 🟢 INTEGRAÇÃO COM SUPABASE E CONTROLE ESTRITO DE SESSÃO
@@ -168,9 +177,28 @@ export default function AccessibilityWidget() {
   }, [isOpen]);
 
   useEffect(() => {
-    if (previousIsOpen.current && !isOpen) setTimeout(() => triggerRef.current?.focus(), 100);
-    else if (!previousIsOpen.current && isOpen) setTimeout(() => closeBtnRef.current?.focus(), 50);
-    previousIsOpen.current = isOpen;
+    if (!isOpen) return;
+    const target = currentMenu === 'main' ? closeBtnRef.current : panelRef.current?.querySelector<HTMLButtonElement>('.a11y-detail-view button');
+    target?.focus();
+  }, [currentMenu, isOpen]);
+
+  useEffect(() => {
+    const openFromHeader = (event: Event) => { returnFocus.current = (event as CustomEvent<HTMLElement>).detail ?? document.activeElement as HTMLElement; setCurrentMenu('main'); setIsOpen(true); };
+    window.addEventListener('ozonteck:open-accessibility', openFromHeader);
+    return () => window.removeEventListener('ozonteck:open-accessibility', openFromHeader);
+  }, []);
+
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!isOpen || !panel) return;
+    if (!returnFocus.current?.isConnected) returnFocus.current = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow;
+    panel.showModal(); document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+    return () => {
+      panel.close(); document.body.style.overflow = overflow;
+      if (returnFocus.current?.isConnected) returnFocus.current.focus();
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -315,12 +343,7 @@ export default function AccessibilityWidget() {
       globalCSS += `html, body, *:not(#a11y-widget-root *) { cursor: url("data:image/svg+xml,${encodeURIComponent(svg)}") 4 2, auto !important; }`;
     }
 
-    const prefixes = ['', 'sm\\\\:', 'md\\\\:', 'lg\\\\:', 'xl\\\\:', '2xl\\\\:'];
-    const twSizes = { 'xxs':'0.65rem', 'xs':'0.75rem', 'sm':'0.875rem', 'base':'1rem', 'lg':'1.125rem', 'xl':'1.25rem', '2xl':'1.5rem', '3xl':'1.875rem', '4xl':'2.25rem', '5xl':'3rem', '6xl':'3.75rem', '7xl':'4.5rem', '8xl':'6rem', '9xl':'8rem' };
-    prefixes.forEach(p => {
-      Object.entries(twSizes).forEach(([n, v]) => globalCSS += `.a11y-text-resize .${p}text-${n}:not(#a11y-widget-root *) { font-size: calc(${v} * var(--a11y-text-scale)) !important; }\n`);
-      [8,9,10,11,12,13,14,15,16,17,18,20,22,24].forEach(s => globalCSS += `.a11y-text-resize .${p}text-\\[${s}px\\]:not(#a11y-widget-root *) { font-size: calc(${s}px * var(--a11y-text-scale)) !important; }\n`);
-    });
+    globalCSS += accessibilityPixelTextCss();
 
     globalCSS += `
       html, body { zoom: var(--a11y-page-scale, 100%); }
@@ -436,23 +459,26 @@ export default function AccessibilityWidget() {
         <div className="fixed inset-0 z-[9998] pointer-events-none transition-transform duration-75" style={{ background: `radial-gradient(circle 160px at ${mouseX}px ${mouseY}px, transparent 0%, rgba(0,0,0,0.8) 100%)` }} aria-hidden="true" />
       )}
 
-      <div id="a11y-widget-root" className="fixed top-0 left-0 w-full h-full z-[99998] pointer-events-none" aria-label="Camada de Acessibilidade">
+    <div id="a11y-widget-root" className="fixed top-0 left-0 w-full h-full z-[99998] pointer-events-none" role="group" aria-label="Camada de Acessibilidade">
         
         <button
           ref={triggerRef}
-          onClick={() => { setIsOpen(!isOpen); if (!isOpen) setCurrentMenu('main'); }}
+          onClick={() => { returnFocus.current = triggerRef.current; setIsOpen(!isOpen); if (!isOpen) setCurrentMenu('main'); }}
           aria-expanded={isOpen} aria-haspopup="dialog" aria-controls="a11y-panel"
           aria-label="Menu de ferramentas de acessibilidade"
-          className={`pointer-events-auto absolute w-14 h-16 bg-emerald-800 hover:bg-emerald-900 text-white flex items-center justify-center shadow-lg transition-all focus:outline-none focus:ring-4 focus:ring-emerald-500/50 
+          className={`a11y-floating-trigger pointer-events-auto absolute w-14 h-16 bg-emerald-800 hover:bg-emerald-900 text-white flex items-center justify-center shadow-lg transition-all focus:outline-none focus:ring-4 focus:ring-emerald-500/50
             ${positionClasses.trigger[pos]}
             ${isOpen ? positionClasses.triggerOpen[pos] : 'translate-x-0 opacity-100'}`}
         >
           <UniversalAccessIcon size={34} />
         </button>
 
-        <div 
-          id="a11y-panel" ref={panelRef} role="dialog" aria-modal="true" aria-label="Painel de Controle de Acessibilidade" aria-hidden={!isOpen} inert={!isOpen}
-          className={`pointer-events-auto absolute w-[min(340px,calc(100vw-2rem))] sm:w-[380px] bg-white border border-slate-200 shadow-[0_20px_60px_rgba(0,0,0,0.15)] flex flex-col max-h-[85dvh] rounded-2xl overflow-hidden transition-transform duration-300 ease-out 
+        <dialog
+          id="a11y-panel" ref={panelRef} aria-label="Painel de Controle de Acessibilidade"
+          onKeyDown={event => keepDialogFocus(event, event.currentTarget)}
+          onCancel={event => { event.preventDefault(); setIsOpen(false); }}
+          onClick={event => { const box = event.currentTarget.getBoundingClientRect(); if (event.target === event.currentTarget && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) setIsOpen(false); }}
+          className={`a11y-panel m-0 pointer-events-auto fixed w-[min(340px,calc(100vw-2rem))] sm:w-[380px] bg-white border border-slate-200 shadow-[0_20px_60px_rgba(0,0,0,0.15)] flex flex-col max-h-[85dvh] rounded-2xl overflow-hidden transition-transform duration-300 ease-out
           ${positionClasses.panel[pos]}
           ${isOpen ? 'translate-x-0 opacity-100' : positionClasses.panelClosed[pos]}`}>
           
@@ -469,17 +495,18 @@ export default function AccessibilityWidget() {
             </button>
           </div>
 
-          <div className="relative flex-1 overflow-hidden bg-white" style={{ minHeight: 'min(60dvh, 480px)' }}>
+          <div className="a11y-views relative flex-1 overflow-hidden bg-white" style={{ minHeight: 'min(60dvh, 480px)' }}>
             
-            <div className={`absolute inset-0 w-full h-full overflow-y-auto no-scrollbar p-5 transition-transform duration-300 ease-in-out ${currentMenu === 'main' ? 'translate-x-0' : positionClasses.contentSlideOut[isLeft ? 'left' : 'right']}`}>
+            <div inert={currentMenu !== 'main'} aria-hidden={currentMenu !== 'main'} className={`a11y-main-view absolute inset-0 w-full h-full overflow-y-auto no-scrollbar p-5 transition-transform duration-300 ease-in-out ${currentMenu === 'main' ? 'translate-x-0' : positionClasses.contentSlideOut[isLeft ? 'left' : 'right']}`}>
               
               <h3 className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-4">Ajustes Personalizados</h3>
-              <div className="space-y-1 mb-8" role="menu">
+              <div className="space-y-1 mb-8">
                 <NavRow icon={Eye} title="Configurações Visuais" onClick={() => setCurrentMenu('visual')} />
                 <NavRow icon={Type} title="Texto e Leitura" onClick={() => setCurrentMenu('text')} />
                 <NavRow icon={Keyboard} title="Navegação e Foco" onClick={() => setCurrentMenu('nav')} />
                 <NavRow icon={Volume2} title="Áudio e Narração (TTS)" onClick={() => setCurrentMenu('audio')} />
                 <NavRow icon={Focus} title="Foco e Animações" onClick={() => setCurrentMenu('focus')} />
+                <NavRow icon={Globe} title="Tradução em Libras" ariaLabel="Ativar tradutor de Libras" onClick={() => { setIsOpen(false); window.dispatchEvent(new Event('ozonteck:enable-libras')); toast('Tradutor de Libras ativado. Use o botão azul na lateral.'); }} />
               </div>
 
               <div className="mb-4">
@@ -487,7 +514,7 @@ export default function AccessibilityWidget() {
                 <p className="text-[13px] text-slate-600 mb-4 leading-relaxed">Ative perfis para aplicar configurações recomendadas de uma vez.</p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 pb-4">
+              <div className="a11y-profile-grid grid grid-cols-2 gap-3 pb-4">
                 <ProfileCard icon={Eye} title="Deficiência visual" desc="Contraste elevado, texto maior e cursor ampliado." active={store.activeProfiles.includes('visual_impairment')} onClick={() => store.toggleProfile('visual_impairment')} />
                 <ProfileCard icon={ZoomIn} title="Baixa visão" desc="Aumento de texto e contraste focados em legibilidade." active={store.activeProfiles.includes('low_vision')} onClick={() => store.toggleProfile('low_vision')} />
                 <ProfileCard icon={Ear} title="Cego / leitor de tela" desc="Otimiza o uso em leitores ocultando as imagens." active={store.activeProfiles.includes('blind')} onClick={() => store.toggleProfile('blind')} />
@@ -502,7 +529,7 @@ export default function AccessibilityWidget() {
               </div>
             </div>
 
-            <div className={`absolute inset-0 w-full h-full flex flex-col bg-white transition-transform duration-300 ease-in-out ${currentMenu !== 'main' ? 'translate-x-0' : (isLeft ? 'translate-x-full' : '-translate-x-full')}`}>
+            <div inert={currentMenu === 'main'} aria-hidden={currentMenu === 'main'} className={`a11y-detail-view absolute inset-0 w-full h-full flex flex-col bg-white transition-transform duration-300 ease-in-out ${currentMenu !== 'main' ? 'translate-x-0' : (isLeft ? 'translate-x-full' : '-translate-x-full')}`}>
               
               <div className="flex items-center gap-3 p-4 border-b border-slate-100 bg-white shrink-0">
                 <button onClick={() => setCurrentMenu('main')} aria-label="Voltar" className="p-2 border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 rounded-lg transition-colors"><ArrowLeft size={16} aria-hidden="true" /></button>
@@ -636,7 +663,7 @@ export default function AccessibilityWidget() {
             </button>
           </div>
 
-        </div>
+        </dialog>
       </div>
     </>
   );

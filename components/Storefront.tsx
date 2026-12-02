@@ -34,7 +34,7 @@ type DatabaseProduct = {
   id: string;
   code: string;
   name: string;
-  description: string | null;
+  description?: string | null;
   category: string;
   price: number | string;
   image_url: string | null;
@@ -176,7 +176,7 @@ const AvaliacoesDaLoja = () => {
               <p className="text-slate-500 text-sm mt-1">{legacy ? 'Seleção de depoimentos com notas 4 e 5 sobre a experiência de compra.' : 'Opiniões sobre atendimento, entrega e embalagem, publicadas neste site.'}</p>
             </div>
             
-            <div className="flex items-center gap-4 bg-white px-5 py-3 rounded-xl border border-slate-200 shadow-sm shrink-0">
+            <div className="store-reviews-summary flex items-center gap-4 bg-white px-5 py-3 rounded-xl border border-slate-200 shadow-sm shrink-0">
               <div className="text-3xl font-black text-slate-900 leading-none">{estatisticas.media}</div>
               <div>
                 <div className="flex text-[#F59E0B] mb-0.5">
@@ -300,7 +300,7 @@ function HomeContent() {
       try {
       const { data, error } = await supabase
         .from('produtos')
-        .select('id, code, name, description, category, price, image_url, estoque')
+        .select('id, code, name, category, price, image_url, estoque')
         .neq('is_deleted', true);
       if (!active || run !== generation) return;
       if (error) throw error;
@@ -364,10 +364,10 @@ function HomeContent() {
 
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
-      const matchesCategory = Boolean(searchQuery.trim()) || selectedCategory === 'Todas' || product.category === selectedCategory;
+      const matchesCategory = selectedCategory === 'Todas' || product.category === selectedCategory;
       const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
       const matchesSearch = normalize(`${product.name} ${product.category} ${product.code}`).includes(normalize(searchQuery));
-      const matchesVolume = Boolean(searchQuery.trim()) || selectedCategory !== 'Perfumaria' || matchesPerfumeryVolume(product.code, perfumeryVolume);
+      const matchesVolume = selectedCategory !== 'Perfumaria' || matchesPerfumeryVolume(product.code, perfumeryVolume);
       return matchesCategory && matchesSearch && matchesVolume;
     }).sort((a, b) => sort === 'price-asc' ? (pricing.prices[a.code] ?? a.price) - (pricing.prices[b.code] ?? b.price) : sort === 'price-desc' ? (pricing.prices[b.code] ?? b.price) - (pricing.prices[a.code] ?? a.price) : a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
   }, [products, selectedCategory, searchQuery, perfumeryVolume, sort, pricing.prices]);
@@ -400,12 +400,13 @@ function HomeContent() {
 
           <FadeInOnLoad delay={300}>
             <p className="text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl font-medium leading-relaxed mb-5 sm:mb-10 px-2 sm:px-0">
-              Alta performance aplicada a cosméticos, saúde capilar e suplementação. A mesma excelência do nosso espaço físico, agora com a comodidade de comprar online.
+              <span className="md:hidden">Cosméticos, cuidado capilar e suplementos. Com orientação de Rogério André, em Recife.</span>
+              <span className="hidden md:inline">Alta performance aplicada a cosméticos, saúde capilar e suplementação. A mesma excelência do nosso espaço físico, agora com a comodidade de comprar online.</span>
             </p>
           </FadeInOnLoad>
 
           <FadeInOnLoad delay={400}>
-            <div className="grid grid-cols-2 sm:flex items-center justify-center gap-2 sm:gap-4 w-full sm:w-auto">
+            <div className="hero-actions grid grid-cols-2 sm:flex items-center justify-center gap-2 sm:gap-4 w-full sm:w-auto">
               <button 
                 onClick={() => scrollToObject('catalogo')}
                 className="min-h-11 w-full sm:w-auto flex items-center justify-center gap-2 bg-teal-600 text-white font-bold text-sm py-3 px-3 sm:py-4 sm:px-10 rounded-lg sm:rounded-full transition-all shadow-md hover:shadow-lg hover:-translate-y-1"

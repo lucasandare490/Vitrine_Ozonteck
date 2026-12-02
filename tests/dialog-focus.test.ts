@@ -4,11 +4,12 @@ import { keepDialogFocus } from '../lib/dialog-focus.ts';
 
 function fixture(active: number, shiftKey = false, empty = false) {
   const focused: string[] = [];
-  const first = { tabIndex: 0, getClientRects: () => [{}], focus: () => focused.push('first') };
+  const first = { tabIndex: 0, getClientRects: () => [{}], closest: () => null, focus: () => focused.push('first') };
   const middle = { ...first, focus: () => focused.push('middle') };
   const last = { ...first, focus: () => focused.push('last') };
   const hidden = { ...first, getClientRects: () => [], focus: () => focused.push('hidden') };
-  const dialog = { ownerDocument: { activeElement: [first, middle, last][active] }, querySelectorAll: () => empty ? [] : [hidden, first, middle, last], focus: () => focused.push('dialog') };
+  const inert = { ...first, closest: () => ({}), focus: () => focused.push('inert') };
+  const dialog = { ownerDocument: { activeElement: [first, middle, last][active] }, querySelectorAll: () => empty ? [] : [hidden, first, middle, last, inert], focus: () => focused.push('dialog') };
   let prevented = false;
   return { focused, run: (key = 'Tab') => keepDialogFocus({ key, shiftKey, preventDefault: () => { prevented = true; } }, dialog as unknown as HTMLDialogElement), prevented: () => prevented };
 }

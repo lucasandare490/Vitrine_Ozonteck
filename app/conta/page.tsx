@@ -106,7 +106,7 @@ export default function PainelConta() {
   const orderStage = orderStatus.stage;
 
   return (
-    <main className="min-h-screen bg-[#FAFAFC] relative pb-24 font-sans text-slate-900 overflow-hidden">
+    <main className="account-overview min-h-screen bg-[#FAFAFC] relative pb-24 font-sans text-slate-900 overflow-hidden">
       <div className="max-w-[1800px] w-full mx-auto px-5 sm:px-10 lg:px-16 pt-8 sm:pt-10 relative z-10">
         
         <BenefitStatus />
@@ -116,11 +116,11 @@ export default function PainelConta() {
           <p className="text-slate-500 mt-1.5 text-sm font-medium">Bem-vindo(a) à sua central de controle Ozonteck.</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div className="account-workspace grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           
           <div className="lg:col-span-4 xl:col-span-3 flex flex-col gap-6">
             <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
-              <div className="p-8 flex flex-col items-center text-center border-b border-slate-100 relative">
+              <div className="account-profile-header p-8 flex flex-col items-center text-center border-b border-slate-100 relative">
                 <div className="relative w-24 h-24 rounded-full border-4 border-white shadow-lg bg-slate-50 flex items-center justify-center overflow-hidden mb-5 group ring-1 ring-slate-200">
                   {uploading ? (
                     <Loader2 className="animate-spin text-teal-600" size={24} />
@@ -176,7 +176,7 @@ export default function PainelConta() {
             
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
               
-              <div className="bg-slate-900 rounded-xl p-8 shadow-sm border border-slate-800 text-white flex flex-col justify-between relative overflow-hidden group min-h-[220px]">
+              <div className="account-orders-shortcut bg-slate-900 rounded-xl p-8 shadow-sm border border-slate-800 text-white flex flex-col justify-between relative overflow-hidden group min-h-[220px]">
                 <div className="absolute -right-8 -top-8 w-48 h-48 bg-teal-500/10 rounded-full blur-2xl group-hover:bg-teal-500/20 transition-all pointer-events-none"></div>
                 
                 <div>
@@ -242,7 +242,7 @@ export default function PainelConta() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 
-                <div onClick={() => router.push('/conta/dados')} className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:border-teal-400 hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between">
+                <Link href="/conta/dados" className="account-setting bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:border-teal-400 hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between">
                   <div>
                     <div className="w-10 h-10 bg-slate-50 text-slate-600 border border-slate-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-teal-50 group-hover:text-teal-600 group-hover:border-teal-100 transition-colors">
                       <UserIcon size={20} strokeWidth={2} />
@@ -253,9 +253,9 @@ export default function PainelConta() {
                   <div className="mt-4 flex items-center text-[11px] font-bold text-teal-600 opacity-0 group-hover:opacity-100 transition-opacity translate-x-[-10px] group-hover:translate-x-0 duration-300">
                     Editar Dados <ArrowRight size={14} className="ml-1" />
                   </div>
-                </div>
+                </Link>
 
-                <div onClick={() => router.push('/conta/enderecos')} className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:border-teal-400 hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between">
+                <Link href="/conta/enderecos" className="account-setting bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:border-teal-400 hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between">
                   <div>
                     <div className="w-10 h-10 bg-slate-50 text-slate-600 border border-slate-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-teal-50 group-hover:text-teal-600 group-hover:border-teal-100 transition-colors">
                       <MapPin size={20} strokeWidth={2} />
@@ -266,9 +266,9 @@ export default function PainelConta() {
                   <div className="mt-4 flex items-center text-[11px] font-bold text-teal-600 opacity-0 group-hover:opacity-100 transition-opacity translate-x-[-10px] group-hover:translate-x-0 duration-300">
                     Gerenciar Locais <ArrowRight size={14} className="ml-1" />
                   </div>
-                </div>
+                </Link>
 
-                <div onClick={() => router.push('/conta/seguranca')} className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:border-teal-400 hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between">
+                <Link href="/conta/seguranca" className="account-setting bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:border-teal-400 hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between">
                   <div>
                     <div className="w-10 h-10 bg-slate-50 text-slate-600 border border-slate-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-teal-50 group-hover:text-teal-600 group-hover:border-teal-100 transition-colors">
                       <Lock size={20} strokeWidth={2} />
@@ -279,7 +279,7 @@ export default function PainelConta() {
                   <div className="mt-4 flex items-center text-[11px] font-bold text-teal-600 opacity-0 group-hover:opacity-100 transition-opacity translate-x-[-10px] group-hover:translate-x-0 duration-300">
                     Central de Segurança <ArrowRight size={14} className="ml-1" />
                   </div>
-                </div>
+                </Link>
 
               </div>
             </div>
