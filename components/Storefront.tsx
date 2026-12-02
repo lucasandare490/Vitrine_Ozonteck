@@ -19,7 +19,7 @@ import { MapPin, Phone, Heart, Search, MessageCircle, CheckCircle2, Star, Chevro
 import { useRouter, useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
 import StoreLocationMap from '@/components/StoreLocationMap';
-import type { User } from '@supabase/supabase-js';
+import { useCatalogFavorites } from '@/components/useCatalogFavorites';
 import type { Product } from '@/lib/data';
 const LoginModal = dynamic(() => import('@/components/LoginModal'));
 
@@ -267,16 +267,11 @@ function HomeContent() {
   const [searchQuery, setSearchQuery] = useState('');
   const [sort, setSort] = useState('name');
 
-  const [user, setUser] = useState<User | null>(null);
-  const [favorites, setFavorites] = useState<string[]>([]);
+  const favoriteState = useCatalogFavorites();
+  const { favorites } = favoriteState;
 
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [loginModalMessage, setLoginModalMessage] = useState('');
-
-  async function fetchFavorites(userId: string) {
-    const { data } = await supabase.from('favoritos').select('produto_code').eq('user_id', userId);
-    if (data) setFavorites(data.map((favorite) => favorite.produto_code));
-  }
 
   const syncQuery = useCallback((query: string, category: string, order: string) => {
     setSearchQuery(query); setSelectedCategory(category); setSort(order);
@@ -319,17 +314,6 @@ function HomeContent() {
 
     void loadProducts();
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-      if (session?.user) void fetchFavorites(session.user.id);
-    });
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-      if (session?.user) void fetchFavorites(session.user.id);
-      else setFavorites([]);
-    });
-
     const update = () => { if (!document.hidden) void loadProducts(true); };
     const stopSync = subscribeStoreUpdates(['catalog'], update);
     const fallback = window.setInterval(update, 30000);
@@ -338,26 +322,17 @@ function HomeContent() {
       active = false;
       stopSync();
       window.clearInterval(fallback);
-      subscription.unsubscribe();
     };
   }, [reloadCatalog]);
 
   const toggleFavorite = async (produtoCode: string) => {
-    if (!user) {
+    const result = await favoriteState.toggle(produtoCode);
+    if (result === 'guest') {
       setLoginModalMessage('Faça login ou crie sua conta rapidamente para favoritar produtos e facilitar suas compras.');
       setIsLoginModalOpen(true);
       return;
     }
-    const isFav = favorites.includes(produtoCode);
-    if (isFav) {
-      setFavorites(prev => prev.filter(code => code !== produtoCode));
-      await supabase.from('favoritos').delete().match({ user_id: user.id, produto_code: produtoCode });
-    } else {
-      setFavorites(prev => [...prev, produtoCode]);
-      await supabase.from('favoritos').insert({ user_id: user.id, produto_code: produtoCode });
-      toast.success('Produto salvo nos favoritos!'); 
-    }
-    window.dispatchEvent(new Event('atualizarFavoritos'));
+    if (result === 'saved') toast.success('Produto salvo nos favoritos!');
   };
 
   const categories = useMemo(() => ['Todas', ...Array.from(new Set(products.map((p) => p.category)))], [products]);
@@ -434,6 +409,7 @@ function HomeContent() {
         ) : catalogError ? <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6"><p role="alert" className="text-sm text-slate-800">{catalogError}</p><button type="button" className="action-link mt-4" onClick={() => setReloadCatalog(value => value + 1)}>Carregar produtos novamente</button></div> : (
           <>
             <MobileCatalogFilters categories={categories} category={selectedCategory} sort={sort} count={filteredProducts.length} onChange={changeCatalog} />
+            {favoriteState.error && <div className="mx-auto mb-4 max-w-4xl rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900"><p role="alert">{favoriteState.error}</p><button type="button" className="action-link mt-2 font-semibold" onClick={favoriteState.retry}>Conferir favoritos novamente</button></div>}
             <RevealOnScroll delay={50}>
 
               {searchQuery && (
@@ -519,8 +495,10 @@ function HomeContent() {
                         }}
                         aria-label={favorites.includes(product.code) ? `Remover ${product.name} dos favoritos` : `Salvar ${product.name} nos favoritos`}
                         aria-pressed={favorites.includes(product.code)}
-                        className="absolute top-2 right-2 sm:top-3 sm:right-3 z-20 flex min-h-11 min-w-11 items-center justify-center rounded-full bg-white/95 shadow-sm border border-slate-100 hover:bg-white transition-colors cursor-pointer"
-                        title={favorites.includes(product.code) ? "Remover dos Favoritos" : "Adicionar aos Favoritos"}
+                        aria-busy={favoriteState.pending.includes(product.code)}
+                        disabled={!favoriteState.ready || favoriteState.pending.includes(product.code)}
+                        className="absolute top-2 right-2 sm:top-3 sm:right-3 z-20 flex min-h-11 min-w-11 items-center justify-center rounded-full bg-white/95 shadow-sm border border-slate-100 hover:bg-white transition-colors cursor-pointer disabled:cursor-wait disabled:opacity-60"
+                        title={favoriteState.pending.includes(product.code) ? 'Atualizando favoritos…' : favorites.includes(product.code) ? "Remover dos Favoritos" : "Adicionar aos Favoritos"}
                       >
                         <Heart 
                           size={18} 
@@ -616,10 +594,6 @@ function HomeContent() {
         onClose={() => setIsLoginModalOpen(false)} 
         onSuccess={() => {
           setIsLoginModalOpen(false);
-          supabase.auth.getSession().then(({ data: { session } }) => {
-            setUser(session?.user ?? null);
-            if (session?.user) fetchFavorites(session.user.id);
-          });
           window.dispatchEvent(new Event('atualizarFavoritos'));
         }} 
       />}

@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --test --experimental-strip-types tests/*.test.ts",
-    "test:components": "node --test scripts/check-admin-list-races.mjs scripts/check-support-draft-races.mjs scripts/check-customer-benefit-control.mjs scripts/check-admin-pricing.mjs scripts/check-saved-address-screen.mjs scripts/check-mobile-pwa-controls.mjs scripts/check-contact-controls.mjs scripts/check-contact-route.mjs scripts/check-notification-navigation.mjs scripts/check-account-session-controls.mjs scripts/check-mobile-translator.mjs",
+    "test:components": "node --test scripts/check-admin-list-races.mjs scripts/check-support-draft-races.mjs scripts/check-customer-benefit-control.mjs scripts/check-admin-pricing.mjs scripts/check-saved-address-screen.mjs scripts/check-mobile-pwa-controls.mjs scripts/check-contact-controls.mjs scripts/check-contact-route.mjs scripts/check-notification-navigation.mjs scripts/check-account-session-controls.mjs scripts/check-mobile-translator.mjs scripts/check-catalog-favorite-races.mjs",
     "test:integration": "node scripts/check-release.mjs --integration-only",
     "test:catalog-registration": "node scripts/test-november-registration-sql.mjs",
     "verify:release": "node scripts/check-release.mjs"

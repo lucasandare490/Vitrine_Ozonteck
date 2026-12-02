@@ -1,0 +1,50 @@
+{
+  "productionBuildPassed": true,
+  "componentTests": {
+    "passed": 109,
+    "failed": 0,
+    "catalogFavoriteRaceCases": 6
+  },
+  "productionDependencyAudit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 45,
+      "dev": 405,
+      "optional": 89,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 487
+    }
+  },
+  "publicBundleScan": {
+    "scanned": 92,
+    "privateValuesChecked": 6,
+    "matches": [],
+    "passed": true
+  },
+  "localPwa": {
+    "date": "2026-12-02T10:39:50.566Z",
+    "boundary": "HTTP of local production build only; no browser, installation, payment, account or external service validation.",
+    "checks": [
+      "manifest-standalone",
+      "worker-update-headers",
+      "offline-fallback-noindex",
+      "/app-icons/icon-192.png",
+      "/app-icons/icon-512.png",
+      "/app-icons/maskable-512.png",
+      "/app-icons/apple-180.png",
+      "home-manifest-and-safe-area",
+      "/busca",
+      "/instalar"
+    ],
+    "passed": true
+  },
+  "limits": "Local automated checks and guest mobile interaction only; no physical device, new real charge or new live email delivery."
+}

@@ -1,0 +1,40 @@
+check_circle
+O URL está no Google
+O URL poderá aparecer nos resultados da Pesquisa Google com todas as melhorias relevantes se não tiver recebido ações manuais nem solicitações de remoção. Saiba mais
+VER A PÁGINA RASTREADA
+A página foi alterada?
+SOLICITAR INDEXAÇÃO
+check_circle
+Indexação das páginas
+A página está indexada
+
+Detecção
+Sitemaps
+Nenhum sitemap de referência foi detectado
+Página de referência
+Nenhuma página foi detectada
+O URL pode ser conhecido por outras origens não informadas no momento
+Rastreamento
+Último rastreamento
+30 de out. de 2026, 07:06:28
+Rastreada como
+Googlebot Smartphone
+O rastreamento é permitido?
+Sim
+Busca de página
+Com êxito.
+A indexação é permitida?
+Sim
+Indexação
+URL canônico declarado pelo usuário
+Nenhum
+URL canônico selecionado pelo Google
+
+URL inspecionado
+SAIBA MAIS
+ABRIR RELATÓRIO
+Melhorias e experiência
+check_circle
+HTTPS
+A página é exibida por HTTPS
+

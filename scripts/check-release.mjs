@@ -40,6 +40,7 @@ const steps = integrationsOnly ? sql : [
   { id: 'unit', argv: ['--test', '--experimental-strip-types', ...readdirSync(join(root, 'tests')).filter(file => file.endsWith('.test.ts')).map(file => `tests/${file}`)] },
   { id: 'components', argv: ['--test', ...['check-admin-list-races', 'check-support-draft-races', 'check-customer-benefit-control', 'check-admin-pricing', 'check-saved-address-screen', 'check-mobile-pwa-controls', 'check-contact-controls', 'check-contact-route', 'check-notification-navigation', 'check-account-session-controls'].map(file => `scripts/${file}.mjs`)] },
   { id: 'mobile-translator', argv: ['--test', 'scripts/check-mobile-translator.mjs'] },
+  { id: 'catalog-favorites', argv: ['--test', 'scripts/check-catalog-favorite-races.mjs'] },
   { id: 'form-labels', argv: ['scripts/check-form-labels.mjs'] },
   ...sql,
   { id: 'new-code-lint', argv: ['node_modules/eslint/bin/eslint.js', 'lib/account-sessions.ts', 'lib/admin-notification-navigation.ts', 'lib/customer-email.ts', 'lib/customer-email-delivery.ts', 'lib/product-november-launch.ts', 'scripts/update-november-labels.mts', 'scripts/check-account-sessions.mjs', 'scripts/check-account-session-controls.mjs', 'scripts/check-delivery-completion.mjs', 'scripts/check-notification-navigation.mjs', 'tests/helpers/contact-email-harness.mjs', 'tests/account-sessions.test.ts', 'tests/november-labels.test.ts'] },
