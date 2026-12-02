@@ -1,0 +1,497 @@
+{
+  "boundary": "Source inventory and disk asset sizes only; not user research, network transfer, Lighthouse or Core Web Vitals.",
+  "routes": [
+    {
+      "route": "/admin/categorias",
+      "source": "app/admin/categorias/page.tsx",
+      "area": "admin",
+      "form_controls": 1,
+      "tables": 1,
+      "lines": 181,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/admin/clientes/[id]/precos",
+      "source": "app/admin/clientes/[id]/precos/page.tsx",
+      "area": "admin",
+      "form_controls": 0,
+      "tables": 0,
+      "lines": 6,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/admin/clientes",
+      "source": "app/admin/clientes/page.tsx",
+      "area": "admin",
+      "form_controls": 3,
+      "tables": 0,
+      "lines": 221,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/admin/interessados",
+      "source": "app/admin/interessados/page.tsx",
+      "area": "admin",
+      "form_controls": 1,
+      "tables": 0,
+      "lines": 78,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/admin/lembretes",
+      "source": "app/admin/lembretes/page.tsx",
+      "area": "admin",
+      "form_controls": 4,
+      "tables": 0,
+      "lines": 80,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/admin",
+      "source": "app/admin/page.tsx",
+      "area": "admin",
+      "form_controls": 2,
+      "tables": 1,
+      "lines": 374,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/admin/pedidos",
+      "source": "app/admin/pedidos/page.tsx",
+      "area": "admin",
+      "form_controls": 3,
+      "tables": 1,
+      "lines": 408,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/admin/precos",
+      "source": "app/admin/precos/page.tsx",
+      "area": "admin",
+      "form_controls": 0,
+      "tables": 0,
+      "lines": 2,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/admin/produtos",
+      "source": "app/admin/produtos/page.tsx",
+      "area": "admin",
+      "form_controls": 9,
+      "tables": 1,
+      "lines": 539,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/admin/relatorios",
+      "source": "app/admin/relatorios/page.tsx",
+      "area": "admin",
+      "form_controls": 2,
+      "tables": 1,
+      "lines": 101,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/admin/suporte",
+      "source": "app/admin/suporte/page.tsx",
+      "area": "admin",
+      "form_controls": 0,
+      "tables": 0,
+      "lines": 5,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/busca",
+      "source": "app/busca/page.tsx",
+      "area": "store",
+      "form_controls": 1,
+      "tables": 0,
+      "lines": 20,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/conta/dados",
+      "source": "app/conta/dados/page.tsx",
+      "area": "account",
+      "form_controls": 4,
+      "tables": 0,
+      "lines": 279,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/conta/enderecos",
+      "source": "app/conta/enderecos/page.tsx",
+      "area": "account",
+      "form_controls": 8,
+      "tables": 0,
+      "lines": 533,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/conta/favoritos",
+      "source": "app/conta/favoritos/page.tsx",
+      "area": "account",
+      "form_controls": 1,
+      "tables": 0,
+      "lines": 240,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/conta",
+      "source": "app/conta/page.tsx",
+      "area": "account",
+      "form_controls": 1,
+      "tables": 0,
+      "lines": 312,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/conta/pedidos",
+      "source": "app/conta/pedidos/page.tsx",
+      "area": "account",
+      "form_controls": 2,
+      "tables": 0,
+      "lines": 506,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/conta/seguranca",
+      "source": "app/conta/seguranca/page.tsx",
+      "area": "account",
+      "form_controls": 3,
+      "tables": 0,
+      "lines": 208,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/instalar",
+      "source": "app/instalar/page.tsx",
+      "area": "store",
+      "form_controls": 0,
+      "tables": 0,
+      "lines": 6,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/junte-se-a-nos",
+      "source": "app/junte-se-a-nos/page.tsx",
+      "area": "store",
+      "form_controls": 0,
+      "tables": 0,
+      "lines": 96,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/lista",
+      "source": "app/lista/page.tsx",
+      "area": "store",
+      "form_controls": 12,
+      "tables": 0,
+      "lines": 829,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/login",
+      "source": "app/login/page.tsx",
+      "area": "store",
+      "form_controls": 3,
+      "tables": 0,
+      "lines": 585,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/",
+      "source": "app/page.tsx",
+      "area": "store",
+      "form_controls": 0,
+      "tables": 0,
+      "lines": 6,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/produto/[code]",
+      "source": "app/produto/[code]/page.tsx",
+      "area": "store",
+      "form_controls": 0,
+      "tables": 0,
+      "lines": 128,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/sobre_cliente",
+      "source": "app/sobre_cliente/page.tsx",
+      "area": "store",
+      "form_controls": 0,
+      "tables": 0,
+      "lines": 440,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    },
+    {
+      "route": "/suporte",
+      "source": "app/suporte/page.tsx",
+      "area": "store",
+      "form_controls": 1,
+      "tables": 0,
+      "lines": 300,
+      "browser_full_validation": "to_be_completed_after_visual_references"
+    }
+  ],
+  "route_count": 26,
+  "app_chunks": [
+    {
+      "file": ".next/static/chunks/app/error-0800759028107b91.js",
+      "bytes": 1140,
+      "gzip_bytes": 650
+    },
+    {
+      "file": ".next/static/chunks/app/global-error-5cb0860b3b31e060.js",
+      "bytes": 1051,
+      "gzip_bytes": 623
+    },
+    {
+      "file": ".next/static/chunks/app/layout-91bad9dd8aa2d76b.js",
+      "bytes": 95291,
+      "gzip_bytes": 24914
+    },
+    {
+      "file": ".next/static/chunks/app/loading-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/not-found-7b2d8fdd17488b7a.js",
+      "bytes": 191,
+      "gzip_bytes": 167
+    },
+    {
+      "file": ".next/static/chunks/app/page-bf746bd24f56e3ae.js",
+      "bytes": 30005,
+      "gzip_bytes": 9491
+    },
+    {
+      "file": ".next/static/chunks/app/admin/layout-662aa42d1fdb6028.js",
+      "bytes": 33563,
+      "gzip_bytes": 10561
+    },
+    {
+      "file": ".next/static/chunks/app/admin/page-e4588f2a70ebd32a.js",
+      "bytes": 30003,
+      "gzip_bytes": 8398
+    },
+    {
+      "file": ".next/static/chunks/app/busca/layout-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/busca/page-a984a1aa433f1116.js",
+      "bytes": 11692,
+      "gzip_bytes": 4912
+    },
+    {
+      "file": ".next/static/chunks/app/conta/page-01eae2836a5960cc.js",
+      "bytes": 33866,
+      "gzip_bytes": 11211
+    },
+    {
+      "file": ".next/static/chunks/app/instalar/page-03ebb8cba006fc55.js",
+      "bytes": 5125,
+      "gzip_bytes": 2434
+    },
+    {
+      "file": ".next/static/chunks/app/junte-se-a-nos/layout-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/junte-se-a-nos/page-f4994267a546bf80.js",
+      "bytes": 11814,
+      "gzip_bytes": 4597
+    },
+    {
+      "file": ".next/static/chunks/app/lista/page-b419475b0064c28f.js",
+      "bytes": 53968,
+      "gzip_bytes": 15415
+    },
+    {
+      "file": ".next/static/chunks/app/login/page-1693f110123a08a8.js",
+      "bytes": 39062,
+      "gzip_bytes": 13121
+    },
+    {
+      "file": ".next/static/chunks/app/manifest.webmanifest/route-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/robots.txt/route-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/sitemap.xml/route-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/sobre_cliente/layout-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/sobre_cliente/page-85ac57b7ceb5e2a9.js",
+      "bytes": 33644,
+      "gzip_bytes": 11606
+    },
+    {
+      "file": ".next/static/chunks/app/suporte/layout-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/suporte/page-b5705c6f2b234e13.js",
+      "bytes": 22252,
+      "gzip_bytes": 7843
+    },
+    {
+      "file": ".next/static/chunks/app/_global-error/page-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/_not-found/page-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/produto/[code]/error-50c1891e9634a789.js",
+      "bytes": 5366,
+      "gzip_bytes": 2363
+    },
+    {
+      "file": ".next/static/chunks/app/produto/[code]/loading-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/produto/[code]/not-found-885fc5d5aeae4bda.js",
+      "bytes": 4731,
+      "gzip_bytes": 2122
+    },
+    {
+      "file": ".next/static/chunks/app/produto/[code]/page-08dbe6c7b11aba7c.js",
+      "bytes": 24764,
+      "gzip_bytes": 8328
+    },
+    {
+      "file": ".next/static/chunks/app/conta/dados/page-4241a292815c0f94.js",
+      "bytes": 12757,
+      "gzip_bytes": 4208
+    },
+    {
+      "file": ".next/static/chunks/app/conta/enderecos/page-f1595ac4abea5214.js",
+      "bytes": 26886,
+      "gzip_bytes": 7854
+    },
+    {
+      "file": ".next/static/chunks/app/conta/favoritos/page-122bd46e4a34751e.js",
+      "bytes": 25443,
+      "gzip_bytes": 9422
+    },
+    {
+      "file": ".next/static/chunks/app/conta/pedidos/page-1ba9e4d9115b7919.js",
+      "bytes": 30096,
+      "gzip_bytes": 9238
+    },
+    {
+      "file": ".next/static/chunks/app/conta/seguranca/page-5accd2bff3f15794.js",
+      "bytes": 36687,
+      "gzip_bytes": 11515
+    },
+    {
+      "file": ".next/static/chunks/app/api/checkout/route-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/api/webhook/route-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/api/webhook/orders/route-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/api/produtos/[code]/avaliacoes/route-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/api/pedidos/[id]/alterar/route-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/api/pedidos/[id]/pagamento/route-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/api/notificacoes/contato/route-393b00a72f2a0faa.js",
+      "bytes": 232,
+      "gzip_bytes": 186
+    },
+    {
+      "file": ".next/static/chunks/app/admin/categorias/page-6ca7b68c20225b8d.js",
+      "bytes": 11494,
+      "gzip_bytes": 4371
+    },
+    {
+      "file": ".next/static/chunks/app/admin/clientes/page-c5671bb080c37cac.js",
+      "bytes": 25422,
+      "gzip_bytes": 8446
+    },
+    {
+      "file": ".next/static/chunks/app/admin/interessados/page-8b8ff5bfe65b272c.js",
+      "bytes": 12113,
+      "gzip_bytes": 4858
+    },
+    {
+      "file": ".next/static/chunks/app/admin/lembretes/page-2e7d1fdcd476e68c.js",
+      "bytes": 10525,
+      "gzip_bytes": 4112
+    },
+    {
+      "file": ".next/static/chunks/app/admin/pedidos/page-30761028906ba6b5.js",
+      "bytes": 46200,
+      "gzip_bytes": 12988
+    },
+    {
+      "file": ".next/static/chunks/app/admin/precos/page-5031d1d9ca7a2c7a.js",
+      "bytes": 15365,
+      "gzip_bytes": 5845
+    },
+    {
+      "file": ".next/static/chunks/app/admin/produtos/page-f2194589cc29695a.js",
+      "bytes": 41588,
+      "gzip_bytes": 12463
+    },
+    {
+      "file": ".next/static/chunks/app/admin/relatorios/page-2c96f95ae7033995.js",
+      "bytes": 18555,
+      "gzip_bytes": 6631
+    },
+    {
+      "file": ".next/static/chunks/app/admin/suporte/page-d5f7ef1586ed95f8.js",
+      "bytes": 201,
+      "gzip_bytes": 174
+    },
+    {
+      "file": ".next/static/chunks/app/admin/clientes/[id]/precos/page-f25d9d96e96a767d.js",
+      "bytes": 12643,
+      "gzip_bytes": 4961
+    }
+  ]
+}

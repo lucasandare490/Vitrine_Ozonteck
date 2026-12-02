@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { type A11yPreferences, serializeA11yPreferences, useAccessibilityStore } from '@/store/useAccessibilityStore';
 import { supabase } from '@/lib/supabase';
+import { startAccessibilitySync } from '@/lib/accessibility-sync';
 import toast from 'react-hot-toast';
 import { 
   X, ChevronRight, ArrowLeft, Eye, Type, Keyboard, 
@@ -132,80 +133,32 @@ export default function AccessibilityWidget() {
   // =========================================================================
   // 🟢 INTEGRAÇÃO COM SUPABASE E CONTROLE ESTRITO DE SESSÃO
   // =========================================================================
-  useEffect(() => {
-    let isSubscribed = true;
-
-    // 1. Validação inicial ao carregar a página
-    const loadSettings = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      
-      if (session?.user) {
-        const { data, error } = await supabase
-          .from('profiles')
-          .select('accessibility_settings')
-          .eq('id', session.user.id)
-          .single();
-
-        if (!error && data?.accessibility_settings && Object.keys(data.accessibility_settings).length > 0 && isSubscribed) {
-          hydrateSettings(data.accessibility_settings);
-        }
-      } else {
-        // Se NÃO estiver logado ao abrir/recarregar a página: Zera tudo!
-        resetAll();
-        if (typeof window !== 'undefined') {
-          localStorage.removeItem('ozk-a11y-preferences');
-        }
-      }
-    };
-
-    loadSettings();
-
-    // 2. Ouvinte global de login e logout
-    const { data: { subscription: authListener } } = supabase.auth.onAuthStateChange(async (event, session) => {
-      if (event === 'SIGNED_OUT' || !session?.user) {
-        // Ao clicar em sair da conta: Reseta tudo na hora e apaga qualquer cache
-          resetAll();
-        if (typeof window !== 'undefined') {
-          localStorage.removeItem('ozk-a11y-preferences');
-        }
-      } else if (event === 'SIGNED_IN' && session?.user) {
-        const { data, error } = await supabase
-          .from('profiles')
-          .select('accessibility_settings')
-          .eq('id', session.user.id)
-          .single();
-
-        if (!error && data?.accessibility_settings && Object.keys(data.accessibility_settings).length > 0 && isSubscribed) {
-          hydrateSettings(data.accessibility_settings);
-        }
-      }
-    });
-
-    // 3. Salvar alterações no banco apenas se estiver autenticado
-    let timeoutId: ReturnType<typeof setTimeout>;
-    const unsubscribeStore = useAccessibilityStore.subscribe((state) => {
-      clearTimeout(timeoutId);
-      
-      timeoutId = setTimeout(async () => {
-        const { data: { session } } = await supabase.auth.getSession();
-        
-        if (session?.user) {
-          const { error } = await supabase
-            .from('profiles')
-            .update({ accessibility_settings: serializeA11yPreferences(state) })
-            .eq('id', session.user.id);
-          if (error) console.error('Falha ao salvar preferências de acessibilidade:', error.message);
-        }
-      }, 1000); 
-    });
-
-    return () => {
-      isSubscribed = false;
-      authListener.unsubscribe();
-      unsubscribeStore();
-      clearTimeout(timeoutId);
-    };
-  }, [hydrateSettings, resetAll]);
+  useEffect(() => startAccessibilitySync({
+    getIdentity: async () => {
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error) throw error;
+      return session?.user.id ?? null;
+    },
+    subscribeIdentity: listener => {
+      const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => listener(session?.user.id ?? null));
+      return () => subscription.unsubscribe();
+    },
+    getState: useAccessibilityStore.getState,
+    subscribeState: listener => useAccessibilityStore.subscribe(listener),
+    reset: resetAll,
+    hydrate: hydrateSettings,
+    read: async identity => {
+      const { data, error } = await supabase.from('profiles').select('accessibility_settings').eq('id', identity).single();
+      if (error) throw error;
+      return data?.accessibility_settings ?? null;
+    },
+    write: async (identity, state) => {
+      const { error } = await supabase.from('profiles').update({ accessibility_settings: serializeA11yPreferences(state) }).eq('id', identity);
+      if (error) throw error;
+    },
+    onGuest: () => { try { localStorage.removeItem('ozk-a11y-preferences'); } catch { /* Storage is optional. */ } },
+    onError: () => toast.error('Não foi possível sincronizar os ajustes de acessibilidade. Recarregue para tentar novamente.'),
+  }), [hydrateSettings, resetAll]);
   // =========================================================================
 
   useEffect(() => { 
