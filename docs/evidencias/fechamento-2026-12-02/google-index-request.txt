@@ -1,0 +1,53 @@
+ão
+  - button [expanded]:
+    - generic: check_circle
+    - generic: Indexação das páginas
+    - generic: A página está indexada
+    - generic: 
+  - generic: Detecção
+  - generic: Sitemaps
+  - generic: Nenhum sitemap de referência foi detectado
+  - generic: Página de referência
+  - generic: Nenhuma página foi detectada
+  - generic: O URL pode ser conhecido por outras origens não informadas no momento
+  - generic: Rastreamento
+  - generic: Último rastreamento
+  - generic: 30 de out. de 2026, 07:06:28
+  - generic: Rastreada como
+  - generic: Googlebot Smartphone
+  - generic: O rastreamento é permitido?
+  - generic: Sim
+  - generic: Busca de página
+  - generic: Com êxito.
+  - generic: A indexação é permitida?
+  - generic: Sim
+  - generic: Indexação
+  - generic: URL canônico declarado pelo usuário
+  - generic: Nenhum
+  - generic: URL canônico selecionado pelo Google
+  - button:
+    - generic: 
+  - generic: URL inspecionado
+  - link:
+    - /url: https://support.google.com/webmasters/answer/7440203#submitted_and_indexed
+    - generic: Saiba mais
+  - link:
+    - /url: ./search-console/index/drilldown?resource_id=https%3A%2F%2Fozonteck-recife.netlify.app%2F&item_key=CAMYASAB
+    - generic: abrir relatório
+  - generic: Melhorias e experiência
+  - link:
+    - /url: ./search-console/inspect/https?resource_id=https%3A%2F%2Fozonteck-recife.netlify.app%2F&id=2hx9A5ZsmLiPY5D9XRffAg
+    - generic: check_circle
+    - generic: HTTPS
+    - generic: A página é exibida por HTTPS
+    - generic: 
+- alertdialog "A cota foi excedida":
+  - heading "A cota foi excedida" [level=2]:
+    - generic: error_outline
+    - generic: A cota foi excedida
+  - generic: Não foi possível processar a solicitação porque sua cota diária foi excedida. Tente novamente amanhã.
+  - button "Dispensar" [active]:
+    - generic: Dispensar
+- iframe [name="a-n2e955o8ls1d"]:
+  - text: protegido por
+  - strong: reCAPTCHA

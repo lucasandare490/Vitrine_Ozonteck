@@ -1,6 +1,6 @@
 # Fechamento consolidado — 2 de dezembro de 2026
 
-Esta rodada prepara uma única publicação com o redesign mobile, correções do vídeo, otimizações e dados antifraude dos commits locais anteriores. O resultado da publicação e das verificações públicas será acrescentado depois da confirmação na hospedagem.
+Publicado `main@5ceaa54` em https://ozonteck-recife.netlify.app/, reunindo o redesign mobile, correções do vídeo, otimizações, dados antifraude e a revisão final dos favoritos. A Netlify confirmou a publicação do lote: https://app.netlify.com/projects/ozonteck-recife/deploys/6b0ff5f89108662216fc09cd . As verificações e os limites efetivamente observados estão abaixo; a configuração de notificações de teste do Mercado Pago ainda requer a validação específica da conta.
 
 ## Complementos implementados
 
@@ -50,3 +50,25 @@ Seis testes com respostas atrasadas passaram (sessão inicial antiga, leitura de
 No navegador de 390 px, o favorito de visitante abriu Acesso Rápido e fechou corretamente, sem erros de console observados ou envio de credenciais. Após a mudança de viewport, uma primeira interação atingiu a página de produto durante a acomodação do layout; a interação refeita com geometria estabilizada abriu o diálogo esperado. Não foi contada a primeira tentativa como prova de sucesso. A configuração temporária foi restaurada.
 
 Evidências complementares em `../tmp/performance-2026-12-02/final-prepublish-components.log`, `final-prepublish-build.log`, `final-pwa.json`, `final-dependency-audit.json` e `final-public-bundle-scan.json`.
+
+## Conferência posterior à publicação
+
+- Netlify confirmou `Published deploy` para `5ceaa5481053911f02ecb7634d92184a58f07dc0`. A atividade também revelou uma publicação anterior de `49a1a4e`; o envio executado nesta continuação foi o fechamento `5ceaa54`, sem disparar compilação duplicada pelo botão do painel.
+- Os receptores públicos de produção e teste passaram nas sondas assinadas, sem consulta de pedido, aprovação artificial, estoque ou e-mails. Evidências: `payment-webhook-config-2026-12-02.json` e `payment-test-webhook-published-2026-12-02.json`. Uma sonda própria não comprova entrega enviada pelo Mercado Pago.
+- Navegador público: busca por Haydek, diálogo de favorito de visitante, ficha de produto, painel de acessibilidade, Escape e devolução de foco passaram. Catálogo e produto em 390 px sem transbordamento. Nenhum erro de console observado nessas interações.
+- Sessão administrativa existente: dashboard, suporte com registros carregados, busca de Visaris no catálogo e tabela de benefício conferidos. Larguras úteis de 375 px nos três primeiros e 305 px na tabela em viewport de 320 px, iguais à largura do conteúdo. Na ficha autenticada, essa conta exibiu o preço comum; não foi ativado benefício para fabricar uma prova. O painel de acessibilidade do desktop manteve fundo transparente (`rgba(0, 0, 0, 0)`). Nenhuma operação comercial foi gravada nesta conferência.
+- Sete testes SEO, incluindo o HTTP público e os arquivos da marca, passaram. A primeira chamada do teste HTTP comparou ao endereço padrão localhost por falta de variável do próprio roteiro; a execução com a origem de produção explicitamente configurada passou, sem alterar o site ou enfraquecer a comparação.
+- Dez verificações HTTP públicas passaram: manifesto, política de atualização do worker, offline sem indexação, quatro ícones, exclusões privadas no robots, sitemap somente público (119 URLs) e presença da correção final dos favoritos nos arquivos entregues.
+- A hospedagem serve `sw.js` com `public,max-age=0,must-revalidate`, sem `Service-Worker-Allowed`. Isso difere do servidor Next local. O script está na raiz, não necessita ampliar seu escopo e o cliente registra `updateViaCache:'none'`; o noindex da tela offline está no HTML. A primeira sonda reaproveitou expectativas de cabeçalho estritamente locais e falhou; os critérios públicos foram conferidos conforme a semântica real, sem trocar o cache de preços/conta. Referências: [escopo e atualização do worker](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register), [cabeçalhos estáticos da hospedagem](https://docs.netlify.com/manage/routing/headers/).
+- Google: foi solicitada nova leitura uma vez após a publicação; o Search Console recusou por cota diária excedida. Não foi repetida. O site informa Ozonteck Recife; a exibição e a próxima leitura continuam dependendo do Google.
+- Lighthouse público: duas execuções da home registraram 74/77, porém ambas avisaram que o carregamento excedeu o limite e os relatórios podem estar incompletos. A tentativa de produto falhou ao registrar o trace (`NO_NAVSTART`). Todos os resultados foram preservados, sem apresentar essas notas como medição final válida nem desabilitar o antivírus. As medições locais anteriores e os ganhos de transferência continuam documentados separadamente; meta de LCP não comprovada.
+
+Evidências persistidas em `evidencias/fechamento-2026-12-02/`: `prepublicacao.json`, `public-browser.json`, `public-admin.json`, `public-http.json`, `published-performance.json`, `google-index-request.txt` e `mercadopago-validation-gate.txt`.
+
+## O que realmente permanece
+
+1. Mercado Pago: salvar o URL de teste `/api/webhook/orders/test`, receber um evento enviado pelo provedor e medir novamente. O URL já está publicado e sua proteção passou. A janela indicada pelo usuário foi conferida também por controle nativo: a tela de qualidade abre, mas clicar Configuração de webhooks nessa mesma aba exige `Valide que esta é a sua conta`. Não foi solicitado SMS, trocado segredo ou contornada a validação.
+2. Débito: elegibilidade recusada pelo provedor; data de cadastro adicional: propriedade recusada pela API. Não há correção legítima comprovada que permita declarar esses itens concluídos ou prometer 100/100.
+3. Google: processamento externo da nova leitura/nome. Cota recusada nesta data, sem repetição.
+4. Testes físicos de Safari/iPhone, Chrome/Android e PWA instalado; rótulos completos ainda ilegíveis e pesquisa futura com clientes. Não impedem reconhecer o redesign implementado e suas verificações digitais concluídas.
+5. Medição pública de desempenho completa: as tentativas deste computador ficaram incompletas. Não equivale a um recurso comercial ausente nem a uma meta de velocidade atingida.

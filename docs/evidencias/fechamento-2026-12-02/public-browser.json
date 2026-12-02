@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "screen": "published-catalog",
+      "scroll": 375,
+      "title": "Ozonteck Recife | Produtos e atendimento com Rogério André",
+      "viewport": 390,
+      "width": 375
+    },
+    {
+      "screen": "published-favorite-guest",
+      "dialog": true
+    },
+    {
+      "screen": "published-product",
+      "scroll": 375,
+      "title": "Haydek | Ozonteck Recife",
+      "width": 375
+    },
+    {
+      "screen": "published-a11y",
+      "closed": true,
+      "focus": "Abrir recursos de acessibilidade"
+    }
+  ],
+  "errors": [],
+  "physicalDevice": false
+}

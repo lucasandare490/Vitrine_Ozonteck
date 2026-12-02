@@ -1,6 +1,6 @@
 # Mercado Pago — configuração e validação em 2 de dezembro de 2026
 
-O lote permanece local, sem publicação na Netlify. O crédito fictício passou também pelo SDK do navegador e pelo identificador antifraude real do teste. O boleto teve aprovação simulada no painel oficial, confirmada por consulta independente. Débito não foi aprovado: a API retornou `payment_method_not_allowed_for_collector`.
+Atualização: lote publicado em `main@5ceaa54`, com sondas assinadas aprovadas nos receptores públicos de produção e de teste. A configuração do destino de teste no painel continua exigindo validação da conta, inclusive na janela Chrome indicada pelo usuário. A nota oficial observada permanece 93/100; entrega enviada pelo provedor ainda não foi comprovada. O crédito fictício passou também pelo SDK do navegador e pelo identificador antifraude real do teste. O boleto teve aprovação simulada no painel oficial, confirmada por consulta independente. Débito não foi aprovado: a API retornou `payment_method_not_allowed_for_collector`.
 
 ## Painel e ambiente de produção
 
@@ -47,7 +47,7 @@ Restaram um requisito (notificações do ambiente de teste) e uma recomendação
 ## Limites que permanecem
 
 - O Mercado Pago ainda recusa o débito para o coletor de teste; não existe confirmação de habilitação em produção. Diagnóstico: `payment-debit-recheck-2026-12-02.json` e `payment-debit-capability-2026-12-02.json`.
-- A nota oficial final nesta rodada é 93/100. A medição de notificação de teste depende de um destino HTTPS de homologação isolado, ainda não configurado; a rota pública existente é exclusivamente de produção. SDK/dispositivo passaram no teste isolado, mas a execução completa no checkout publicado depende da publicação consolidada.
+- A nota oficial observada nesta rodada é 93/100. O destino HTTPS isolado `https://ozonteck-recife.netlify.app/api/webhook/orders/test` foi publicado e passou nos testes assinados. Falta salvá-lo no painel, receber evento enviado pelo Mercado Pago e reavaliar a nota; a página de configuração exige validação adicional da conta. Produção permanece em `/api/webhook/orders`; não foi apontado um evento fictício ao banco real.
 - Não houve pagamento real, teste físico em iPhone/Android ou homologação comercial pelo provedor.
 
 Referências: [melhorar aprovação](https://www.mercadopago.com.br/developers/en/docs/checkout-api-orders/payment-management/improve-payment-approval/recommendations), [migração e dados de Orders](https://www.mercadopago.com.br/developers/pt/docs/checkout-api-orders/resources/migrate-payments-to-orders), [3DS](https://www.mercadopago.com.br/developers/en/docs/checkout-api-orders/payment-management/integrate-3ds).

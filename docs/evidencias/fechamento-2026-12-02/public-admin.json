@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "headings": [
+        " Visão Geral"
+      ],
+      "page": "/admin",
+      "scroll": 375,
+      "width": 375
+    },
+    {
+      "page": "/admin/suporte",
+      "scroll": 375,
+      "width": 375
+    },
+    {
+      "page": "/admin/produtos",
+      "scroll": 375,
+      "visaris": true,
+      "width": 375
+    },
+    {
+      "page": "/admin/precos",
+      "scroll": 305,
+      "viewport": 320,
+      "width": 305
+    },
+    {
+      "screen": "published-authenticated-product",
+      "title": "Haydek | Ozonteck Recife",
+      "price": "SUA ESCOLHA, COM CUIDADO\n\nPreço do produto\n\nR$ 159,90\n\nPix, boleto e cartões. Confira as opções e as parcelas ao pagar.\n\nDisponível para solicitar\n\nQuantidade\n\nSubtotal\nR$ 159,90\n\nAdicionar ao carrinho\nRevisar carrinho\n\nPagamento processado pelo Mercado Pago. Os dados completos do cartão não ficam armazenados na loja.\n\nFalar com o consultor\n\nHaydek é um creme ozonizado para os pés, com textura leve e rápida absorção. O cuidado combina hidratação, maciez e controle do mau odor, ajudando a reduzir o aspecto ressecado e áspero da pele.Ler mais"
+    }
+  ],
+  "desktopBackdrop": "rgba(0, 0, 0, 0)",
+  "noCommercialWrites": true,
+  "errors": []
+}

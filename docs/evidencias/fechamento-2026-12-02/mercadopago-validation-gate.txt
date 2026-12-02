@@ -1,0 +1,1 @@
+A aba indicada pelo usuario, na janela Chrome ozonteckrecife, exibia Qualidade da integracao 93/100. Ao clicar Configuracao de webhooks nessa mesma aba, o Mercado Pago abriu Valide que esta e a sua conta, com SMS/WhatsApp/ligacao ao telefone terminado em 2684. Nenhum codigo solicitado e nenhuma alteracao de configuracao realizada nesta tentativa.

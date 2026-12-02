@@ -1,0 +1,71 @@
+{
+  "runs": [
+    {
+      "file": "published-final-home",
+      "date": "2026-12-02T10:44:36.747Z",
+      "usableAsCompletedMeasurement": false,
+      "scores": {
+        "performance": 74,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 4077.9770000000003,
+        "first-contentful-paint": 3611.9770000000003,
+        "total-blocking-time": 202.52149999999938,
+        "cumulative-layout-shift": 0.06561360874848117
+      },
+      "warnings": [
+        "The page loaded too slowly to finish within the time limit. Results may be incomplete."
+      ],
+      "error": null
+    },
+    {
+      "file": "published-final-home-complete",
+      "date": "2026-12-02T14:51:43.617Z",
+      "usableAsCompletedMeasurement": false,
+      "scores": {
+        "performance": 77,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 3714.5539999999996,
+        "first-contentful-paint": 3702.554,
+        "total-blocking-time": 182,
+        "cumulative-layout-shift": 0.06561360874848117
+      },
+      "warnings": [
+        "The page loaded too slowly to finish within the time limit. Results may be incomplete."
+      ],
+      "error": null
+    },
+    {
+      "file": "published-final-product",
+      "date": "2026-12-02T14:53:08.482Z",
+      "usableAsCompletedMeasurement": false,
+      "scores": {
+        "performance": null,
+        "accessibility": 100,
+        "best-practices": null,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": null,
+        "first-contentful-paint": null,
+        "total-blocking-time": null,
+        "cumulative-layout-shift": null
+      },
+      "warnings": [
+        "The page loaded too slowly to finish within the time limit. Results may be incomplete."
+      ],
+      "error": {
+        "code": "NO_NAVSTART",
+        "message": "Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)"
+      }
+    }
+  ],
+  "limits": "Lighthouse mobile laboratory; local antivirus active. Incomplete reports and trace errors retained; not valid final performance scores, field INP or physical-device proof."
+}

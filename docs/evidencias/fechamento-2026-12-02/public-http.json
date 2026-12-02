@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-02T14:53:43.941Z",
+  "passed": true,
+  "checks": [
+    "manifest-name-and-standalone",
+    "root-worker-revalidation-policy",
+    "offline-noindex",
+    "/app-icons/icon-192.png",
+    "/app-icons/icon-512.png",
+    "/app-icons/maskable-512.png",
+    "/app-icons/apple-180.png",
+    "private-route-crawl-exclusions",
+    "sitemap-public-only",
+    "published-final-favorite-guard"
+  ],
+  "sitemapUrlCount": 119,
+  "worker": {
+    "cacheControl": "public,max-age=0,must-revalidate",
+    "serviceWorkerAllowed": null,
+    "defaultRootScope": true,
+    "clientUsesUpdateViaCacheNone": true
+  },
+  "boundary": "Public HTTP and source verification only; no browser installation, payment or email delivery. Public static headers differ from local Next headers; root worker scope is valid without an expanded-scope header and offline noindex is in HTML."
+}
