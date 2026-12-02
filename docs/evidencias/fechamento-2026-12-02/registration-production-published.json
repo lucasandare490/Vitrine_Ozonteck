@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-02T20:17:50.5588452Z",
+  "commit": "b596514e4f0bc4fd1df05a812c8e3c2fa649643c",
+  "deployUrl": "https://app.netlify.com/projects/ozonteck-recife/deploys/6b103fb593f7014c8a2d3a8e",
+  "deployStateObserved": "Your deploy completed successfully; Published deploy",
+  "homeHttp": 200,
+  "loginHttp": 200,
+  "providerQualityEvidence": "mercadopago-quality-100.json",
+  "productionWebhook": {
+    "checkedAt": "2026-12-02T20:17:28.168Z",
+    "environment": "published",
+    "idCase": "uppercase",
+    "scope": "Fictitious event rejected before provider lookup or order writes; does not prove a provider webhook delivery.",
+    "invalidSignature": {
+      "status": 401,
+      "error": "Assinatura invalida.",
+      "expectedResponse": true
+    },
+    "canonicalSignature": {
+      "status": 400,
+      "error": "Evento invalido.",
+      "expectedResponse": true
+    },
+    "passed": true
+  },
+  "tests": {
+    "conditionalSkipped": 1,
+    "isolatedCheckoutIntegration": "passed: authenticated date overrides forged JSON; card approval/decline, reconciliation, stock, partial/full refund and local MIME mail",
+    "targetedLint": "passed",
+    "logicFailed": 0,
+    "productionBuildAndTypes": "passed",
+    "logicPassed": 230
+  },
+  "boundary": "No real charge or extra real email. Technical quality 100 does not establish debit eligibility or physical-device validation."
+}

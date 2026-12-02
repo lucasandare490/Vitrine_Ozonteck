@@ -1,5 +1,7 @@
 # Mercado Pago — configuração e validação em 2 de dezembro de 2026
 
+A correção final foi publicada em produção como `b596514`, no deploy [6b103fb593f7014c8a2d3a8e](https://app.netlify.com/projects/ozonteck-recife/deploys/6b103fb593f7014c8a2d3a8e), confirmado como concluído pela Netlify às 12:57:42 locais. A avaliação **100/100** corresponde ao teste fictício documentado; a correção usa a mesma conversão de dados no checkout publicado, com a data real obtida da autenticação no servidor.
+
 Atualização: após os lotes publicados `5ceaa54` e `6b10373bdb7f0bf8d0bdaafb`, a entrega automática HTTP 200 levou a avaliação a 98. A estrutura correta da data de cadastro foi identificada no exemplo oficial e validada em novo crédito fictício: **100/100, Ideal, todos os 14 requisitos e as 7 recomendações atendidos**. A proteção de produção foi preservada. O boleto teve aprovação simulada no painel oficial, confirmada por consulta independente. Débito não foi aprovado: a API retornou `payment_method_not_allowed_for_collector`.
 
 ## Painel e ambiente de produção

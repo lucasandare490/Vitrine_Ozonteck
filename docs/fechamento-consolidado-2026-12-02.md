@@ -1,5 +1,7 @@
 # Fechamento consolidado — 2 de dezembro de 2026
 
+Atualização final publicada: **`b596514e4f0bc4fd1df05a812c8e3c2fa649643c`**, com a data de cadastro corrigida e a avaliação oficial **100/100**. A Netlify confirmou a publicação concluída em [6b103fb593f7014c8a2d3a8e](https://app.netlify.com/projects/ozonteck-recife/deploys/6b103fb593f7014c8a2d3a8e), às 12:57:42 locais. Home e login públicos retornaram HTTP 200 depois da publicação. Os lotes anteriores abaixo formam o histórico da entrega consolidada.
+
 Publicado `main@5ceaa54` em https://ozonteck-recife.netlify.app/, reunindo o redesign mobile, correções do vídeo, otimizações, dados antifraude e a revisão final dos favoritos. A atualização posterior da assinatura privada de teste foi aplicada na publicação https://app.netlify.com/projects/ozonteck-recife/deploys/6b10373bdb7f0bf8d0bdaafb . A notificação automática de um crédito fictício do Mercado Pago recebeu HTTP 200 no receptor isolado; a proteção de produção foi reconferida e passou. As verificações e os limites efetivamente observados estão abaixo.
 
 ## Complementos implementados
