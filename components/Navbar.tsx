@@ -205,13 +205,13 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
   if (pathname === '/login') return (
     <header className="hidden md:block bg-teal-950 text-white border-b border-teal-800">
       <nav aria-label="Acesso à loja" className="mx-auto flex max-w-[1600px] min-h-20 items-center justify-between gap-6 px-6 py-3">
-        <Link href="/" aria-label="Ozonteck Recife, início" className="flex items-center gap-2 font-black text-xl tracking-tight">
+        <Link prefetch={false} href="/" aria-label="Ozonteck Recife, início" className="flex items-center gap-2 font-black text-xl tracking-tight">
           <Image src="/brand-icon.svg" width={28} height={28} alt="" />
           <span>OZONTECK<span className="text-teal-400">.</span><span className="ml-3 text-xs tracking-widest text-teal-300">RECIFE</span></span>
         </Link>
         <div className="flex items-center gap-6 text-sm font-bold text-teal-100">
-          <Link href="/#catalogo" className="inline-flex min-h-11 items-center hover:text-white">Voltar à loja</Link>
-          <Link href="/suporte" className="inline-flex min-h-11 items-center gap-2 hover:text-white"><HelpCircle size={18} /> Precisa de ajuda?</Link>
+          <Link prefetch={false} href="/#catalogo" className="inline-flex min-h-11 items-center hover:text-white">Voltar à loja</Link>
+          <Link prefetch={false} href="/suporte" className="inline-flex min-h-11 items-center gap-2 hover:text-white"><HelpCircle size={18} /> Precisa de ajuda?</Link>
         </div>
       </nav>
     </header>
@@ -261,15 +261,15 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
           
           <div className="flex min-w-0 items-center justify-end gap-3">
             
-            <Link href="/sobre_cliente" className="text-[10px] sm:text-xs lg:text-[12px] font-bold text-teal-100 hover:text-white transition-colors hidden min-[1600px]:flex items-center gap-1.5 border-r border-teal-800 pr-4 lg:pr-6">
+            <Link prefetch={false} href="/sobre_cliente" className="text-[10px] sm:text-xs lg:text-[12px] font-bold text-teal-100 hover:text-white transition-colors hidden min-[1600px]:flex items-center gap-1.5 border-r border-teal-800 pr-4 lg:pr-6">
               <Info size={14} /> Nossa História
             </Link>
 
-            <Link href="/suporte" className="text-[10px] sm:text-xs lg:text-[12px] font-bold text-teal-100 hover:text-white transition-colors hidden min-[1600px]:flex items-center gap-1.5 border-r border-teal-800 pr-4 lg:pr-6">
+            <Link prefetch={false} href="/suporte" className="text-[10px] sm:text-xs lg:text-[12px] font-bold text-teal-100 hover:text-white transition-colors hidden min-[1600px]:flex items-center gap-1.5 border-r border-teal-800 pr-4 lg:pr-6">
               <HelpCircle size={14} /> Central de Ajuda
             </Link>
 
-            <Link href="/junte-se-a-nos" className="hidden min-[1600px]:flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-teal-400/60 bg-transparent px-3 text-xs font-bold text-teal-100 whitespace-nowrap transition-colors hover:border-teal-300 hover:bg-teal-400/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-200"><Users size={14} className="shrink-0 text-teal-300" aria-hidden="true" /> Junte-se a nós</Link>
+            <Link prefetch={false} href="/junte-se-a-nos" className="hidden min-[1600px]:flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-teal-400/60 bg-transparent px-3 text-xs font-bold text-teal-100 whitespace-nowrap transition-colors hover:border-teal-300 hover:bg-teal-400/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-200"><Users size={14} className="shrink-0 text-teal-300" aria-hidden="true" /> Junte-se a nós</Link>
 
             <div className="text-xs font-bold text-teal-100 hidden min-[2200px]:flex items-center gap-1.5 border-r border-teal-800 pr-4">
               <CheckCircle2 className="text-teal-400 w-3.5 h-3.5 lg:w-4 lg:h-4"/>
@@ -289,7 +289,7 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
               {user ? (
                 <>
                   <div className="relative hidden sm:block" onMouseEnter={() => { setFavsOpen(true); setProfileOpen(false); }} onMouseLeave={() => setFavsOpen(false)}>
-                    <Link href="/conta/favoritos" className="flex items-center gap-1.5 p-2 rounded-lg text-teal-100 hover:text-white hover:bg-teal-800/50 transition-colors">
+                    <Link prefetch={false} href="/conta/favoritos" className="flex items-center gap-1.5 p-2 rounded-lg text-teal-100 hover:text-white hover:bg-teal-800/50 transition-colors">
                       <Heart size={20} strokeWidth={2} />
                       <span className="hidden lg:inline text-sm font-bold">Favoritos</span>
                       {totalFavs > 0 && (
@@ -323,7 +323,7 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
                                   </button>
                                 </div>
                               ))}
-                              <Link href="/conta/favoritos" onClick={() => setFavsOpen(false)} className="py-3 text-center text-xs font-bold text-teal-600 hover:bg-teal-50 transition-colors">
+                              <Link prefetch={false} href="/conta/favoritos" onClick={() => setFavsOpen(false)} className="py-3 text-center text-xs font-bold text-teal-600 hover:bg-teal-50 transition-colors">
                                 Ver todos os {totalFavs} favoritos
                               </Link>
                             </div>
@@ -359,21 +359,21 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
                           <div className="p-2 flex flex-col gap-1">
                             
                             {userRole === 'admin' && (
-                              <Link href="/admin" onClick={() => setProfileOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 transition-colors text-sm font-bold border border-teal-200 mb-1">
+                              <Link prefetch={false} href="/admin" onClick={() => setProfileOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 transition-colors text-sm font-bold border border-teal-200 mb-1">
                                 <ShieldCheck size={16} className="text-teal-600" /> Painel Admin
                               </Link>
                             )}
 
-                            <Link href="/conta" onClick={() => setProfileOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 transition-colors text-sm font-medium">
+                            <Link prefetch={false} href="/conta" onClick={() => setProfileOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 transition-colors text-sm font-medium">
                               <Settings size={16} className="text-slate-400" /> Painel de Controle
                             </Link>
-                            <Link href="/conta/pedidos" onClick={() => setProfileOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 transition-colors text-sm font-medium">
+                            <Link prefetch={false} href="/conta/pedidos" onClick={() => setProfileOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 transition-colors text-sm font-medium">
                               <Package size={16} className="text-slate-400" /> Meus Pedidos
                             </Link>
-                            <Link href="/conta/enderecos" onClick={() => setProfileOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 transition-colors text-sm font-medium">
+                            <Link prefetch={false} href="/conta/enderecos" onClick={() => setProfileOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 transition-colors text-sm font-medium">
                               <MapPin size={16} className="text-slate-400" /> Endereços
                             </Link>
-                            <Link href="/conta/dados" onClick={() => setProfileOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 transition-colors text-sm font-medium">
+                            <Link prefetch={false} href="/conta/dados" onClick={() => setProfileOpen(false)} className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 transition-colors text-sm font-medium">
                               <User size={16} className="text-slate-400" /> Dados Pessoais
                             </Link>
                           </div>
@@ -397,7 +397,7 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
                 </button>
               )}
 
-              <Link href="/lista" aria-label="Ver minha lista" className="relative min-h-11 min-w-11 p-2 ml-1 sm:ml-2 text-teal-100 hover:text-white transition-colors group flex items-center gap-2">
+              <Link prefetch={false} href="/lista" aria-label="Ver minha lista" className="relative min-h-11 min-w-11 p-2 ml-1 sm:ml-2 text-teal-100 hover:text-white transition-colors group flex items-center gap-2">
                 <ShoppingCart size={24} strokeWidth={2.5} className="group-hover:scale-110 transition-transform" />
                 {isMounted && cartItemsCount > 0 && (
                   <span className="absolute top-0 right-0 sm:-top-1 sm:-right-1 flex items-center justify-center w-5 h-5 bg-teal-400 text-teal-950 text-[10px] font-bold rounded-full border-2 border-teal-900 shadow-sm animate-in zoom-in">
@@ -439,7 +439,7 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
             </div>
 
             <div className="flex-1 overflow-y-auto py-2">
-              <Link 
+              <Link prefetch={false}
                 href="/sobre_cliente" 
                 onClick={() => setIsMobileMenuOpen(false)} 
                 className="px-6 py-4 flex items-center gap-4 text-slate-700 font-bold hover:bg-teal-50 hover:text-teal-700 transition-colors border-b border-slate-50"
@@ -450,7 +450,7 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
                 Nossa História
               </Link>
               
-              <Link 
+              <Link prefetch={false}
                 href="/suporte" 
                 onClick={() => setIsMobileMenuOpen(false)} 
                 className="px-6 py-4 flex items-center gap-4 text-slate-700 font-bold hover:bg-teal-50 hover:text-teal-700 transition-colors border-b border-slate-50"
@@ -461,7 +461,7 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
                 Central de Ajuda
               </Link>
               
-              <Link href="/junte-se-a-nos" onClick={() => setIsMobileMenuOpen(false)} className="mx-4 my-3 px-3 py-3 min-h-11 flex items-center gap-4 rounded-lg bg-teal-800 text-white font-bold hover:bg-teal-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">
+              <Link prefetch={false} href="/junte-se-a-nos" onClick={() => setIsMobileMenuOpen(false)} className="mx-4 my-3 px-3 py-3 min-h-11 flex items-center gap-4 rounded-lg bg-teal-800 text-white font-bold hover:bg-teal-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">
                 <div className="w-8 h-8 shrink-0 flex items-center justify-center"><Users size={18} aria-hidden="true" /></div> Junte-se a nós
               </Link>
               <div className="px-6 py-4 flex items-center gap-4 text-slate-700 font-bold border-b border-slate-50">
@@ -472,7 +472,7 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
               </div>
 
               {user && (
-                <Link 
+                <Link prefetch={false}
                   href="/conta/favoritos" 
                   onClick={() => setIsMobileMenuOpen(false)} 
                   className="px-6 py-4 flex items-center gap-4 text-slate-700 font-bold hover:bg-teal-50 hover:text-teal-700 transition-colors sm:hidden"
@@ -494,7 +494,7 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
                   <LogIn size={18} /> Entrar na conta
                 </button>
               ) : (
-                <Link 
+                <Link prefetch={false}
                   href="/conta" 
                   onClick={() => setIsMobileMenuOpen(false)} 
                   className="w-full flex items-center gap-3 bg-white border border-slate-200 p-3 rounded-xl shadow-sm hover:border-teal-500 transition-colors"

@@ -1,0 +1,1 @@
+PASS: own sessions, MFA/current-session authorization, pagination, private fields excluded, targeted revocation, cascade, idempotence and ACLs. No real sessions accessed.

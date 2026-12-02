@@ -45,17 +45,17 @@ export default function MobileNavigation() {
   return <>
     <header className="mobile-app-header" aria-label="Cabeçalho da loja">
       <div className="mobile-app-header-row">
-        {pathname === '/' ? <Link href="/" className="mobile-wordmark" aria-label="Ozonteck Recife, início"><Image src="/brand-icon.svg" width={28} height={28} alt="" /><span>OZONTECK<span className="text-teal-300">.</span><small>RECIFE</small></span></Link>
+        {pathname === '/' ? <Link prefetch={false} href="/" className="mobile-wordmark" aria-label="Ozonteck Recife, início"><Image src="/brand-icon.svg" width={28} height={28} alt="" /><span>OZONTECK<span className="text-teal-300">.</span><small>RECIFE</small></span></Link>
           : <><BackButton fallback={parent} className="mobile-icon-button" iconOnly /><p className="min-w-0 flex-1 truncate font-bold">{mobileTitles[pathname] || (section === 'product' ? 'Detalhes do produto' : 'Ozonteck Recife')}</p></>}
         <button type="button" className="mobile-icon-button" aria-label="Abrir recursos de acessibilidade" aria-haspopup="dialog" aria-controls="a11y-panel" onClick={event => window.dispatchEvent(new CustomEvent('ozonteck:open-accessibility', { detail: event.currentTarget }))}><Accessibility size={23} aria-hidden="true" /></button>
-        <Link href="/suporte" className="mobile-icon-button" aria-label="Ajuda e atendimento"><HelpCircle size={23} aria-hidden="true" /></Link>
+        <Link prefetch={false} href="/suporte" className="mobile-icon-button" aria-label="Ajuda e atendimento"><HelpCircle size={23} aria-hidden="true" /></Link>
       </div>
-      {pathname === '/' && <Link href="/busca" className="mobile-search-entry"><Search size={20} aria-hidden="true" /><span>O que você está procurando?</span></Link>}
+      {pathname === '/' && <Link prefetch={false} href="/busca" className="mobile-search-entry"><Search size={20} aria-hidden="true" /><span>O que você está procurando?</span></Link>}
     </header>
     {section !== 'auth' && <nav className="mobile-bottom-nav" aria-label="Navegação principal no celular">
       {mobileDestinations.map(destination => {
         const Icon = icons[destination.icon]; const active = isMobileDestinationActive(pathname, destination.href);
-        return <Link key={destination.href} href={destination.href === '/#catalogo' ? mobileCatalogHref(pathname, returnToCatalog) : destination.href} aria-current={active ? 'page' : undefined} className={active ? 'is-active' : undefined}>
+        return <Link prefetch={false} key={destination.href} href={destination.href === '/#catalogo' ? mobileCatalogHref(pathname, returnToCatalog) : destination.href} aria-current={active ? 'page' : undefined} className={active ? 'is-active' : undefined}>
           <span className="mobile-tab-icon"><Icon size={22} strokeWidth={active ? 2.5 : 1.8} aria-hidden="true" />{destination.icon === 'cart' && mounted && count > 0 && <span className="mobile-tab-badge" aria-label={`${count} ${count === 1 ? 'item' : 'itens'}`}>{count > 99 ? '99+' : count}</span>}</span>
           <span>{destination.label}</span>
         </Link>;

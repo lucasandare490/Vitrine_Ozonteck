@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02T10:15:14.379Z",
+  "environment": "local",
+  "cases": [
+    {
+      "name": "invalid-signature",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "name": "production-rejected",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "name": "signed-test-received",
+      "status": 200,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "scope": "Synthetic endpoint/signature checks only. No provider event delivery, database, stock or emails."
+}

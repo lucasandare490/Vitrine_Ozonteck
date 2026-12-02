@@ -1,0 +1,177 @@
+{
+  "startedAt": "2026-12-02T10:17:35.195Z",
+  "mode": "local-sql-only",
+  "revision": "a6e78f2fe0b3b952b6ce8fb3e29353b4eac71135",
+  "trackedChanges": true,
+  "localChecksPassed": true,
+  "productionReady": false,
+  "boundary": "No UI/browser proof, external provider validation, live database migration, deployment or delivery is certified by this local run.",
+  "checksRequiringSeparateEvidence": [
+    "Visual and keyboard review in the browser",
+    "Verify migrations in the target database (this runner does not inspect it)",
+    "Deploy and verify the exact published revision",
+    "Public checkout/provider/webhook/stock/scheduled-email journey",
+    "Debit restriction and boleto settlement",
+    "Installed PWA and device performance on Android/iOS",
+    "Google processing and historical supporting records"
+  ],
+  "sourceHashes": {
+    "components/AdminPricing.tsx": "b84667949c3301f4f98dc2f825e23993c94ae5f2b29fde3ab3717fe5d8ad9462",
+    "app/conta/enderecos/page.tsx": "d84bd980f5f147d3ee4ea0d159d8039ab19692597673409b741a055e468727a9",
+    "supabase/migrations/202611270001_primary_address_switch.sql": "476ce3935d85fbd8cc9efb37a4a164c6639b32d1a72927392b32bd98dc08c661",
+    "scripts/check-release.mjs": "5a0af0b1896913e100904061355714e83eb9d665d7fdc1e17e9ed355a697b2c1",
+    "package.json": "783bbad416cb894e25f8a8bb0936c1b00d966411bfb41d21e6d62a4303eca9b2",
+    "components/MobileNavigation.tsx": "0d73d2698ffceb66b60be302cd6ef7937405f798e7d633f15dd31610f390506d",
+    "components/BackButton.tsx": "923118f30000daa6f1052674438c3d823c70f5ace4482d3ee5535ca5bcac4e5e",
+    "components/BackNavigation.tsx": "6f5ac41513ef00487d19007ab02e0d5eb97a00f7e7bd079b56c0b0737b72470e",
+    "components/CheckoutBackNavigation.tsx": "150d1e4e5239f662c17b2fc6fec309d9f916dd5a2945c39d544941ad2eb6ce21",
+    "lib/mobile-navigation.ts": "4f498e4e7d34e535d948d331d8df97be63ce69ceecd59f4c2d3c5848cd108dec",
+    "lib/dialog-focus.ts": "aacb2cd580448788a3368223ad9c98e7d711cb2d40ffffab57a2c59ad217ea72",
+    "components/AppDialog.tsx": "d12626d826bfad022adc3501d4494142cca60fc44e4ff03a6f71bacae5081ec1",
+    "components/BottomSheet.tsx": "caacf9dc4f3a2d32442eda7dfc74761513f3c1faa27125265526a34a1795c63f",
+    "components/AppRuntime.tsx": "c6e83fad69c7a1ce42feb800a329b12388e67d2b9bc2f88dd7acdffa0b5d15bf",
+    "components/ProductActions.tsx": "a110535aadc064613b060a93091dddf967ba598bbe78db2e2dd21a9f1958b0cb",
+    "app/manifest.ts": "5f58e7c60e6a924660e66b3b0a9b0de15e6d0eb00d6e86e28e45d5d8d34ad534",
+    "public/sw.js": "ddd7256eb26b02500d45c6b216182ad1900e91b722fd60620ee816888c466d54",
+    "app/globals.css": "5b770deb16c684cc36c0b536d8f8c04c755fec578179faaa6308ae2a694f5d17"
+  },
+  "steps": [
+    {
+      "id": "address-database",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2192,
+      "log": "address-database.log",
+      "executionError": null
+    },
+    {
+      "id": "category-audit",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2143,
+      "log": "category-audit.log",
+      "executionError": null
+    },
+    {
+      "id": "product-import",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2146,
+      "log": "product-import.log",
+      "executionError": null
+    },
+    {
+      "id": "catalog-registration",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2048,
+      "log": "catalog-registration.log",
+      "executionError": null
+    },
+    {
+      "id": "interested-customers",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2119,
+      "log": "interested-customers.log",
+      "executionError": null
+    },
+    {
+      "id": "admin-reminders",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2009,
+      "log": "admin-reminders.log",
+      "executionError": null
+    },
+    {
+      "id": "support",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2023,
+      "log": "support.log",
+      "executionError": null
+    },
+    {
+      "id": "contact-notifications",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2703,
+      "log": "contact-notifications.log",
+      "executionError": null
+    },
+    {
+      "id": "delivery-completion",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2776,
+      "log": "delivery-completion.log",
+      "executionError": null
+    },
+    {
+      "id": "account-sessions",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1979,
+      "log": "account-sessions.log",
+      "executionError": null
+    },
+    {
+      "id": "store-update-signals",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2536,
+      "log": "store-update-signals.log",
+      "executionError": null
+    },
+    {
+      "id": "pickup-ready",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2254,
+      "log": "pickup-ready.log",
+      "executionError": null
+    },
+    {
+      "id": "email-queue",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2079,
+      "log": "email-queue.log",
+      "executionError": null
+    },
+    {
+      "id": "rate-limit",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1995,
+      "log": "rate-limit.log",
+      "executionError": null
+    },
+    {
+      "id": "benefit-pricing",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2026,
+      "log": "benefit-pricing.log",
+      "executionError": null
+    },
+    {
+      "id": "purchase-changes",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1972,
+      "log": "purchase-changes.log",
+      "executionError": null
+    },
+    {
+      "id": "payment-stock",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2011,
+      "log": "payment-stock.log",
+      "executionError": null
+    }
+  ],
+  "completedAt": "2026-12-02T10:18:12.513Z"
+}

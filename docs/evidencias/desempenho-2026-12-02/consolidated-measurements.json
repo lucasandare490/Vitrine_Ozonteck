@@ -1,0 +1,46 @@
+{
+  "scope": "Local Lighthouse mobile with protections unchanged. Transfer improved; LCP target not achieved. Not field measurements.",
+  "sourceHashes": {
+    "components/Navbar.tsx": "27f6949550371a7299fe9bbeb50e6329f5c45369be3b18db90ca081a068dbbbf",
+    "components/MobileNavigation.tsx": "0d73d2698ffceb66b60be302cd6ef7937405f798e7d633f15dd31610f390506d",
+    "components/Footer.tsx": "acf254e46c6d9837e48308e19210784149ceb5e44ee773f51c67c1d5ce765791"
+  },
+  "rounds": [
+    {
+      "name": "home",
+      "url": "/",
+      "date": "2026-12-02T10:15:22.633Z",
+      "version": "12.8.2",
+      "scores": {
+        "performance": 72,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 100
+      },
+      "lcp": 5301.043649730718,
+      "tbt": 127,
+      "cls": 0.0656443388607868,
+      "firstPartyJs": 303883
+    },
+    {
+      "name": "product",
+      "url": "/produto/CAP-WO3-EQ-300",
+      "date": "2026-12-02T10:18:33.718Z",
+      "version": "12.8.2",
+      "scores": {
+        "performance": 65,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 100
+      },
+      "lcp": 5645.452227878148,
+      "tbt": 292.77781544243817,
+      "cls": 0.003105337216413752,
+      "firstPartyJs": 323336
+    }
+  ],
+  "excludedDiagnostic": {
+    "file": "tmp/performance-2026-12-02/consolidated-product.json",
+    "reason": "Incorrect product URL rendered the missing-product page; not used as product performance evidence."
+  }
+}

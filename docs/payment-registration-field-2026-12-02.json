@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-02T10:12:08.751Z",
+  "testSellerConfirmed": true,
+  "field": "additional_info.payer.registration_date",
+  "supported": false,
+  "scope": "Fictitious boleto request only; no production payment, shop database or messages.",
+  "codes": [
+    "unsupported_properties"
+  ],
+  "mentionedProperties": []
+}

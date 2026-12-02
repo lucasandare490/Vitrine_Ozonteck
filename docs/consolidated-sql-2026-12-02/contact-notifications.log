@@ -1,0 +1,1 @@
+PASS: contact triggers, dual recipients, deduplication, RLS/MFA, read state, scoped claims, old-worker compatibility, actual worker delivery/retry, uniform benefit prices and preserved history. Local transport only; no real email sent.

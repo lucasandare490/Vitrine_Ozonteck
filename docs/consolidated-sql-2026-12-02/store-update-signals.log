@@ -1,0 +1,1 @@
+PASS: 14 source triggers; signal-only publication; owner/admin/MFA/guest isolation; no forged signals; both reply emails preserved; deletes invalidate; pricing stays private; public review invalidation.
