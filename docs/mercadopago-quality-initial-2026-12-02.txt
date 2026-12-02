@@ -1,0 +1,325 @@
+Qualidade da integração
+
+Meça a qualidade para certificar o nível de segurança, experiência e aprovação de pagamentos. Saber mais
+
+Editar dados
+Medir novamente
+53
+de 100
+Abaixo do ideal
+Como melhorar sua pontuação
+7 de 14 pendentes
+Cumpra os requisitos obrigatórios
+3 de 7 pendentes
+Siga as recomendações de qualidade
+Siga as boas práticas
+Sugestões para otimizar o desempenho.
+
+Medido em 02/12/2026 • ID ORDTST01M8TWEQC1RTYY5GAMHSVCJWY4
+
+Todos
+Requisitos (14)
+Recomendações (7)
+Boas práticas (25)
+Aprovação dos pagamentos
+Experiência de compra
+Transacional
+Segurança
+Escalabilidade
+Conciliação financeira
+Aprovação dos pagamentos
++6 pontos
+Obrigatório
+Quantidade de produtos
+
+Ao criar o pedido, especifique a quantidade de unidades de cada item no campo tems.quantity.
+
+Aprovação dos pagamentos
++6 pontos
+Obrigatório
+Descrição - Fatura do cartão
+
+Envie o campo statement_descriptor ao criar o pedido ou configure o campo "Nome para extratos" na sua conta do Mercado Pago. Essas informações serão exibidas ao cliente no extrato do cartão e ajudarão a evitar estornos.
+
+Aprovação dos pagamentos
++6 pontos
+Obrigatório
+Identificador do dispositivo
+
+Forneça o número de identificação (Device ID) do dispositivo ou utilize nosso SDK de front-end para enviá-lo automaticamente, garantindo maior segurança e, consequentemente, uma melhor taxa de aprovação de pagamentos.
+
+Aprovação dos pagamentos
++6 pontos
+Obrigatório
+Preço unitário do produto
+
+Ao criar o pedido, insira o preço unitário correto para cada item no campo items.unit_price.
+
+Transacional
++5 pontos
+Obrigatório
+Notificações
+
+Configure e receba notificações webhooks para gerenciar seus pedidos.
+
+Segurança
++6 pontos
+Obrigatório
+SDK do frontend
+
+Instale o SDK MercadoPago.js V2 para interagir de forma simples e segura com nossas APIs.
+
+Segurança
++6 pontos
+Obrigatório
+Responsabilidade financeira
+
+Envie o campo config.online.transaction_security.liability_shift na criação do pedido com o valor "required" se você definir que o responsável financeiro em caso de estorno é a rede do cartão.
+
+Aprovação dos pagamentos
++2 pontos
+Recomendado
+Categoria de produto
+
+Ao criar o pedido, indique o setor ao qual a integração pertence no campo items.category_id.
+
+Aprovação dos pagamentos
++2 pontos
+Recomendado
+Nome do produto
+
+Ao criar o pedido, insira o nome do produto no campo items.title.
+
+Aprovação dos pagamentos
++2 pontos
+Recomendado
+data de registro do pagador
+
+Ao criar o pedido, insira a data de cadastro do cliente no seu site no campo additional_info.payer.registration_date.
+
+Aprovação dos pagamentos
++5 pontos
+Alcançado
+Sobrenome do comprador
+
+Ao criar o pedido, insira o sobrenome do cliente no campo payer.last_name.
+
+Aprovação dos pagamentos
++5 pontos
+Alcançado
+Identificação do comprador
+
+Ao criar o pedido, insira o tipo e o número de identificação do cliente no campo payer.identification.
+
+Aprovação dos pagamentos
++6 pontos
+Alcançado
+Nome do comprador
+
+Insira o nome do cliente no campo payer.first_name ao criar o pedido para otimizar a validação de segurança e reduzir a probabilidade de rejeições.
+
+Transacional
++6 pontos
+Alcançado
+E-mail do comprador
+
+Ao criar o pedido, envie o endereço de e-mail do cliente no campo payer.email.
+
+Transacional
++4 pontos
+Alcançado
+Nome da rua
+
+Ao criar o pedido, envie o nome e o endereço do pagador no campo payer.address.street_name.
+
+Transacional
++4 pontos
+Alcançado
+Número da rua
+
+Ao criar o pedido, envie o número do endereço do pagador no campo payer.address.street_number.
+
+Transacional
++4 pontos
+Alcançado
+CEP
+
+Ao criar o pedido, envie o código postal do pagador no campo payer.address.zip_code.
+
+Transacional
++4 pontos
+Alcançado
+Cidade de residência do pagador
+
+Ao criar o pedido, insira a cidade de residência do cliente no campo payer.address.city.
+
+Transacional
++4 pontos
+Alcançado
+Unidade federal
+
+Ao criar o pedido, especifique a unidade federal do endereço do cliente no campo payer.address.state.
+
+Transacional
++5 pontos
+Alcançado
+SDK do backend
+
+Utilize nosso SDK de backend para obter funcionalidades do lado do servidor.
+
+Segurança
++6 pontos
+Alcançado
+Modo de captura compatível com 3DS
+
+Para integrar o 3DS, configure capture_mode como automatic_async para captura automática assíncrona, ou manual para autorização e captura posterior.
+
+Aprovação dos pagamentos
+Boa prática
+Telefone do comprador
+
+Ao criar o pedido, insira o número de telefone do cliente no campo payer.phone.
+
+Aprovação dos pagamentos
+Boa prática
+Código do produto
+
+Ao criar o pedido, insira o código externo do item no campo items.external_code.
+
+Aprovação dos pagamentos
+Boa prática
+Informações sensíveis na referência externa
+
+Certifique-se de que a referência externa não contenha dados sensíveis, como informações de identificação pessoal (PII).
+
+Aprovação dos pagamentos
+Boa prática
+Primeira compra do cliente
+
+Ao criar o pedido, indique se esta é a primeira compra online do cliente no campo booleano additional_info.payer.is_first_purchase_online.
+
+Aprovação dos pagamentos
+Boa prática
+Tipo de autenticação do pagador
+
+Ao criar o pedido, especifique o tipo de autenticação na plataforma do integrador no campo additional_info.payer.authentication_type.
+
+Aprovação dos pagamentos
+Boa prática
+Data da última compra do pagador
+
+Ao criar o pedido, insira a data da última compra do pagador no campo additional_info.payer.last_purchase.
+
+Experiência de compra
+Boa prática
+Logotipos oficiais do Mercado Pago
+
+Exiba o logotipo do Mercado Pago em seu site para gerar confiança nos clientes e incentivar o pagamento.
+
+Experiência de compra
+Boa prática
+Mensagens de resposta
+
+Certifique-se de fornecer ao cliente informações claras sobre o status final do pagamento.
+
+Experiência de compra
+Boa prática
+Pagamento aprovado
+
+Teste um fluxo completo de pagamento aprovado.
+
+Experiência de compra
+Boa prática
+Pagamento recusado
+
+Teste um fluxo completo de pagamento recusado.
+
+Experiência de compra
+Boa prática
+Cancelamento do pedido via API
+
+Implemente a API de cancelamento de pedidos para permitir cancelamentos diretamente da sua plataforma.
+
+Experiência de compra
+Boa prática
+Pix Mercado Pago
+
+Habilite o Pix como método de pagamento para seus clientes brasileiros através da API interna do Mercado Pago.
+
+Experiência de compra
+Boa prática
+Pix diretamente por Bacen
+
+Habilite o Pix como meio de pagamento para seus clientes no Brasil através do Banco Central (Bacen).
+
+Transacional
+Boa prática
+Reembolsos
+
+Gerencie reembolsos parciais ou totais usando nossa API refund.
+
+Transacional
+Boa prática
+Idempotency-Key
+
+Use a "Idempotency-Key" com um valor único no header "X-Idempotency-Key" para cada tentativa de criação de pedidos.
+
+Transacional
+Boa prática
+Lógica de backup das notificações
+
+Implemente uma lógica para buscar pedidos pelo ID, em caso de problemas no recebimento das notificações Webhook.
+
+Transacional
+Boa prática
+Integrator ID
+
+Se você for um desenvolvedor certificado do Programa de Parcerias, inclua seu Integrator ID.
+
+Segurança
+Boa prática
+Certificados SSL
+
+Implemente um certificado SSL não autoassinado em seu site.
+
+Segurança
+Boa prática
+Certificados TLS
+
+Implemente um certificado TLS 1.2 ou superior em seu site e servidores.
+
+Segurança
+Boa prática
+Validação 3DS
+
+Garanta a execução do fluxo 3DS enviando o campo config.online.transaction_security.validation com os valores "always" ou "on_fraud_risk", dependendo do risco da transação.
+
+Escalabilidade
+Boa prática
+Manual de implentação
+
+Crie um manual claro detalhando o processo de configuração da integração para agilizar e simplificar a integração de novos vendedores que implementam seu sistema.
+
+Escalabilidade
+Boa prática
+Uso de Logs
+
+Implemente o registro interno de logs no seu sistema. Isso ajuda a identificar possíveis erros na integração.
+
+Conciliação financeira
+Boa prática
+Relatório "Liberações"
+
+Confira as taxas aplicadas às transações da sua conta.
+
+Conciliação financeira
+Boa prática
+Relatório "Dinheiro em conta"
+
+Confira as transações refletidas no saldo da sua conta.
+
+Conciliação financeira
+Boa prática
+Referência externa única
+
+Certifique-se de enviar uma referência externa única para cada pedido no campo "external_reference".

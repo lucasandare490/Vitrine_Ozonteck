@@ -10,7 +10,7 @@ O fluxo técnico de boleto passou na conta fictícia do provedor e nas rotas atu
 - A consulta independente por ID confirmou o estado, o código digitável e o link de boleto; o normalizador da aplicação apresentou `pending`.
 - Evidência: `payment-boleto-recheck-2026-12-02.json`.
 - A documentação oficial de [teste de boleto](https://www.mercadopago.com.br/developers/pt/docs/checkout-api-orders/integration-test/boleto) define esse estado pendente como o resultado esperado da homologação e distingue a liquidação efetiva. Não se deve tratar pagamento real de boleto como uma alteração de código obrigatória para concluir esse teste.
-- A página atual de [dados da integração](https://www.mercadopago.com.br/developers/en/docs/checkout-api-orders/resources/application-details?scope=prod) informa simulação de estados para os meios offline suportados no painel Teste. A opção ainda precisa ser conferida no painel autenticado desta aplicação; o navegador disponível abriu a identificação de login.
+- A simulação oficial de aprovação foi executada no painel Teste autenticado. Uma consulta independente confirmou `processed / accredited` para a order e sua transação. Evidência: `payment-boleto-panel-simulation-2026-12-02.json`. Trata-se de aprovação fictícia, sem liquidação bancária real.
 - O endpoint público de simulação encontrado para **Point** pertence à integração presencial e não foi usado para forçar estados de uma order do Checkout Transparente.
 
 ### Débito
@@ -18,7 +18,7 @@ O fluxo técnico de boleto passou na conta fictícia do provedor e nas rotas atu
 - Conta brasileira com a marca `test_user` e aplicação explicitamente configurada verificadas antes da tentativa. Somente o cartão Elo fictício da [documentação oficial](https://www.mercadopago.com.br/developers/pt/docs/checkout-api-orders/integration-test/cards) foi utilizado.
 - A tentativa voltou a retornar `payment_method_not_allowed_for_collector`; evidência em `payment-debit-recheck-2026-12-02.json`.
 - Uma consulta somente de leitura pelo SDK oficial confirma `debelo`, tipo `debit_card`, estado `active`, no catálogo dessa conta. Portanto o identificador usado está coerente com o catálogo. Essa disponibilidade não comprova a elegibilidade do coletor para criar a transação; evidência em `payment-debit-capability-2026-12-02.json`.
-- Falta investigar a autorização da aplicação/conta no painel e, se não houver ajuste disponível, obter confirmação do suporte do provedor. Nenhum chamado foi enviado a terceiros.
+- O painel autenticado foi inspecionado: aplicação Ozonteck Recife, Checkout Transparente, API de Orders, Brasil e mesma conta configurada. As configurações básicas/avançadas não expuseram um controle de habilitação do débito. A pesquisa do código nos Logs não encontrou registros pelo texto do erro; isso não invalida a resposta direta da API. A elegibilidade do coletor continua dependendo do provedor. Nenhum chamado foi enviado a terceiros.
 
 ## Integração das rotas e mensagens
 
@@ -39,4 +39,4 @@ O roteiro SQL de pagamento/estoque também passou nos casos de repetição, expi
 
 ## Limite atual
 
-O bloqueio de débito não foi convertido em sucesso nem contornado por alteração de meio, conta ou status no banco. O próximo passo é acesso normal ao painel da integração para concluir a investigação. A liquidação real de boleto e a elegibilidade de produção não são comprovadas por compilação, simulação ou alteração manual do banco.
+O bloqueio de débito não foi convertido em sucesso nem contornado por alteração de meio, conta ou status no banco. A liquidação real de boleto e a elegibilidade de produção não são comprovadas por compilação, simulação ou alteração manual do banco. A configuração adicional e seus testes estão detalhados em `mercadopago-configuracao-2026-12-02.md`.

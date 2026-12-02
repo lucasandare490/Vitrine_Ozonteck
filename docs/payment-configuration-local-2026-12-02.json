@@ -1,0 +1,71 @@
+{
+  "scope": "Configuracao de um arquivo local; sem rede, banco, alteracoes ou pagamentos. Nao certifica producao nem sandbox.",
+  "productionReady": false,
+  "providerVerified": false,
+  "sandboxOrdersSupported": false,
+  "ordersWebhookPath": "/api/webhook/orders",
+  "presence": {
+    "NEXT_PUBLIC_MP_ORDERS_PUBLIC_KEY": true,
+    "MP_ORDERS_ACCESS_TOKEN": true,
+    "MP_ORDERS_ACCOUNT_ID": true,
+    "MP_ORDERS_APPLICATION_ID": true,
+    "MP_ORDERS_WEBHOOK_SECRET": true,
+    "NEXT_PUBLIC_SITE_URL": true,
+    "NEXT_PUBLIC_SUPABASE_URL": true,
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": true,
+    "SUPABASE_SERVICE_ROLE_KEY": true,
+    "UPSTASH_REDIS_REST_URL": true,
+    "UPSTASH_REDIS_REST_TOKEN": true
+  },
+  "frontendOrdersSelected": true,
+  "backendOrdersSelected": true,
+  "configurationChecksPassed": true,
+  "checks": [
+    {
+      "name": "orders_credentials_present",
+      "ok": true,
+      "detail": "Presenca apenas; identidade, conta de teste/producao e permissoes nao verificadas."
+    },
+    {
+      "name": "orders_credentials_format",
+      "ok": true,
+      "detail": "Prefixo APP_USR apenas. A documentacao Orders tambem o usa em teste; nao comprova ambiente."
+    },
+    {
+      "name": "current_orders_runtime",
+      "ok": true,
+      "detail": "O provedor atual rejeita PAYMENT_SANDBOX=true. Este checker nunca executa o provedor."
+    },
+    {
+      "name": "sandbox_flags_consistent",
+      "ok": true,
+      "detail": "Com chave Orders e sandbox, a UI seleciona Orders mas o checkout segue a integracao legada."
+    },
+    {
+      "name": "site_origin",
+      "ok": true,
+      "detail": "Somente formato de origem HTTPS; propriedade, DNS e disponibilidade nao consultados."
+    },
+    {
+      "name": "database_configuration_present",
+      "ok": true,
+      "detail": "Sem conectar ao banco ou verificar migracoes, permissoes e dados."
+    },
+    {
+      "name": "rate_limit_configuration_present",
+      "ok": true,
+      "detail": "Limite distribuido no banco; presenca apenas, RPC/migracao/disponibilidade nao consultadas."
+    },
+    {
+      "name": "literal_values",
+      "ok": true,
+      "detail": "Referencias entre variaveis nao sao expandidas; revisar o ambiente efetivo separadamente."
+    }
+  ],
+  "gaps": [
+    "Sandbox Orders nao implementado no provedor e na rota de notificacoes atuais.",
+    "Entrega de webhook, vinculo da conta/aplicacao, 3DS e cada modalidade exigem evidencias separadas.",
+    "MP_WEBHOOK_URL pertence ao fluxo legado; nao comprova configuracao de /api/webhook/orders no painel.",
+    "Arquivo inspecionado isoladamente; nao representa o ambiente efetivo do Next.js ou do deploy."
+  ]
+}

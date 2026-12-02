@@ -6,6 +6,7 @@ import CheckoutBackNavigation from '@/components/CheckoutBackNavigation';
 import { ArrowLeft, Trash2, Image as ImageIcon, Plus, Minus, Truck, Home, Briefcase, User, CreditCard, Phone, Mail, Package, ShieldCheck, Lock, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import Script from 'next/script';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState, useRef, ReactNode, useMemo } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -456,7 +457,12 @@ export default function ListaDeInteresse() {
     const response = await fetch('/api/checkout', {
       method: 'POST',
       headers,
-      body: JSON.stringify({ ...enhancedFormData, ...(changeId.current ? { change_id: changeId.current } : {}) }),
+      body: JSON.stringify({ ...enhancedFormData,
+        ...(() => {
+          const deviceId = (window as unknown as { MP_DEVICE_SESSION_ID?: unknown }).MP_DEVICE_SESSION_ID;
+          return typeof deviceId === 'string' && /^[\x21-\x7e]{1,2048}$/.test(deviceId) ? { device_id: deviceId } : {};
+        })(),
+        ...(changeId.current ? { change_id: changeId.current } : {}) }),
     });
     const data = await response.json();
 
@@ -491,6 +497,7 @@ export default function ListaDeInteresse() {
 
   return (
     <main className="checkout-page min-h-screen text-slate-900 bg-[#FAFAFC] relative flex flex-col overflow-hidden">
+      {!showConfirmation && items.length > 0 && checkoutStep !== 'cart' && <Script id="mercado-pago-security" src="https://www.mercadopago.com/v2/security.js" strategy="afterInteractive" {...{ view: 'checkout' }} />}
       <CheckoutBackNavigation step={checkoutStep} complete={showConfirmation} onStep={setCheckoutStep} />
 
       <section className="max-w-[1800px] w-full mx-auto px-5 sm:px-10 lg:px-16 pt-8 sm:pt-10 pb-24 relative z-10 flex-1 flex flex-col">

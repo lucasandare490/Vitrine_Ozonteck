@@ -1,0 +1,288 @@
+													532 text (título) Qualidade da integração
+													533 text Meça a qualidade para certificar o nível de segurança, experiência e aprovação de pagamentos.
+													535 button (botão) Editar dados
+													536 button (botão) Measure again
+													538 group (grupo) 93 out of 100
+													539 text Abaixo do ideal
+													540 text (título) Como melhorar sua pontuação
+													541 text 1 de 14 pendentes
+													542 text Cumpra os requisitos obrigatórios
+													543 text 1 de 7 pendentes
+													544 text Siga as recomendações de qualidade
+													545 text Siga as boas práticas
+													546 text Sugestões para otimizar o desempenho.
+													547 text Medido em 02/12/2026 • ID ORDTST01M8V2NCDAPN1QZ96G047HDA6W
+													548 tab (tabulação) Recommendation types
+														549 tab item (item de tabulação) (selectable) Todos
+														550 tab item (item de tabulação) (selectable) Requisitos (14)
+														551 tab item (item de tabulação) (selectable) Recomendações (7)
+														552 tab item (item de tabulação) (selectable) Boas práticas (25)
+													553 group (grupo) Categories
+														554 checkbox (caixa de seleção) (settable, string) Aprovação dos pagamentos
+														555 text Aprovação dos pagamentos
+														556 checkbox (caixa de seleção) (settable, string) Experiência de compra
+														557 text Experiência de compra
+														558 checkbox (caixa de seleção) (settable, string) Transacional
+														559 text Transacional
+														560 checkbox (caixa de seleção) (settable, string) Segurança
+														561 text Segurança
+														562 checkbox (caixa de seleção) (settable, string) Escalabilidade
+														563 text Escalabilidade
+														564 checkbox (caixa de seleção) (settable, string) Conciliação financeira
+														565 text Conciliação financeira
+													566 pane (painel de guias) Todos
+														567 list (Lista) Quality recommendations
+															574 list item (item de lista) Transacional+5 pontosObrigatórioNotificaçõesConfigure e receba notificações webhooks para gerenciar seus pedidos.
+																575 text Transacional
+																576 text +5 pontos
+																577 text Obrigatório
+																578 text (título) Notificações
+																579 text Configure e receba notificações webhooks para gerenciar seus pedidos.
+															586 list item (item de lista) Aprovação dos pagamentos+2 pontosRecomendadodata de registro do pagadorAo criar o pedido, insira a data de cadastro do cliente no seu site no campo additional_info.payer.registration_date.
+																587 text Aprovação dos pagamentos
+																588 text +2 pontos
+																589 text Recomendado
+																590 text (título) data de registro do pagador
+																591 text Ao criar o pedido, insira a data de cadastro do cliente no seu site no campo additional_info.payer.registration_date.
+															592 list item (item de lista) Aprovação dos pagamentos+6 pontosAlcançadoQuantidade de produtosAo criar o pedido, especifique a quantidade de unidades de cada item no campo tems.quantity.
+																593 text Aprovação dos pagamentos
+																594 text +6 pontos
+																595 text Alcançado
+																596 text (título) Quantidade de produtos
+																597 text Ao criar o pedido, especifique a quantidade de unidades de cada item no campo tems.quantity.
+															598 list item (item de lista) Aprovação dos pagamentos+6 pontosAlcançadoDescrição - Fatura do cartãoEnvie o campo statement_descriptor ao criar o pedido ou configure o campo "Nome para extratos" na sua conta do Mercado Pago. Essas informações serão exibidas ao cliente no extrato do cartão e ajudarão a evitar estornos.
+																599 text Aprovação dos pagamentos
+																600 text +6 pontos
+																601 text Alcançado
+																602 text (título) Descrição - Fatura do cartão
+																603 text Envie o campo statement_descriptor ao criar o pedido ou configure o campo "Nome para extratos" na sua conta do Mercado Pago. Essas informações serão exibidas ao cliente no extrato do cartão e ajudarão a evitar estornos.
+															568 list item (item de lista) Aprovação dos pagamentos+6 pontosAlcançadoIdentificador do dispositivoForneça o número de identificação (Device ID) do dispositivo ou utilize nosso SDK de front-end para enviá-lo automaticamente, garantindo maior segurança e, consequentemente, uma melhor taxa de aprovação de pagamentos.
+																569 text Aprovação dos pagamentos
+																570 text +6 pontos
+																571 text Alcançado
+																572 text (título) Identificador do dispositivo
+																573 text Forneça o número de identificação (Device ID) do dispositivo ou utilize nosso SDK de front-end para enviá-lo automaticamente, garantindo maior segurança e, consequentemente, uma melhor taxa de aprovação de pagamentos.
+															604 list item (item de lista) Aprovação dos pagamentos+6 pontosAlcançadoPreço unitário do produtoAo criar o pedido, insira o preço unitário correto para cada item no campo items.unit_price.
+																605 text Aprovação dos pagamentos
+																606 text +6 pontos
+																607 text Alcançado
+																608 text (título) Preço unitário do produto
+																609 text Ao criar o pedido, insira o preço unitário correto para cada item no campo items.unit_price.
+															610 list item (item de lista) Aprovação dos pagamentos+5 pontosAlcançadoSobrenome do compradorAo criar o pedido, insira o sobrenome do cliente no campo payer.last_name.
+																611 text Aprovação dos pagamentos
+																612 text +5 pontos
+																613 text Alcançado
+																614 text (título) Sobrenome do comprador
+																615 text Ao criar o pedido, insira o sobrenome do cliente no campo payer.last_name.
+															616 list item (item de lista) Aprovação dos pagamentos+2 pontosAlcançadoCategoria de produtoAo criar o pedido, indique o setor ao qual a integração pertence no campo items.category_id.
+																617 text Aprovação dos pagamentos
+																618 text +2 pontos
+																619 text Alcançado
+																620 text (título) Categoria de produto
+																621 text Ao criar o pedido, indique o setor ao qual a integração pertence no campo items.category_id.
+															622 list item (item de lista) Aprovação dos pagamentos+2 pontosAlcançadoNome do produtoAo criar o pedido, insira o nome do produto no campo items.title.
+																623 text Aprovação dos pagamentos
+																624 text +2 pontos
+																625 text Alcançado
+																626 text (título) Nome do produto
+																627 text Ao criar o pedido, insira o nome do produto no campo items.title.
+															628 list item (item de lista) Aprovação dos pagamentos+5 pontosAlcançadoIdentificação do compradorAo criar o pedido, insira o tipo e o número de identificação do cliente no campo payer.identification.
+																629 text Aprovação dos pagamentos
+																630 text +5 pontos
+																631 text Alcançado
+																632 text (título) Identificação do comprador
+																633 text Ao criar o pedido, insira o tipo e o número de identificação do cliente no campo payer.identification.
+															634 list item (item de lista) Aprovação dos pagamentos+6 pontosAlcançadoNome do compradorInsira o nome do cliente no campo payer.first_name ao criar o pedido para otimizar a validação de segurança e reduzir a probabilidade de rejeições.
+																635 text Aprovação dos pagamentos
+																636 text +6 pontos
+																637 text Alcançado
+																638 text (título) Nome do comprador
+																639 text Insira o nome do cliente no campo payer.first_name ao criar o pedido para otimizar a validação de segurança e reduzir a probabilidade de rejeições.
+															640 list item (item de lista) Transacional+6 pontosAlcançadoE-mail do compradorAo criar o pedido, envie o endereço de e-mail do cliente no campo payer.email.
+																641 text Transacional
+																642 text +6 pontos
+																643 text Alcançado
+																644 text (título) E-mail do comprador
+																645 text Ao criar o pedido, envie o endereço de e-mail do cliente no campo payer.email.
+															646 list item (item de lista) Transacional+4 pontosAlcançadoNome da ruaAo criar o pedido, envie o nome e o endereço do pagador no campo payer.address.street_name.
+																647 text Transacional
+																648 text +4 pontos
+																649 text Alcançado
+																650 text (título) Nome da rua
+																651 text Ao criar o pedido, envie o nome e o endereço do pagador no campo payer.address.street_name.
+															652 list item (item de lista) Transacional+4 pontosAlcançadoNúmero da ruaAo criar o pedido, envie o número do endereço do pagador no campo payer.address.street_number.
+																653 text Transacional
+																654 text +4 pontos
+																655 text Alcançado
+																656 text (título) Número da rua
+																657 text Ao criar o pedido, envie o número do endereço do pagador no campo payer.address.street_number.
+															658 list item (item de lista) Transacional+4 pontosAlcançadoCEPAo criar o pedido, envie o código postal do pagador no campo payer.address.zip_code.
+																659 text Transacional
+																660 text +4 pontos
+																661 text Alcançado
+																662 text (título) CEP
+																663 text Ao criar o pedido, envie o código postal do pagador no campo payer.address.zip_code.
+															664 list item (item de lista) Transacional+4 pontosAlcançadoCidade de residência do pagadorAo criar o pedido, insira a cidade de residência do cliente no campo payer.address.city.
+																665 text Transacional
+																666 text +4 pontos
+																667 text Alcançado
+																668 text (título) Cidade de residência do pagador
+																669 text Ao criar o pedido, insira a cidade de residência do cliente no campo payer.address.city.
+															670 list item (item de lista) Transacional+4 pontosAlcançadoUnidade federalAo criar o pedido, especifique a unidade federal do endereço do cliente no campo payer.address.state.
+																671 text Transacional
+																672 text +4 pontos
+																673 text Alcançado
+																674 text (título) Unidade federal
+																675 text Ao criar o pedido, especifique a unidade federal do endereço do cliente no campo payer.address.state.
+															676 list item (item de lista) Transacional+5 pontosAlcançadoSDK do backendUtilize nosso SDK de backend para obter funcionalidades do lado do servidor.
+																677 text Transacional
+																678 text +5 pontos
+																679 text Alcançado
+																680 text (título) SDK do backend
+																681 text Utilize nosso SDK de backend para obter funcionalidades do lado do servidor.
+															580 list item (item de lista) Segurança+6 pontosAlcançadoSDK do frontendInstale o SDK MercadoPago.js V2 para interagir de forma simples e segura com nossas APIs.
+																581 text Segurança
+																582 text +6 pontos
+																583 text Alcançado
+																584 text (título) SDK do frontend
+																585 text Instale o SDK MercadoPago.js V2 para interagir de forma simples e segura com nossas APIs.
+															682 list item (item de lista) Segurança+6 pontosAlcançadoModo de captura compatível com 3DSPara integrar o 3DS, configure capture_mode como automatic_async para captura automática assíncrona, ou manual para autorização e captura posterior.
+																683 text Segurança
+																684 text +6 pontos
+																685 text Alcançado
+																686 text (título) Modo de captura compatível com 3DS
+																687 text Para integrar o 3DS, configure capture_mode como automatic_async para captura automática assíncrona, ou manual para autorização e captura posterior.
+															688 list item (item de lista) Segurança+6 pontosAlcançadoResponsabilidade financeiraEnvie o campo config.online.transaction_security.liability_shift na criação do pedido com o valor "required" se você definir que o responsável financeiro em caso de estorno é a rede do cartão.
+																689 text Segurança
+																690 text +6 pontos
+																691 text Alcançado
+																692 text (título) Responsabilidade financeira
+																693 text Envie o campo config.online.transaction_security.liability_shift na criação do pedido com o valor "required" se você definir que o responsável financeiro em caso de estorno é a rede do cartão.
+															694 list item (item de lista) Aprovação dos pagamentosAlcançadoTelefone do compradorAo criar o pedido, insira o número de telefone do cliente no campo payer.phone.
+																695 text Aprovação dos pagamentos
+																696 text Alcançado
+																697 text (título) Telefone do comprador
+																698 text Ao criar o pedido, insira o número de telefone do cliente no campo payer.phone.
+															699 list item (item de lista) Aprovação dos pagamentosAlcançadoCódigo do produtoAo criar o pedido, insira o código externo do item no campo items.external_code.
+																700 text Aprovação dos pagamentos
+																701 text Alcançado
+																702 text (título) Código do produto
+																703 text Ao criar o pedido, insira o código externo do item no campo items.external_code.
+															704 list item (item de lista) Aprovação dos pagamentosBoa práticaInformações sensíveis na referência externaCertifique-se de que a referência externa não contenha dados sensíveis, como informações de identificação pessoal (PII).
+																705 text Aprovação dos pagamentos
+																706 text Boa prática
+																707 text (título) Informações sensíveis na referência externa
+																708 text Certifique-se de que a referência externa não contenha dados sensíveis, como informações de identificação pessoal (PII).
+															709 list item (item de lista) Aprovação dos pagamentosBoa práticaPrimeira compra do clienteAo criar o pedido, indique se esta é a primeira compra online do cliente no campo booleano additional_info.payer.is_first_purchase_online.
+																710 text Aprovação dos pagamentos
+																711 text Boa prática
+																712 text (título) Primeira compra do cliente
+																713 text Ao criar o pedido, indique se esta é a primeira compra online do cliente no campo booleano additional_info.payer.is_first_purchase_online.
+															714 list item (item de lista) Aprovação dos pagamentosBoa práticaTipo de autenticação do pagadorAo criar o pedido, especifique o tipo de autenticação na plataforma do integrador no campo additional_info.payer.authentication_type.
+																715 text Aprovação dos pagamentos
+																716 text Boa prática
+																717 text (título) Tipo de autenticação do pagador
+																718 text Ao criar o pedido, especifique o tipo de autenticação na plataforma do integrador no campo additional_info.payer.authentication_type.
+															719 list item (item de lista) Aprovação dos pagamentosBoa práticaData da última compra do pagadorAo criar o pedido, insira a data da última compra do pagador no campo additional_info.payer.last_purchase.
+																720 text Aprovação dos pagamentos
+																721 text Boa prática
+																722 text (título) Data da última compra do pagador
+																723 text Ao criar o pedido, insira a data da última compra do pagador no campo additional_info.payer.last_purchase.
+															724 list item (item de lista) Experiência de compraBoa práticaLogotipos oficiais do Mercado PagoExiba o logotipo do Mercado Pago em seu site para gerar confiança nos clientes e incentivar o pagamento.
+																725 text Experiência de compra
+																726 text Boa prática
+																727 text (título) Logotipos oficiais do Mercado Pago
+																728 text Exiba o logotipo do Mercado Pago em seu site para gerar confiança nos clientes e incentivar o pagamento.
+															729 list item (item de lista) Experiência de compraBoa práticaMensagens de respostaCertifique-se de fornecer ao cliente informações claras sobre o status final do pagamento.
+																730 text Experiência de compra
+																731 text Boa prática
+																732 text (título) Mensagens de resposta
+																733 text Certifique-se de fornecer ao cliente informações claras sobre o status final do pagamento.
+															734 list item (item de lista) Experiência de compraBoa práticaPagamento aprovadoTeste um fluxo completo de pagamento aprovado.
+																735 text Experiência de compra
+																736 text Boa prática
+																737 text (título) Pagamento aprovado
+																738 text Teste um fluxo completo de pagamento aprovado.
+															739 list item (item de lista) Experiência de compraBoa práticaPagamento recusadoTeste um fluxo completo de pagamento recusado.
+																740 text Experiência de compra
+																741 text Boa prática
+																742 text (título) Pagamento recusado
+																743 text Teste um fluxo completo de pagamento recusado.
+															744 list item (item de lista) Experiência de compraBoa práticaCancelamento do pedido via APIImplemente a API de cancelamento de pedidos para permitir cancelamentos diretamente da sua plataforma.
+																745 text Experiência de compra
+																746 text Boa prática
+																747 text (título) Cancelamento do pedido via API
+																748 text Implemente a API de cancelamento de pedidos para permitir cancelamentos diretamente da sua plataforma.
+															749 list item (item de lista) Experiência de compraBoa práticaPix Mercado PagoHabilite o Pix como método de pagamento para seus clientes brasileiros através da API interna do Mercado Pago.
+																750 text Experiência de compra
+																751 text Boa prática
+																752 text (título) Pix Mercado Pago
+																753 text Habilite o Pix como método de pagamento para seus clientes brasileiros através da API interna do Mercado Pago.
+															754 list item (item de lista) Experiência de compraBoa práticaPix diretamente por BacenHabilite o Pix como meio de pagamento para seus clientes no Brasil através do Banco Central (Bacen).
+																755 text Experiência de compra
+																756 text Boa prática
+																757 text (título) Pix diretamente por Bacen
+																758 text Habilite o Pix como meio de pagamento para seus clientes no Brasil através do Banco Central (Bacen).
+															759 list item (item de lista) TransacionalBoa práticaReembolsosGerencie reembolsos parciais ou totais usando nossa API refund.
+																760 text Transacional
+																761 text Boa prática
+																762 text (título) Reembolsos
+																763 text Gerencie reembolsos parciais ou totais usando nossa API refund.
+															764 list item (item de lista) TransacionalBoa práticaIdempotency-KeyUse a "Idempotency-Key" com um valor único no header "X-Idempotency-Key" para cada tentativa de criação de pedidos.
+																765 text Transacional
+																766 text Boa prática
+																767 text (título) Idempotency-Key
+																768 text Use a "Idempotency-Key" com um valor único no header "X-Idempotency-Key" para cada tentativa de criação de pedidos.
+															769 list item (item de lista) TransacionalBoa práticaLógica de backup das notificaçõesImplemente uma lógica para buscar pedidos pelo ID, em caso de problemas no recebimento das notificações Webhook.
+																770 text Transacional
+																771 text Boa prática
+																772 text (título) Lógica de backup das notificações
+																773 text Implemente uma lógica para buscar pedidos pelo ID, em caso de problemas no recebimento das notificações Webhook.
+															774 list item (item de lista) TransacionalBoa práticaIntegrator IDSe você for um desenvolvedor certificado do Programa de Parcerias, inclua seu Integrator ID.
+																775 text Transacional
+																776 text Boa prática
+																777 text (título) Integrator ID
+																778 text Se você for um desenvolvedor certificado do Programa de Parcerias, inclua seu Integrator ID.
+															779 list item (item de lista) SegurançaBoa práticaCertificados SSLImplemente um certificado SSL não autoassinado em seu site.
+																780 text Segurança
+																781 text Boa prática
+																782 text (título) Certificados SSL
+																783 text Implemente um certificado SSL não autoassinado em seu site.
+															784 list item (item de lista) SegurançaBoa práticaCertificados TLSImplemente um certificado TLS 1.2 ou superior em seu site e servidores.
+																785 text Segurança
+																786 text Boa prática
+																787 text (título) Certificados TLS
+																788 text Implemente um certificado TLS 1.2 ou superior em seu site e servidores.
+															789 list item (item de lista) SegurançaBoa práticaValidação 3DSGaranta a execução do fluxo 3DS enviando o campo config.online.transaction_security.validation com os valores "always" ou "on_fraud_risk", dependendo do risco da transação.
+																790 text Segurança
+																791 text Boa prática
+																792 text (título) Validação 3DS
+																793 text Garanta a execução do fluxo 3DS enviando o campo config.online.transaction_security.validation com os valores "always" ou "on_fraud_risk", dependendo do risco da transação.
+															794 list item (item de lista) EscalabilidadeBoa práticaManual de implentaçãoCrie um manual claro detalhando o processo de configuração da integração para agilizar e simplificar a integração de novos vendedores que implementam seu sistema.
+																795 text Escalabilidade
+																796 text Boa prática
+																797 text (título) Manual de implentação
+																798 text Crie um manual claro detalhando o processo de configuração da integração para agilizar e simplificar a integração de novos vendedores que implementam seu sistema.
+															799 list item (item de lista) EscalabilidadeBoa práticaUso de LogsImplemente o registro interno de logs no seu sistema. Isso ajuda a identificar possíveis erros na integração.
+																800 text Escalabilidade
+																801 text Boa prática
+																802 text (título) Uso de Logs
+																803 text Implemente o registro interno de logs no seu sistema. Isso ajuda a identificar possíveis erros na integração.
+															804 list item (item de lista) Conciliação financeiraBoa práticaRelatório "Liberações"Confira as taxas aplicadas às transações da sua conta.
+																805 text Conciliação financeira
+																806 text Boa prática
+																807 text (título) Relatório "Liberações"
+																808 text Confira as taxas aplicadas às transações da sua conta.
+															809 list item (item de lista) Conciliação financeiraBoa práticaRelatório "Dinheiro em conta"Confira as transações refletidas no saldo da sua conta.
+																810 text Conciliação financeira
+																811 text Boa prática
+																812 text (título) Relatório "Dinheiro em conta"
+																813 text Confira as transações refletidas no saldo da sua conta.
+															814 list item (item de lista) Conciliação financeiraBoa práticaReferência externa únicaCertifique-se de enviar uma referência externa única para cada pedido no campo "external_reference".
+																815 text Conciliação financeira
+																816 text Boa prática
+																817 text (título) Referência externa única
+																818 text Certifique-se de enviar uma referência externa única para cada pedido no campo "external_reference".
+											819 group (grupo)
+										820 tooltip (dica de ferramenta) Assistente
+										821 button (botão)

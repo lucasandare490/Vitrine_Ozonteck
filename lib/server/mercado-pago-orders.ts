@@ -16,6 +16,9 @@ export type OrdersCheckoutInput = {
   reference: string;
   description: string;
   method: 'pix' | 'boleto' | 'credit_card' | 'debit_card';
+  deviceId?: string;
+  items?: { code: string; title: string; quantity: number; unitPriceInCents: number; categoryId: 'fashion' | 'others' }[];
+  phone?: string;
   card?: { id: string; token: string; installments: number };
   payer: {
     email: string;
@@ -75,18 +78,33 @@ export function buildOrdersRequest(input: OrdersCheckoutInput): OrderRequest {
       || (input.method === 'debit_card' && card.installments !== 1)) {
       throw new Error('INVALID_CARD_PAYMENT');
     }
-    paymentMethod = { id: card.id, type: input.method, token: card.token, installments: card.installments };
+    paymentMethod = { id: card.id, type: input.method, token: card.token, installments: card.installments,
+      statement_descriptor: 'OZONTECK' };
   } else {
     throw new Error('UNSUPPORTED_PAYMENT_METHOD');
   }
+  const items = input.items?.map(item => {
+    if (!item.code || !item.title || !Number.isSafeInteger(item.quantity) || item.quantity < 1 || item.quantity > 100
+      || !['fashion', 'others'].includes(item.categoryId)) throw new Error('INVALID_ORDER_ITEM');
+    return { external_code: item.code, title: item.title, quantity: item.quantity,
+      unit_price: (positiveCents(item.unitPriceInCents) / 100).toFixed(2), category_id: item.categoryId };
+  });
+  if (input.items && (!input.items.length || input.items.reduce((total, item) => total + item.quantity * item.unitPriceInCents, 0) !== input.totalInCents)) {
+    throw new Error('ORDER_ITEMS_AMOUNT_MISMATCH');
+  }
+  const phoneDigits = input.phone?.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+  const phone = phoneDigits && /^\d{10,11}$/.test(phoneDigits)
+    ? { area_code: phoneDigits.slice(0, 2), number: phoneDigits.slice(2) } : undefined;
   return {
     type: 'online',
     processing_mode: 'automatic',
+    ...(input.card ? { capture_mode: 'automatic_async' } : {}),
     external_reference: input.reference,
     total_amount: amount,
     description: input.description,
     ...(input.card ? { config: { online: { transaction_security: { validation: 'on_fraud_risk', liability_shift: 'required' } } } } : {}),
-    payer: { ...input.payer, address: { ...address, state: federal_unit.toUpperCase() } },
+    ...(items ? { items } : {}),
+    payer: { ...input.payer, ...(phone ? { phone } : {}), address: { ...address, state: federal_unit.toUpperCase() } },
     transactions: { payments: [{ amount, payment_method: paymentMethod }] },
   };
 }

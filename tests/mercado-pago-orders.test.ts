@@ -49,7 +49,8 @@ test('Orders request uses decimal strings, new methods and state field', () => {
 test('card request requires token, method type and valid installments', () => {
   const card = { id: 'visa', token: 'fake-token', installments: 12 };
   const body = buildOrdersRequest({ ...input, method: 'credit_card', card });
-  assert.deepEqual(body.transactions?.payments?.[0].payment_method, { ...card, type: 'credit_card' });
+  assert.deepEqual(body.transactions?.payments?.[0].payment_method, { ...card, type: 'credit_card', statement_descriptor: 'OZONTECK' });
+  assert.equal(body.capture_mode, 'automatic_async');
   assert.throws(() => buildOrdersRequest({ ...input, method: 'credit_card' }), /INVALID_CARD/);
   assert.throws(() => buildOrdersRequest({ ...input, method: 'debit_card', card }), /INVALID_CARD/);
   assert.throws(() => buildOrdersRequest({ ...input, method: 'credit_card', card: { ...card, installments: 13 } }), /INVALID_CARD/);
@@ -61,6 +62,17 @@ test('request rejects invalid amounts and references', () => {
     assert.throws(() => buildOrdersRequest({ ...input, totalInCents }), /INVALID_ORDER_AMOUNT/);
   }
   assert.throws(() => buildOrdersRequest({ ...input, reference: '../order' }), /INVALID_ORDER_REFERENCE/);
+});
+
+test('provider items use exact charged cents, product identifiers and purchased quantity', () => {
+  const items = [{ code: 'A', title: 'Produto A', quantity: 3, unitPriceInCents: 333, categoryId: 'fashion' as const }];
+  const body = buildOrdersRequest({ ...input, items, phone: '+55 (81) 99999-1234' });
+  assert.deepEqual(body.items, [{ external_code: 'A', title: 'Produto A', quantity: 3, unit_price: '3.33', category_id: 'fashion' }]);
+  assert.deepEqual(body.payer?.phone, { area_code: '81', number: '999991234' });
+  assert.throws(() => buildOrdersRequest({ ...input, items: [{ ...items[0], unitPriceInCents: 334 }] }), /AMOUNT_MISMATCH/);
+  assert.throws(() => buildOrdersRequest({ ...input, items: [{ ...items[0], quantity: 1.5 }] }), /INVALID_ORDER_ITEM/);
+  assert.throws(() => buildOrdersRequest({ ...input, items: [] }), /AMOUNT_MISMATCH/);
+  assert.equal(buildOrdersRequest({ ...input, phone: 'invalid' }).payer?.phone, undefined);
 });
 
 test('all supported states map without converting pending into approval', () => {

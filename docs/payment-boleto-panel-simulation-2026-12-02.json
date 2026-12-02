@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-02T08:33:24.439Z",
+  "scope": "Independent read of the preexisting fictitious boleto after the official panel simulation; no shop database or payments",
+  "orderId": "ORDTST01M8TWEQC1RTYY5GAMHSVCJWY4",
+  "status": "processed",
+  "statusDetail": "accredited",
+  "transactions": [
+    {
+      "status": "processed",
+      "statusDetail": "accredited"
+    }
+  ],
+  "testSellerConfirmed": true
+}

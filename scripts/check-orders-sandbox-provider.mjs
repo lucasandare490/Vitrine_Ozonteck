@@ -90,6 +90,8 @@ for (const scenario of scenarios) {
     }
     const body = exported.buildOrdersRequest({ totalInCents: scenario.total, reference,
       description: 'Homologacao isolada Ozonteck', method: scenario.method, card,
+      items: [{ code: 'QA-PROVIDER', title: 'Produto ficticio de homologacao', quantity: 1, unitPriceInCents: scenario.total, categoryId: 'others' }],
+      phone: '11999991234',
       payer: { email: 'test_payer@example.com', first_name: scenario.holder, last_name: 'Teste',
         identification: { type: 'CPF', number: '12345678909' },
         address: { zip_code: '06233030', street_name: 'Rua de Teste', street_number: '123', neighborhood: 'Centro', city: 'Osasco', federal_unit: 'SP' } },

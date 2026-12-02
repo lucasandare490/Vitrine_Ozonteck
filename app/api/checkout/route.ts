@@ -27,6 +27,7 @@ const checkoutSchema = z.object({
   description: z.string().trim().max(500).optional().default('Compra na Vitrine Ozonteck'),
   payment_method_id: z.string().trim().min(1, 'Método de pagamento obrigatório'),
   payment_type_id: z.enum(['credit_card', 'debit_card']).optional(),
+  device_id: z.string().regex(/^[\x21-\x7e]{1,2048}$/).optional(),
   payer: z.object({
     email: z.string().email('E-mail com formato inválido'),
     first_name: z.string().trim().min(1).max(100),
@@ -351,6 +352,11 @@ export async function POST(request: Request) {
           const payment = await createOrdersPayment(supabaseAdmin, stored, {
             totalInCents, reference: idempotencyKey, description: sanitize(body.description), method,
             payer: body.payer,
+            deviceId: body.device_id,
+            phone: body.metadata.phone,
+            items: orderItems.map(item => ({ code: item.code, title: item.nome, quantity: item.qtd,
+              unitPriceInCents: Math.round(item.preco_unitario * 100),
+              categoryId: ['Cuidados Capilares', 'Perfumaria', 'Bem Estar'].includes(String(productsByCode.get(item.code)?.category)) ? 'fashion' : 'others' })),
             card: body.token ? { id: body.payment_method_id, token: body.token, installments: body.installments } : undefined,
           });
           const reconciled = await reconcileOrdersPayment(supabaseAdmin, stored, payment);

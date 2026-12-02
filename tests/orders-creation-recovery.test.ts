@@ -6,6 +6,24 @@ import vm from 'node:vm';
 import { buildOrdersRequest, normalizeOrdersResponse } from '../lib/server/mercado-pago-orders.ts';
 import { createOrderResponse } from '../lib/server/orders-creation.ts';
 const require=createRequire(import.meta.url),ts=require('typescript');
+
+test('device identifier is forwarded only in the SDK header options, preserving idempotency', async () => {
+  const calls: unknown[] = [];
+  const client = { create: async (options: unknown) => { calls.push(options); return { id: 'ORDDEVICEFIXTURE' }; }, get: async () => { throw new Error('Unexpected read'); } };
+  const body = buildOrdersRequest({ totalInCents: 999, reference: 'device-reference-fixture', description: 'Fixture', method: 'pix',
+    payer: { email: 'test@example.invalid', first_name: 'Test', last_name: 'Test', identification: { type: 'CPF', number: '12345678909' },
+      address: { zip_code: '50000000', street_name: 'Test', street_number: '1', neighborhood: 'Test', city: 'Recife', federal_unit: 'PE' } } });
+  const sdk = client as unknown as Parameters<typeof createOrderResponse>[0];
+  await createOrderResponse(sdk, body, 'device-reference-fixture', 'device-test_123');
+  assert.deepEqual(calls[0], { body, requestOptions: { idempotencyKey: 'device-reference-fixture', meliSessionId: 'device-test_123' } });
+  assert.equal('device_id' in body, false);
+  for (const invalid of ['bad\r\nheader', 'bad\u0000value', 'x'.repeat(2049), '']) await assert.rejects(() => createOrderResponse(sdk, body, 'device-reference-fixture', invalid), /INVALID_DEVICE_ID/);
+  assert.equal(calls.length, 1, 'Invalid identifiers never reach the provider');
+  await createOrderResponse(sdk, body, 'device-reference-fixture');
+  assert.deepEqual((calls[1] as {requestOptions: unknown}).requestOptions, { idempotencyKey: 'device-reference-fixture' });
+  await createOrderResponse(sdk, body, 'device-reference-fixture', 'a'.repeat(230) + '=');
+  assert.equal((calls[2] as {requestOptions: {meliSessionId: string}}).requestOptions.meliSessionId.length, 231);
+});
 async function fixture(error: unknown, patch: object={}) {
   const reads: string[]=[], configs: unknown[]=[];
   const order={id:'store-order-fixture',checkout_id:'checkout-reference-fixture',valor_total:9.99};

@@ -6,9 +6,13 @@ export async function createOrderResponse(
   client: Pick<Order, 'create' | 'get'>,
   body: Parameters<Order['create']>[0]['body'],
   reference: string,
+  deviceId?: string,
 ) {
+  // Never accept header control characters or store the device identifier.
+  if (deviceId !== undefined && !/^[\x21-\x7e]{1,2048}$/.test(deviceId)) throw new Error('INVALID_DEVICE_ID');
   try {
-    return { raw: await client.create({ body, requestOptions: { idempotencyKey: reference } }), recoveredId: undefined };
+    return { raw: await client.create({ body, requestOptions: { idempotencyKey: reference,
+      ...(deviceId ? { meliSessionId: deviceId } : {}) } }), recoveredId: undefined };
   } catch (error) {
     // A 402 may carry a declined order. Never settle from its error-body status.
     const data = error && typeof error === 'object' && 'data' in error ? error.data : null;

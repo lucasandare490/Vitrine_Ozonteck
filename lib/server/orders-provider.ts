@@ -55,7 +55,7 @@ export async function createOrdersPayment(db: SupabaseClient, order: StoredOrder
   if (error) throw new Error('PAYMENT_BINDING_UNAVAILABLE');
   const identity = await validateOrdersBinding(db, order);
   if (order.id_pagamento_mp) return readOrdersPayment(db, order);
-  const { raw, recoveredId } = await createOrderResponse(ordersClient(), body, order.checkout_id);
+  const { raw, recoveredId } = await createOrderResponse(ordersClient(), body, order.checkout_id, input.deviceId);
   return normalizeOrdersResponse(raw, { ...identity, ...(recoveredId ? { id: recoveredId } : {}) });
 }
 
