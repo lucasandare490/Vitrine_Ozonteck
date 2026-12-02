@@ -77,7 +77,7 @@ function CompactFooter({ checkout }: { checkout: boolean }) {
         <nav aria-label="Links auxiliares" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-xs font-bold text-slate-600 md:justify-end">
           <Link href="/" className="transition-colors hover:text-teal-700">Catálogo</Link>
           <Link href="/suporte" className="transition-colors hover:text-teal-700">Central de ajuda</Link>
-          <Link href="/instalar" className="transition-colors hover:text-teal-700">Instalar aplicativo</Link>
+          <Link href="/instalar" prefetch={false} className="transition-colors hover:text-teal-700">Instalar aplicativo</Link>
           <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-teal-700 transition-colors hover:text-teal-900">
             <MessageCircle size={15} aria-hidden="true" /> WhatsApp
           </a>
@@ -127,14 +127,14 @@ function FullFooter() {
             <ul className="space-y-3 text-sm text-slate-600">
               <li><Link href="/#catalogo" className="transition-colors hover:text-teal-700">Catálogo de produtos</Link></li>
               <li><Link href="/#loja-fisica" className="transition-colors hover:text-teal-700">Nossa loja física</Link></li>
-              <li><Link href="/sobre_cliente" className="transition-colors hover:text-teal-700">Conheça o consultor</Link></li>
+              <li><Link href="/sobre_cliente" prefetch={false} className="transition-colors hover:text-teal-700">Conheça o consultor</Link></li>
               <li><Link href="/suporte" className="transition-colors hover:text-teal-700">Central de ajuda</Link></li>
-              <li><Link href="/instalar" className="transition-colors hover:text-teal-700">Instalar aplicativo</Link></li>
+              <li><Link href="/instalar" prefetch={false} className="transition-colors hover:text-teal-700">Instalar aplicativo</Link></li>
             </ul>
             <div className="mt-7 border-t border-slate-200 pt-5">
               <h3 className="text-sm font-bold text-slate-900">Faça parte da equipe OZONTECK</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">Conheça a equipe de Rogério André para comprar para consumo ou atuar como distribuidor. O benefício de preço na loja depende de aprovação manual.</p>
-              <Link href="/junte-se-a-nos" className="mt-2 inline-flex min-h-11 items-center font-bold text-sm text-teal-800 action-link">Quero conhecer a rede</Link>
+              <Link href="/junte-se-a-nos" prefetch={false} className="mt-2 inline-flex min-h-11 items-center font-bold text-sm text-teal-800 action-link">Quero conhecer a rede</Link>
             </div>
           </nav>
 

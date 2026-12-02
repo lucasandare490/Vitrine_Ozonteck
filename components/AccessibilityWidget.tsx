@@ -204,6 +204,7 @@ export default function AccessibilityWidget() {
   useEffect(() => {
     const toggleMediaMute = () => document.querySelectorAll<HTMLMediaElement>('video, audio').forEach(m => m.muted = store.muteMedia);
     toggleMediaMute();
+    if (!store.muteMedia) return;
     const observer = new MutationObserver(toggleMediaMute);
     observer.observe(document.body, { childList: true, subtree: true });
     return () => observer.disconnect();
@@ -377,7 +378,7 @@ export default function AccessibilityWidget() {
 
     let styleEl = document.getElementById('ozk-a11y-static-styles');
     if (!styleEl) { styleEl = document.createElement('style'); styleEl.id = 'ozk-a11y-static-styles'; document.head.appendChild(styleEl); }
-    styleEl.textContent = globalCSS;
+    if (styleEl.textContent !== globalCSS) styleEl.textContent = globalCSS;
 
   }, [store, isMounted]);
 
@@ -481,6 +482,7 @@ export default function AccessibilityWidget() {
           className={`a11y-panel m-0 pointer-events-auto fixed w-[min(340px,calc(100vw-2rem))] sm:w-[380px] bg-white border border-slate-200 shadow-[0_20px_60px_rgba(0,0,0,0.15)] flex flex-col max-h-[85dvh] rounded-2xl overflow-hidden transition-transform duration-300 ease-out
           ${positionClasses.panel[pos]}
           ${isOpen ? 'translate-x-0 opacity-100' : positionClasses.panelClosed[pos]}`}>
+          {isOpen && <>
           
           <div className="bg-emerald-800 p-5 flex justify-between items-center text-white shrink-0">
             <div>
@@ -663,6 +665,7 @@ export default function AccessibilityWidget() {
             </button>
           </div>
 
+          </>}
         </dialog>
       </div>
     </>

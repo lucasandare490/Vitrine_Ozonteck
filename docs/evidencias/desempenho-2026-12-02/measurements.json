@@ -1,0 +1,544 @@
+{
+  "date": "2026-12-02T08:27:45.028Z",
+  "boundary": "Local production Lighthouse mobile lab with antivirus injection intact. Not field INP, physical devices, production publication or 100/100 certification. Staged diagnostic runs retained; only optimized is the final code.",
+  "sourceHashes": {
+    "app/login/page.tsx": "6657e6b43c6c36ccdaba527b04d1d08b9ab15a51416096550847b209af54a054",
+    "components/Storefront.tsx": "27564bf2b60afee5cbef4485206a19620a6f425d24826df4c7a07fa64316879f",
+    "components/StoreLocationMap.tsx": "979844f865d1c4707eaa2db545cbf64d4f37f0c530c1c32c6556da2f409ad58f",
+    "components/SecondFactorGate.tsx": "77706a064c3df6288269a097d435f191b1581bf14921ce567fc1e54d259fab82",
+    "components/ProductGallery.tsx": "6c164815a989d0a4f91ef833bf1cc46916ad9366fa865dce45b46ad1403ab939",
+    "components/AccessibilityWidget.tsx": "1c50fba7074265168f781c17c05d9e7477d77b15eb1934b8e803d5684a986f95",
+    "components/Footer.tsx": "697facaebcb2d357a5fa15694ba5cf1e549e941019f79aa258f9acebdf0d58b5",
+    "components/PaymentBrands.tsx": "15955f13b50cd139c894aa31a3a94b748e81751c74554edb65b80db665108479"
+  },
+  "rounds": [
+    {
+      "stage": "before",
+      "page": "home",
+      "version": "12.8.2",
+      "date": "2026-12-02T08:05:14.115Z",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      "scores": {
+        "performance": 70,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 6192.9965064297285,
+        "total-blocking-time": 120.5,
+        "cumulative-layout-shift": 0.06561360874848117
+      },
+      "firstPartyScriptTransferBytes": 388215,
+      "googleMapRelatedTransferBytes": 417093,
+      "injectedSecurityScript": [
+        {
+          "host": "gc.kis.v2.scr.kaspersky-labs.com",
+          "bytes": 245818,
+          "blockingMs": 2154
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "stage": "before",
+      "page": "product",
+      "version": "12.8.2",
+      "date": "2026-12-02T08:05:50.861Z",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      "scores": {
+        "performance": 69,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 5779.983485809504,
+        "total-blocking-time": 164.5,
+        "cumulative-layout-shift": 0
+      },
+      "firstPartyScriptTransferBytes": 382813,
+      "googleMapRelatedTransferBytes": 0,
+      "injectedSecurityScript": [
+        {
+          "host": "gc.kis.v2.scr.kaspersky-labs.com",
+          "bytes": 245818,
+          "blockingMs": 2137
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "stage": "before",
+      "page": "login",
+      "version": "12.8.2",
+      "date": "2026-12-02T08:06:10.990Z",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      "scores": {
+        "performance": 76,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 63
+      },
+      "metrics": {
+        "largest-contentful-paint": 5048.31225,
+        "total-blocking-time": 100,
+        "cumulative-layout-shift": 0.0001775750027374086
+      },
+      "firstPartyScriptTransferBytes": 287618,
+      "googleMapRelatedTransferBytes": 0,
+      "injectedSecurityScript": [
+        {
+          "host": "gc.kis.v2.scr.kaspersky-labs.com",
+          "bytes": 245818,
+          "blockingMs": 2106
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "stage": "after",
+      "page": "home",
+      "version": "12.8.2",
+      "date": "2026-12-02T08:09:54.572Z",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      "scores": {
+        "performance": 72,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 5311.133416126272,
+        "total-blocking-time": 116,
+        "cumulative-layout-shift": 0.06561360874848117
+      },
+      "firstPartyScriptTransferBytes": 389146,
+      "googleMapRelatedTransferBytes": 0,
+      "injectedSecurityScript": [
+        {
+          "host": "gc.kis.v2.scr.kaspersky-labs.com",
+          "bytes": 245818,
+          "blockingMs": 2136
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "stage": "after",
+      "page": "product",
+      "version": "12.8.2",
+      "date": "2026-12-02T08:10:26.197Z",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      "scores": {
+        "performance": 67,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 5841.948224896994,
+        "total-blocking-time": 205.5,
+        "cumulative-layout-shift": 0
+      },
+      "firstPartyScriptTransferBytes": 383744,
+      "googleMapRelatedTransferBytes": 0,
+      "injectedSecurityScript": [
+        {
+          "host": "gc.kis.v2.scr.kaspersky-labs.com",
+          "bytes": 245818,
+          "blockingMs": 2139
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "stage": "after",
+      "page": "login",
+      "version": "12.8.2",
+      "date": "2026-12-02T08:10:46.761Z",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      "scores": {
+        "performance": 74,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 63
+      },
+      "metrics": {
+        "largest-contentful-paint": 4986.231399999999,
+        "total-blocking-time": 163,
+        "cumulative-layout-shift": 0
+      },
+      "firstPartyScriptTransferBytes": 287653,
+      "googleMapRelatedTransferBytes": 0,
+      "injectedSecurityScript": [
+        {
+          "host": "gc.kis.v2.scr.kaspersky-labs.com",
+          "bytes": 245818,
+          "blockingMs": 2138
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "stage": "final",
+      "page": "home",
+      "version": "12.8.2",
+      "date": "2026-12-02T08:15:04.549Z",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      "scores": {
+        "performance": 73,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 5298.995648862573,
+        "total-blocking-time": 107.5,
+        "cumulative-layout-shift": 0.06561360874848117
+      },
+      "firstPartyScriptTransferBytes": 389163,
+      "googleMapRelatedTransferBytes": 0,
+      "injectedSecurityScript": [
+        {
+          "host": "gc.kis.v2.scr.kaspersky-labs.com",
+          "bytes": 245818,
+          "blockingMs": 2140
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "stage": "final",
+      "page": "product",
+      "version": "12.8.2",
+      "date": "2026-12-02T08:15:35.231Z",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      "scores": {
+        "performance": 70,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 5753.672148106704,
+        "total-blocking-time": 146.8131370378651,
+        "cumulative-layout-shift": 0.003105337216413752
+      },
+      "firstPartyScriptTransferBytes": 383761,
+      "googleMapRelatedTransferBytes": 0,
+      "injectedSecurityScript": [
+        {
+          "host": "gc.kis.v2.scr.kaspersky-labs.com",
+          "bytes": 245818,
+          "blockingMs": 2105
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "stage": "final",
+      "page": "login",
+      "version": "12.8.2",
+      "date": "2026-12-02T08:15:55.058Z",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      "scores": {
+        "performance": 75,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 63
+      },
+      "metrics": {
+        "largest-contentful-paint": 5105.27325,
+        "total-blocking-time": 101,
+        "cumulative-layout-shift": 0
+      },
+      "firstPartyScriptTransferBytes": 287670,
+      "googleMapRelatedTransferBytes": 0,
+      "injectedSecurityScript": [
+        {
+          "host": "gc.kis.v2.scr.kaspersky-labs.com",
+          "bytes": 245818,
+          "blockingMs": 2105
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "stage": "release",
+      "page": "home",
+      "version": "12.8.2",
+      "date": "2026-12-02T08:18:34.702Z",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      "scores": {
+        "performance": 71,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 5317.753496733183,
+        "total-blocking-time": 157.5,
+        "cumulative-layout-shift": 0.06561360874848117
+      },
+      "firstPartyScriptTransferBytes": 389163,
+      "googleMapRelatedTransferBytes": 0,
+      "injectedSecurityScript": [
+        {
+          "host": "gc.kis.v2.scr.kaspersky-labs.com",
+          "bytes": 245818,
+          "blockingMs": 2135
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "stage": "release",
+      "page": "product",
+      "version": "12.8.2",
+      "date": "2026-12-02T08:19:05.706Z",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      "scores": {
+        "performance": 69,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 5927.553134145699,
+        "total-blocking-time": 168.50000000000045,
+        "cumulative-layout-shift": 0
+      },
+      "firstPartyScriptTransferBytes": 383761,
+      "googleMapRelatedTransferBytes": 0,
+      "injectedSecurityScript": [
+        {
+          "host": "gc.kis.v2.scr.kaspersky-labs.com",
+          "bytes": 245818,
+          "blockingMs": 2136
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "stage": "release",
+      "page": "login",
+      "version": "12.8.2",
+      "date": "2026-12-02T08:19:25.713Z",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      "scores": {
+        "performance": 73,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 63
+      },
+      "metrics": {
+        "largest-contentful-paint": 4920.094647651889,
+        "total-blocking-time": 196,
+        "cumulative-layout-shift": 0.0001010808005035542
+      },
+      "firstPartyScriptTransferBytes": 287653,
+      "googleMapRelatedTransferBytes": 0,
+      "injectedSecurityScript": [
+        {
+          "host": "gc.kis.v2.scr.kaspersky-labs.com",
+          "bytes": 245818,
+          "blockingMs": 2142
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "stage": "optimized",
+      "page": "home",
+      "version": "12.8.2",
+      "date": "2026-12-02T08:25:58.369Z",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      "scores": {
+        "performance": 73,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 5244.621541441222,
+        "total-blocking-time": 94.99999999999955,
+        "cumulative-layout-shift": 0.0656443388607868
+      },
+      "firstPartyScriptTransferBytes": 389173,
+      "googleMapRelatedTransferBytes": 0,
+      "injectedSecurityScript": [
+        {
+          "host": "gc.kis.v2.scr.kaspersky-labs.com",
+          "bytes": 245818,
+          "blockingMs": 2137
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "stage": "optimized",
+      "page": "product",
+      "version": "12.8.2",
+      "date": "2026-12-02T08:26:21.483Z",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      "scores": {
+        "performance": 69,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 5429.745248664589,
+        "total-blocking-time": 184.71103648615326,
+        "cumulative-layout-shift": 0
+      },
+      "firstPartyScriptTransferBytes": 383771,
+      "googleMapRelatedTransferBytes": 0,
+      "injectedSecurityScript": [
+        {
+          "host": "gc.kis.v2.scr.kaspersky-labs.com",
+          "bytes": 245818,
+          "blockingMs": 2107
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "stage": "optimized",
+      "page": "login",
+      "version": "12.8.2",
+      "date": "2026-12-02T08:26:41.139Z",
+      "settings": {
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      "scores": {
+        "performance": 76,
+        "accessibility": 100,
+        "best-practices": 82,
+        "seo": 63
+      },
+      "metrics": {
+        "largest-contentful-paint": 4794.979499999999,
+        "total-blocking-time": 132,
+        "cumulative-layout-shift": 0.0001010808005035542
+      },
+      "firstPartyScriptTransferBytes": 287663,
+      "googleMapRelatedTransferBytes": 0,
+      "injectedSecurityScript": [
+        {
+          "host": "gc.kis.v2.scr.kaspersky-labs.com",
+          "bytes": 245818,
+          "blockingMs": 2108
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "tests": {
+    "unit": {
+      "pass": 225,
+      "fail": 0,
+      "conditionalHttpSkipped": 1
+    },
+    "components": {
+      "pass": 103,
+      "fail": 0
+    },
+    "mobilePerformanceCases": 28,
+    "isolatedProviderCheckout": "passed with current migrations and local MIME transport",
+    "paymentStockSql": "passed",
+    "initialHtml": "home, login, and primary product image preload verified before hydration"
+  },
+  "browser": {
+    "loginLayouts": [
+      {
+        "forms": 1,
+        "root": 305,
+        "route": "/login",
+        "width": 320
+      },
+      {
+        "forms": 1,
+        "root": 390,
+        "route": "/login",
+        "width": 390
+      },
+      {
+        "forms": 1,
+        "root": 1425,
+        "route": "/login",
+        "width": 1440
+      }
+    ],
+    "a11yMobile": {
+      "opened": true,
+      "escapeClosed": true,
+      "focusReturned": true
+    },
+    "a11yDesktop": {
+      "opened": true,
+      "modal": true,
+      "backdrop": "rgba(0, 0, 0, 0)",
+      "controls": 20
+    },
+    "catalogCombinedQuery": {
+      "q": "WO3",
+      "category": "Cuidados Capilares",
+      "order": "price-asc",
+      "renderedCards": 12
+    },
+    "map": {
+      "initialFrames": 0,
+      "afterStoreNavigationFrames": 1
+    },
+    "guestFavoriteModal": {
+      "opened": true,
+      "closed": true,
+      "submitted": false
+    }
+  }
+}

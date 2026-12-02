@@ -4,6 +4,8 @@ Estado: mudanças implementadas na prévia local, com revisão digital das rotas
 
 ## Continuidade e regras preservadas
 
+Rodada adicional de 2/12: otimizações e medições em [desempenho-mobile-2026-12-02.md](desempenho-mobile-2026-12-02.md), e revalidação de débito/boleto em [pagamentos-verificacao-2026-12-02.md](pagamentos-verificacao-2026-12-02.md). O débito de teste continua recusado pelo provedor; não foi declarado aprovado. As novas otimizações não equivalem a nota perfeita ou publicação.
+
 As referências foram encerradas pelo usuário. A preparação de 1/12 deixou de aguardar vídeos e evoluiu para implementação. Cabeçalho/busca do lote anterior foram preservados e integrados à nova composição. A correção de isolamento da sincronização das preferências de acessibilidade também foi mantida.
 
 Os cadastros anteriores de WO3, Supremo e Visaris permanecem com as informações verificadas dos rótulos e fontes oficiais. A composição integral ainda ilegível de alguns rótulos não foi inventada. Estoque provisório **9999** permanece uma decisão comercial válida, sem promessa de estoque físico ao cliente. Produtos, preços, permissões, RLS, provedores de pagamento e regras comerciais não foram alterados pelo redesign.

@@ -7,7 +7,8 @@ import { isRetiredProduct } from '@/lib/catalog-availability';
 import { isHiddenTestProduct as isTestProduct } from '@/lib/products';
 import { matchesPerfumeryVolume, type PerfumeryVolume } from '@/lib/perfumery-filter';
 
-import { useState, useEffect, useRef, ReactNode, Suspense, useMemo } from 'react';
+import { useState, useEffect, useRef, ReactNode, Suspense, useMemo, useCallback } from 'react';
+import dynamic from 'next/dynamic';
 import { supabase } from '@/lib/supabase';
 import ProductCard from '@/components/ProductCard';
 import MobileCatalogFilters from '@/components/MobileCatalogFilters';
@@ -17,9 +18,10 @@ import PaginatedGrid from '@/components/PaginatedGrid';
 import { MapPin, Phone, Heart, Search, MessageCircle, CheckCircle2, Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
-import LoginModal from '@/components/LoginModal';
+import StoreLocationMap from '@/components/StoreLocationMap';
 import type { User } from '@supabase/supabase-js';
 import type { Product } from '@/lib/data';
+const LoginModal = dynamic(() => import('@/components/LoginModal'));
 
 type PublicReview = {
   verificado?: boolean;
@@ -243,10 +245,19 @@ const AvaliacoesDaLoja = () => {
   );
 };
 
+function CatalogQuerySync({ onChange }: { onChange: (query: string, category: string, order: string) => void }) {
+  const params = useSearchParams();
+  useEffect(() => {
+    onChange(params.get('q') || '', params.get('categoria') || 'Todas', ['price-asc', 'price-desc'].includes(params.get('ordem') || '') ? params.get('ordem')! : 'name');
+    try { sessionStorage.setItem('ozonteck-catalog-context', `/${window.location.search}#catalogo`); } catch { /* Optional context only. */ }
+    if (params.get('q')) document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+  }, [params, onChange]);
+  return null;
+}
+
 function HomeContent() {
   const pricing = useStorePricing();
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [catalogError, setCatalogError] = useState('');
@@ -267,24 +278,13 @@ function HomeContent() {
     if (data) setFavorites(data.map((favorite) => favorite.produto_code));
   }
 
-  useEffect(() => {
-    const q = searchParams.get('q');
-    const timer = window.setTimeout(() => {
-      setSearchQuery(q ?? '');
-      setSelectedCategory(searchParams.get('categoria') || 'Todas');
-      setSort(['price-asc', 'price-desc'].includes(searchParams.get('ordem') || '') ? searchParams.get('ordem')! : 'name');
-      if (q) document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
-    }, 300);
-    return () => window.clearTimeout(timer);
-  }, [searchParams]);
-
-  useEffect(() => {
-    try { sessionStorage.setItem('ozonteck-catalog-context', `/${window.location.search}#catalogo`); } catch { /* Storage is optional. */ }
-  }, [searchParams]);
+  const syncQuery = useCallback((query: string, category: string, order: string) => {
+    setSearchQuery(query); setSelectedCategory(category); setSort(order);
+  }, []);
 
   const changeCatalog = (category: string, order = sort) => {
     setSelectedCategory(category); setSort(order); setPerfumeryVolume('all');
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(window.location.search);
     params.delete('page');
     if (category === 'Todas') params.delete('categoria'); else params.set('categoria', category);
     if (order === 'name') params.delete('ordem'); else params.set('ordem', order);
@@ -378,6 +378,7 @@ function HomeContent() {
 
   return (
     <>
+      <Suspense fallback={null}><CatalogQuerySync onChange={syncQuery} /></Suspense>
       <OzoneBackground />
 
       <section className="storefront-hero relative w-full pt-6 pb-8 sm:pt-16 sm:pb-20 z-10">
@@ -600,16 +601,7 @@ function HomeContent() {
             </div>
 
             <div className="w-full lg:w-7/12 h-[350px] sm:h-[450px] relative bg-slate-200 rounded-xl overflow-hidden border border-slate-200 shadow-sm">
-              <iframe 
-                src="https://maps.google.com/maps?q=R.%20da%20Uni%C3%A3o,%20295%20-%20Boa%20Vista,%20Recife%20-%20PE,%2050050-015&t=&z=16&ie=UTF8&iwloc=&output=embed" 
-                width="100%" 
-                height="100%" 
-                style={{ border: 0, position: 'absolute', top: 0, left: 0 }} 
-                allowFullScreen 
-                loading="lazy" 
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Localização Ozonteck Unidade Recife"
-              ></iframe>
+              <StoreLocationMap />
             </div>
 
           </div>
@@ -618,7 +610,7 @@ function HomeContent() {
 
       <AvaliacoesDaLoja />
       <GoogleStoreReviewsLink />
-      <LoginModal 
+      {isLoginModalOpen && <LoginModal
         isOpen={isLoginModalOpen} 
         message={loginModalMessage}
         onClose={() => setIsLoginModalOpen(false)} 
@@ -630,7 +622,7 @@ function HomeContent() {
           });
           window.dispatchEvent(new Event('atualizarFavoritos'));
         }} 
-      />
+      />}
     </>
   );
 }
@@ -639,9 +631,7 @@ export default function Home() {
   return (
     // ATENÇÃO AQUI: Removemos o overflow-hidden maldito que estava estragando o botão!
     <main className="storefront-page min-h-screen bg-[#FAFAFC] text-slate-900 selection:bg-teal-600 selection:text-white flex flex-col relative">
-      <Suspense fallback={<div className="min-h-screen bg-[#FAFAFC]"></div>}>
-        <HomeContent />
-      </Suspense>
+      <HomeContent />
     </main>
   );
 }

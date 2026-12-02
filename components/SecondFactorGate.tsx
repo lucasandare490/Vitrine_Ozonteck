@@ -37,7 +37,7 @@ export default function SecondFactorGate({ children }: { children: React.ReactNo
     return () => { stopped = true; clearTimeout(timer); subscription.unsubscribe(); };
   }, [check]);
 
-  const accountRoute = /^\/(conta|admin|login|lista)(\/|$)/.test(pathname);
+  const accountRoute = /^\/(conta|admin|lista)(\/|$)/.test(pathname);
   // Preserve the server-rendered storefront while the browser checks its session.
   if (state === 'allowed' || (state === 'loading' && !accountRoute)) return children;
   if (state === 'loading') return <main aria-busy="true" className="flex min-h-dvh flex-col bg-slate-50 text-slate-900">

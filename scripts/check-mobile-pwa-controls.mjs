@@ -212,3 +212,37 @@ test('favorites screen: a guest replaces the protected entry with login and neve
   assert.deepEqual(destinations, [['replace', '/login?redirect=%2Fconta%2Ffavoritos']]);
   assert.equal(queries, 0); harness.unmount();
 });
+
+for (const path of ['/', '/login', '/conta', '/admin', '/lista']) test(`session gate: ${path} preserves protected content while public entry renders immediately`, async () => {
+  let resolveSession;
+  const session = new Promise(resolve => { resolveSession = resolve; });
+  const harness = createComponentHarness('components/SecondFactorGate.tsx', {
+    supabase: { auth: { getSession: () => session, onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), mfa: { listFactors: async () => ({ data: { totp: [{ id: 'factor' }] }, error: null }) } } },
+    imports: { 'next/navigation': { usePathname: () => path }, '@/lib/mfa': { needsSecondFactor: async () => true }, 'lucide-react': { LoaderCircle: 'svg', ShieldCheck: 'svg' } },
+  });
+  const content = { type: 'protected-or-public-page', props: {} };
+  const initial = harness.render({ children: content });
+  assert.equal(initial === content, path === '/' || path === '/login');
+  harness.flushTimeouts(); resolveSession({ data: { session: { user: { id: 'qa' } } }, error: null }); await flushAsync();
+  assert.notEqual(harness.render({ children: content }), content, 'A required second factor still challenges on every route');
+  harness.unmount();
+});
+
+test('store map: no external iframe until nearby, observer disconnects and the frame keeps its label', () => {
+  let callback, observed = 0, disconnected = 0;
+  class Observer { constructor(fn) { callback = fn; } observe() { observed++; } disconnect() { disconnected++; } }
+  const harness = createComponentHarness('components/StoreLocationMap.tsx', {
+    window: { IntersectionObserver: Observer }, beforeEffects: tree => { tree.props.ref.current = {}; },
+  });
+  assert.equal(elements(harness.render(), 'iframe').length, 0); assert.equal(observed, 1);
+  callback([{ isIntersecting: false }]); assert.equal(elements(harness.render(), 'iframe').length, 0);
+  callback([{ isIntersecting: true }]); const frame = elements(harness.render(), 'iframe')[0];
+  assert.equal(frame.props.title, 'Localização Ozonteck Unidade Recife'); assert.equal(disconnected, 1);
+  harness.unmount(); assert.equal(disconnected, 2);
+});
+
+test('store map: manual loading remains available without IntersectionObserver', () => {
+  const harness = createComponentHarness('components/StoreLocationMap.tsx', {});
+  elements(harness.render(), 'button')[0].props.onClick();
+  assert.equal(elements(harness.render(), 'iframe').length, 1); harness.unmount();
+});

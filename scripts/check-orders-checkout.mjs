@@ -77,7 +77,7 @@ const adapter = {
     } },
   },
   async rpc(name, args) {
-    if (name === 'claim_customer_email') return { data: (await db.query('select * from claim_customer_email()')).rows };
+    if (name === 'claim_customer_email_v2') return { data: (await db.query('select * from claim_customer_email_v2()')).rows };
     assert.ok(Object.hasOwn(rpcArgs, name));
     const values = rpcArgs[name].map(key => dbValue(args[key]));
     const placeholders = values.map((_, i) => '$' + (i + 1)).join(',');
@@ -206,7 +206,9 @@ try {
   await db.exec(hardening.slice(hardening.indexOf('create or replace function public.liberar_reservas_expiradas()'), hardening.lastIndexOf('commit;')));
   for (const name of ['202610090001_affiliate_pricing','202610140001_order_changes','202610220001_payment_provider_binding',
     '202611010001_customer_email_outbox','202611040003_pickup_ready','202611070001_payment_cancellation_status',
-    '202611070002_atomic_order_change_reservation','202611070003_payment_partial_refund']) await db.exec(sql(name));
+    '202611070002_atomic_order_change_reservation','202611070003_payment_partial_refund',
+    '202611040004_support_tickets','202611040005_join_interests','202611280001_contact_notifications',
+    '202611280003_order_notification_kinds','202611300001_contact_delivery_completion']) await db.exec(sql(name));
   await db.query('insert into auth.users values($1,$2,now())', [customer,email]);
   await db.query("insert into profiles values($1,'admin')", [admin]);
   await db.query('insert into produtos values($1,$2,$3,9.99,1,false)', [code,'Produto QA','Cuidados']);
@@ -390,7 +392,7 @@ try {
   console.log('PASS partial test refund flagged review, full refund reached the queue, and neither returned stock or counted as a sale.');
 
   await deliver(); // queue drained
-  const { rows: sent } = await db.query("select event,id,attempts from customer_email_outbox where state='sent'");
+  const { rows: sent } = await db.query("select event,id,attempts,audience from customer_email_outbox where state='sent'");
   const expectedEvents = ['welcome','payment_approved','payment_rejected','order_shipped','refund_confirmed'];
   if (!creditOnly) expectedEvents.push('payment_pending','order_cancelled','order_changed','pickup_ready','order_delivered');
   for (const event of expectedEvents) {
@@ -401,12 +403,14 @@ try {
   for (const job of sent) {
     assert.equal(job.attempts, 1);
     const message = mailbox.find(message => message.messageId === '<' + job.id + '@shop.example.invalid>');
-    assert.equal(message?.to, email);
-    assert.deepEqual(message.envelope.to, [email]);
+    const recipient = job.audience === 'store' ? env.SMTP_USER : email;
+    assert.equal(message?.to, recipient);
+    assert.deepEqual(message.envelope.to, [recipient]);
     assert.ok(message.mime.includes('Message-ID: ' + message.messageId));
     assert.match(message.mime, /Content-Type: multipart\/alternative/i);
-    assert.ok(message?.html.includes('https://shop.example.invalid/conta'));
+    assert.ok(message?.html.includes('https://shop.example.invalid/' + (job.audience === 'store' ? 'admin' : 'conta')));
   }
+  assert.ok(sent.some(job => job.event === 'payment_approved' && job.audience === 'store'), 'The store also receives the approved test payment');
   console.log('PASS signed local webhook, shared account/audit filters and transactional mail in the local inbox.');
 } finally {
   localMailTransport.close();

@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-02T08:25:38.068Z",
+  "scope": "Read-only official payment-method catalog for verified test seller; catalog availability is not collector eligibility",
+  "testSellerConfirmed": true,
+  "debitMethods": [
+    {
+      "id": "debelo",
+      "type": "debit_card",
+      "status": "active"
+    }
+  ]
+}

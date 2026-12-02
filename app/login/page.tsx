@@ -293,8 +293,6 @@ export default function Login() {
     }
   };
 
-  if (!isMounted) return <div className="h-screen w-full bg-[#FAFAFC]" />;
-
   return (
     <main className="auth-page min-h-[calc(100dvh-116px)] lg:h-[calc(100dvh-80px)] w-full flex flex-col lg:flex-row bg-[#FAFAFC] lg:overflow-hidden">
       
