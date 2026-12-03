@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-03",
+  "mode": "applied",
+  "changes": [
+    {
+      "code": "CAP-WO3-EQ-300",
+      "labelVideo": "IMG_7816.MOV",
+      "descriptionHash": "1b5b474d5b0dee712dc4b35b1d74ed52f405255bcd676964c796b1b5b18ce87f"
+    },
+    {
+      "code": "CAP-WO3-DTX-300",
+      "labelVideo": "IMG_7814.MOV",
+      "descriptionHash": "9067f0f1a986ad550f8695848ad1ce2387c8c9088354c60794173a59a7017623"
+    },
+    {
+      "code": "CAP-WO3-LIP-300",
+      "labelVideo": "IMG_7818.MOV",
+      "descriptionHash": "03179f6e1d9fc6345e7d6126cc2a3bccf43cb538147fb7b30d7907659dd4e0ee"
+    },
+    {
+      "code": "CAP-WO3-AMR-300",
+      "labelVideo": "IMG_7819.MOV",
+      "descriptionHash": "3064e5cf113739d2f98e1c4ef9c37e485db4c541c05d0a79faf381311ae966f5"
+    },
+    {
+      "code": "CAP-WO3-HYD-300",
+      "labelVideo": "IMG_7815.MOV",
+      "descriptionHash": "7839f5befe14cf70d5157c4f96e0c5413de02b3c8c2e606aa49914a6cb8d1617"
+    },
+    {
+      "code": "CAP-WO3-PTN-300",
+      "labelVideo": "IMG_7817.MOV",
+      "descriptionHash": "bd33a9fc87da7aa2fd801ccd19cf5eecc9bfdaa891f0390fc95c45e358891374"
+    }
+  ],
+  "protectedCatalogUnchanged": true,
+  "source": "Six clearer 4K packaging videos supplied by Lucas in Arquivo.zip on 2026-12-02; individually transcribed visible INCI lists."
+}

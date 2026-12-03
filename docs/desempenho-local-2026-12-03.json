@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-03",
+  "tool": "Lighthouse 12.8.2",
+  "origin": "http://127.0.0.1:3017/produto/CAP-WO3-EQ-300",
+  "score": 65,
+  "runWarnings": [],
+  "metrics": {
+    "first-contentful-paint": 3450.4025672657385,
+    "largest-contentful-paint": 6210.11056521184,
+    "total-blocking-time": 277.80716386392805,
+    "cumulative-layout-shift": 0.0002184838341385115,
+    "speed-index": 3450.4025672657385
+  },
+  "interpretation": "Local diagnostic only. Different Chrome, machine and Lighthouse version from the public PageSpeed baseline; not a measured production score or a controlled before/after experiment.",
+  "layoutShiftElements": [
+    {
+      "selector": "div.product-actions > div > p.mt-1 > span.store-price",
+      "score": 0.0002184838341385115
+    }
+  ]
+}

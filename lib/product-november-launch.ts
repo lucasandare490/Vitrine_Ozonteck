@@ -1,6 +1,7 @@
 // Eight presentations approved for registration by Lucas on 2026-11-30.
 // Commercial prices and availability remain database-owned, never read from here.
 import type { Research } from './product-research.ts';
+import { productVideoLabels20261202, videoLabelPrecautions20261202 } from './product-video-labels-20261202.ts';
 
 type Section = NonNullable<Research['sections']>[number];
 export type LaunchProduct = {
@@ -113,6 +114,14 @@ for (const p of novemberLaunchProducts) {
   const dimensions = p.code === 'NUT-VISARIS' ? '5 × 11 × 5 cm' : p.code === 'P100-SUPREMO' ? '5,5 × 11 × 5,5 cm' : '5 × 22 × 5 cm';
   const weight = p.code === 'NUT-VISARIS' ? 110 : p.code === 'P100-SUPREMO' ? 330 : p.code.includes('-EQ-') || p.code.includes('-DTX-') ? 339 : 324;
   p.sections.push(section('Embalagem para transporte', `Dimensões (largura × altura × comprimento): ${dimensions}.`, `Peso logístico da unidade embalada: ${weight} g. Esse peso inclui a embalagem e não representa o conteúdo líquido.`));
+  const reviewedLabel = productVideoLabels20261202[p.code];
+  if (reviewedLabel) {
+    p.sections = p.sections.filter(item => !['Ingredientes destacados', 'Precauções'].includes(item.title));
+    p.sections.push(section('Composição (INCI)', reviewedLabel.ingredients.join(', ') + '.',
+      'Composição transcrita da embalagem apresentada. Confira também o rótulo da unidade recebida.'));
+    p.sections.push(section('Precauções', ...videoLabelPrecautions20261202));
+    p.missing = [];
+  }
 }
 
 export const novemberPublicContent = Object.fromEntries(novemberLaunchProducts.map(p => [p.code, {
@@ -121,7 +130,7 @@ export const novemberPublicContent = Object.fromEntries(novemberLaunchProducts.m
 
 export function applyNovemberLaunchContent(research: Record<string, Research>) {
   for (const p of novemberLaunchProducts) research[p.code] = {
-    checkedAt: '2026-11-30', level: p.code === 'NUT-VISARIS' || novemberHairLabels[p.code] ? 'label' : 'complementary',
+    checkedAt: productVideoLabels20261202[p.code] ? '2026-12-02' : '2026-11-30', level: p.code === 'NUT-VISARIS' || novemberHairLabels[p.code] ? 'label' : 'complementary',
     editorialReviewed: true, summary: p.summary, line: p.line, sections: p.sections,
     details: [], missing: p.missing,
     sources: [
@@ -130,6 +139,8 @@ export function applyNovemberLaunchContent(research: Record<string, Research>) {
     ],
     note: p.code === 'NUT-VISARIS'
       ? 'Transcrição das três fotos do frasco fornecidas por Lucas em 30/11/2026; fabricante, número e situação da notificação conferidos na Anvisa. Não equivale a certificação de lote.'
+      : productVideoLabels20261202[p.code]
+        ? `Rótulo conferido nos novos vídeos 4K de Arquivo.zip fornecidos por Lucas em 02/12/2026: ${productVideoLabels20261202[p.code].file}, quadro de composição em ${productVideoLabels20261202[p.code].seconds}s. Composição integral visível, modo de uso e precauções transcritos, sem inferir concentrações ou transferir ingredientes entre produtos.`
       : novemberHairLabels[p.code]
         ? `Rótulo conferido no vídeo ${novemberHairLabels[p.code].clip} fornecido por Lucas em 30/11/2026. pH, apresentação, modo de uso e precauções legíveis incorporados. Ingredientes apenas parciais, sem inferir a fórmula completa ou concentrações.`
         : 'Identidade e volume do catálogo oficial; descrição e uso cruzados com loja de revenda identificada. Não transpor fórmula dos produtos profissionais nem inferir ingredientes ou pH.',

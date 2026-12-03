@@ -1,0 +1,54 @@
+{
+  "reviewedOn": "2026-12-03",
+  "archive": {
+    "file": "Arquivo.zip",
+    "sha256": "56fdfe12bfec8baba667b423414731bdbecf8ca988b24c97de716e2adf358591"
+  },
+  "scope": "Visual review of six timestamp sequences and six full-resolution label crops; literal packaging transcription, no inferred concentrations.",
+  "videos": [
+    {
+      "code": "CAP-WO3-DTX-300",
+      "file": "IMG_7814.MOV",
+      "sha256": "198b1aa4c42ab30dc4fdbb3521d360ea1d8a160e786cca735502a74ad4f6fafd",
+      "compositionFrameSeconds": 18.19,
+      "ingredientCount": 43
+    },
+    {
+      "code": "CAP-WO3-HYD-300",
+      "file": "IMG_7815.MOV",
+      "sha256": "159337ec875e3a1bf060e93e42ec3d0f62d4a73f03ef6bf1bf5af8e6c8480c22",
+      "compositionFrameSeconds": 12.34,
+      "ingredientCount": 36
+    },
+    {
+      "code": "CAP-WO3-EQ-300",
+      "file": "IMG_7816.MOV",
+      "sha256": "d1266e9ad668f003fcf712dabd05734575ab66c4e8c315295406b9408c434058",
+      "compositionFrameSeconds": 14.74,
+      "ingredientCount": 39
+    },
+    {
+      "code": "CAP-WO3-PTN-300",
+      "file": "IMG_7817.MOV",
+      "sha256": "3a34c53e0c7cce69634eec0377a21fcb70c8f19aaeb08cbb1f3cf06ea14f59ee",
+      "compositionFrameSeconds": 14.52,
+      "ingredientCount": 40
+    },
+    {
+      "code": "CAP-WO3-LIP-300",
+      "file": "IMG_7818.MOV",
+      "sha256": "7c599ffa1e78e14d71dcce2e7b3c650745dfdd7e846cec44b467c8a84c367701",
+      "compositionFrameSeconds": 11.93,
+      "ingredientCount": 37
+    },
+    {
+      "code": "CAP-WO3-AMR-300",
+      "file": "IMG_7819.MOV",
+      "sha256": "0beaba6da4a66d3da4483a46c44b7ffed1b3a1c3eaa6c9acc18bf401fce198b1",
+      "compositionFrameSeconds": 10.82,
+      "ingredientCount": 52
+    }
+  ],
+  "originalFilesUnchanged": true,
+  "rawVideosPublished": false
+}

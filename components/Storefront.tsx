@@ -389,9 +389,14 @@ function HomeContent() {
 
       <section id="catalogo" className="max-w-[1800px] mx-auto px-5 sm:px-10 lg:px-16 pb-20 relative z-10 w-full min-h-[400px] scroll-mt-20">
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center py-16 opacity-50">
-            <div className="w-10 h-10 border-4 border-teal-200 border-t-teal-600 rounded-full animate-spin mb-4"></div>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">A carregar loja...</p>
+          <div aria-busy="true">
+            <p role="status" className="mb-5 min-h-11 content-center text-sm font-semibold text-slate-600">Carregando produtos…</p>
+            <div aria-hidden="true" className="catalog-product-grid grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-12 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7">
+              {Array.from({ length: 12 }, (_, index) => <div key={index} className="overflow-hidden rounded-2xl border border-slate-100 bg-white animate-pulse motion-reduce:animate-none">
+                <div className="aspect-square bg-slate-100" />
+                <div className="space-y-3 p-3"><div className="h-3 w-1/2 rounded bg-slate-100" /><div className="h-8 rounded bg-slate-100" /><div className="h-5 w-2/3 rounded bg-slate-100" /><div className="h-11 rounded-xl bg-teal-50" /></div>
+              </div>)}
+            </div>
           </div>
         ) : catalogError ? <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6"><p role="alert" className="text-sm text-slate-800">{catalogError}</p><button type="button" className="action-link mt-4" onClick={() => setReloadCatalog(value => value + 1)}>Carregar produtos novamente</button></div> : (
           <>

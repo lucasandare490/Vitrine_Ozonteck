@@ -49,7 +49,7 @@ export default function ProductActions({ product: original }: { product: Product
           <button type="button" aria-label="Aumentar quantidade" disabled={selected >= limit} onClick={() => setQuantity(selected + 1)} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-teal-900 hover:bg-white focus-visible:outline-teal-700 disabled:opacity-35"><Plus size={17} /></button>
         </div>
       </div>
-      <p className="text-sm text-slate-600">Subtotal <strong className="block text-lg text-slate-900">{pricing.ready ? formatPrice(product.price * selected) : 'Consultando preço…'}</strong></p>
+      <p className="min-w-[9rem] text-sm text-slate-600">Subtotal <strong className="block min-h-7 text-lg text-slate-900">{pricing.ready ? formatPrice(product.price * selected) : <span className="text-sm">Consultando preço…</span>}</strong></p>
     </div>
     <div className="space-y-2.5">
       <button type="button" disabled={!mounted || limit === 0 || !pricing.ready} onClick={add} className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-teal-800 px-4 py-3.5 font-bold text-white shadow-[0_6px_20px_-8px_rgba(15,118,110,.65)] transition-colors hover:bg-teal-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 disabled:opacity-50"><ShoppingBag size={20} />{limit === 0 && stock > 0 ? 'Limite do carrinho atingido' : 'Adicionar ao carrinho'}</button>
