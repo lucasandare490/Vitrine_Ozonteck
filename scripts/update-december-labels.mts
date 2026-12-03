@@ -39,4 +39,3 @@ try {
   console.log(JSON.stringify(report));
 }catch(error){await db.query('rollback').catch(()=>{});console.error('LABEL_UPDATE_FAILED',error instanceof Error&&/^[A-Z_]+$/.test(error.message)?error.message:'CHECK_CONNECTION_OR_PRECONDITIONS');process.exitCode=1;}
 finally{await db.end();}
-

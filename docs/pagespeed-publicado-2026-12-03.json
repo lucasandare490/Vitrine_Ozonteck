@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-03",
+  "commit": "bd8eeae",
+  "deploy": "https://app.netlify.com/projects/ozonteck-recife/deploys/6b10e81fded57297e12bbe9c",
+  "observedState": "published",
+  "source": "Completed Google PageSpeed Insights rendered reports read through the browser",
+  "version": "Lighthouse 13.6.0 / HeadlessChromium 157.0.8103.38",
+  "settings": "Moto G Power emulated; slow 4G; initial navigation",
+  "runs": [
+    {
+      "page": "home",
+      "reportUrl": "https://pagespeed.web.dev/analysis/https-ozonteck-recife-netlify-app/64vb4ppdvsfh3dm47dl5bh?form_factor=mobile",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "fcpMs": 901,
+      "lcpMs": 2621,
+      "tbtMs": 20,
+      "clsDisplayed": 0,
+      "speedIndexMs": 1475
+    },
+    {
+      "page": "product",
+      "reportUrl": "https://pagespeed.web.dev/analysis/https-ozonteck-recife-netlify-app-produto-CAP-WO3-EQ-300/ghtny8c2niwkhw57wf3sbj?form_factor=mobile",
+      "scores": {
+        "performance": 95,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "fcpMs": 938,
+      "lcpMs": 2569,
+      "tbtMs": 158,
+      "clsDisplayed": 0.001,
+      "speedIndexMs": 3025
+    }
+  ],
+  "target100BothReached": false,
+  "interpretation": "Single samples are variable. Prior sample was home99/product94. CLS improved from .066/.075 to 0/.001; home score is lower in this sample, not hidden as an overall win.",
+  "discardedExperiment": {
+    "option": "Next experimental.inlineCss",
+    "published": false,
+    "reason": "In this application it duplicates the shared CSS in the initial HTML and RSC payload; gzip product HTML increased from 27430 to 82917 bytes and local diagnostic score fell from65 to54. CSS cannot be cached separately across pages.",
+    "localOnly": true
+  }
+}

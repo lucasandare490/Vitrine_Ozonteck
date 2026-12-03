@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-03",
+  "commit": "bd8eeae",
+  "deploy": "https://app.netlify.com/projects/ozonteck-recife/deploys/6b10e81fded57297e12bbe9c",
+  "observedState": "published",
+  "checks": [
+    {
+      "code": "CAP-WO3-DTX-300",
+      "status": 200,
+      "ingredientsVerified": 43,
+      "fullCompositionInDeliveredHtml": true
+    },
+    {
+      "code": "CAP-WO3-HYD-300",
+      "status": 200,
+      "ingredientsVerified": 36,
+      "fullCompositionInDeliveredHtml": true
+    },
+    {
+      "code": "CAP-WO3-EQ-300",
+      "status": 200,
+      "ingredientsVerified": 39,
+      "fullCompositionInDeliveredHtml": true
+    },
+    {
+      "code": "CAP-WO3-PTN-300",
+      "status": 200,
+      "ingredientsVerified": 40,
+      "fullCompositionInDeliveredHtml": true
+    },
+    {
+      "code": "CAP-WO3-LIP-300",
+      "status": 200,
+      "ingredientsVerified": 37,
+      "fullCompositionInDeliveredHtml": true
+    },
+    {
+      "code": "CAP-WO3-AMR-300",
+      "status": 200,
+      "ingredientsVerified": 52,
+      "fullCompositionInDeliveredHtml": true
+    }
+  ]
+}

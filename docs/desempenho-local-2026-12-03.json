@@ -17,5 +17,10 @@
       "selector": "div.product-actions > div > p.mt-1 > span.store-price",
       "score": 0.0002184838341385115
     }
-  ]
+  ],
+  "home": {
+    "score": 78,
+    "cls": 0,
+    "warnings": []
+  }
 }

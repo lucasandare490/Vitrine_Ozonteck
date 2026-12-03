@@ -23,3 +23,16 @@ A imagem principal usa qualidade 50 no otimizador já configurado; o zoom contin
 - Diagnóstico local Lighthouse 12.8.2: desempenho 65, CLS 0,000218. A máquina e a versão diferem do PageSpeed público; não se apresenta esse resultado como nota de produção ou comparação causal. [Métricas completas](desempenho-local-2026-12-03.json).
 
 A medição pública anterior permanece 99 na home e 94 no produto. Esses valores não são substituídos por promessa de 100: a nova publicação e sua medição externa devem ser registradas abaixo quando concluídas. Não houve teste em aparelho físico, pagamento real ou novo envio de e-mail nesta revisão.
+
+## Publicação e medição concluídas
+
+O lote `bd8eeae` foi confirmado como publicado na Netlify. Os 247 ingredientes das seis listas foram conferidos no HTML público dos seis produtos, todos com resposta HTTP 200. [Verificação pública](rotulos-publicados-2026-12-03.json).
+
+| Página | Desempenho | Acessibilidade automática | Boas práticas | SEO | LCP | TBT | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Home | 97 | 100 | 100 | 100 | 2,621 s | 20 ms | 0 |
+| Produto Equilibrium | 95 | 100 | 100 | 100 | 2,569 s | 158 ms | 0,001 |
+
+[Medições públicas completas e links dos relatórios](pagespeed-publicado-2026-12-03.json). A meta de desempenho 100 nas duas páginas não foi atingida. Na amostra anterior eram 99/94; nesta, 97/95. O deslocamento caiu de 0,066/0,075 para 0/0,001. Não se apresenta isso como aumento geral das duas notas, nem se escolhe somente o maior resultado. As medições são amostras variáveis, não certificações. O LCP continua acima de 2,5 s por 121 ms e 69 ms nas respectivas amostras.
+
+Também foi avaliada, somente na prévia, a opção documentada `experimental.inlineCss`. Ela retirou duas requisições de CSS, mas elevou o HTML comprimido do produto de 27.430 para 82.917 bytes, eliminou o cache separado dos estilos e piorou a medição local de 65 para 54. Foi descartada e não publicada; a configuração original foi restaurada. A meta 100 permanece uma otimização não atingida, não uma tarefa que foi transferida ao usuário.
