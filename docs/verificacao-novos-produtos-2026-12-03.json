@@ -1,0 +1,106 @@
+{
+  "checkedOn": "2026-12-03",
+  "origin": "https://ozonteck-recife.netlify.app",
+  "publicRows": 8,
+  "results": [
+    {
+      "code": "CAP-WO3-EQ-300",
+      "publicRowVisible": true,
+      "pageStatus": 200,
+      "identityRendered": true,
+      "descriptionRendered": true,
+      "optimizedImageStatus": 200,
+      "optimizedImageType": "image/webp",
+      "labelInformationRendered": true,
+      "inSitemap": true,
+      "documentaryGaps": []
+    },
+    {
+      "code": "CAP-WO3-DTX-300",
+      "publicRowVisible": true,
+      "pageStatus": 200,
+      "identityRendered": true,
+      "descriptionRendered": true,
+      "optimizedImageStatus": 200,
+      "optimizedImageType": "image/webp",
+      "labelInformationRendered": true,
+      "inSitemap": true,
+      "documentaryGaps": []
+    },
+    {
+      "code": "CAP-WO3-LIP-300",
+      "publicRowVisible": true,
+      "pageStatus": 200,
+      "identityRendered": true,
+      "descriptionRendered": true,
+      "optimizedImageStatus": 200,
+      "optimizedImageType": "image/webp",
+      "labelInformationRendered": true,
+      "inSitemap": true,
+      "documentaryGaps": []
+    },
+    {
+      "code": "CAP-WO3-AMR-300",
+      "publicRowVisible": true,
+      "pageStatus": 200,
+      "identityRendered": true,
+      "descriptionRendered": true,
+      "optimizedImageStatus": 200,
+      "optimizedImageType": "image/webp",
+      "labelInformationRendered": true,
+      "inSitemap": true,
+      "documentaryGaps": []
+    },
+    {
+      "code": "CAP-WO3-HYD-300",
+      "publicRowVisible": true,
+      "pageStatus": 200,
+      "identityRendered": true,
+      "descriptionRendered": true,
+      "optimizedImageStatus": 200,
+      "optimizedImageType": "image/webp",
+      "labelInformationRendered": true,
+      "inSitemap": true,
+      "documentaryGaps": []
+    },
+    {
+      "code": "CAP-WO3-PTN-300",
+      "publicRowVisible": true,
+      "pageStatus": 200,
+      "identityRendered": true,
+      "descriptionRendered": true,
+      "optimizedImageStatus": 200,
+      "optimizedImageType": "image/webp",
+      "labelInformationRendered": true,
+      "inSitemap": true,
+      "documentaryGaps": []
+    },
+    {
+      "code": "P100-SUPREMO",
+      "publicRowVisible": true,
+      "pageStatus": 200,
+      "identityRendered": true,
+      "descriptionRendered": true,
+      "optimizedImageStatus": 200,
+      "optimizedImageType": "image/webp",
+      "labelInformationRendered": true,
+      "inSitemap": true,
+      "documentaryGaps": [
+        "Ingredientes integrais, pirâmide olfativa e advertências do rótulo.",
+        "Preço de consultor próprio desta apresentação; permanece no preço comum até definição."
+      ]
+    },
+    {
+      "code": "NUT-VISARIS",
+      "publicRowVisible": true,
+      "pageStatus": 200,
+      "identityRendered": true,
+      "descriptionRendered": true,
+      "optimizedImageStatus": 200,
+      "optimizedImageType": "image/webp",
+      "labelInformationRendered": true,
+      "inSitemap": true,
+      "documentaryGaps": []
+    }
+  ]
+}

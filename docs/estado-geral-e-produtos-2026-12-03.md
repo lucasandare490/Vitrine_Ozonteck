@@ -1,0 +1,62 @@
+# Estado geral conferido — 03/12/2026
+
+Este registro consolida o repositório atual, as evidências das entregas de 1 a 3/12 e a conferência pública de hoje. Não transforma testes anteriores em novas execuções nem certifica cada combinação de conta, navegador e aparelho.
+
+## Produtos novos: oito cadastros conferidos em produção
+
+A nova execução de `verify-november-products.mts` usou o endereço público. Passaram os oito registros, oito páginas, oito fotos otimizadas e oito entradas no sitemap. Os seis rótulos WO3 também passaram por nova consulta de correspondência das descrições salvas, sem qualquer gravação necessária.
+
+| Produto | Cadastro, página e foto | Informações |
+| --- | --- | --- |
+| WO3 Shampoo Equilibrium 300 ml | Conferidos | Composição integral legível, pH, uso e precauções incorporados |
+| WO3 Shampoo Detox 300 ml | Conferidos | Composição integral legível, pH, uso e precauções incorporados |
+| WO3 Máscara Amino Repair 300 ml | Conferidos | Composição integral legível, pH, etapa, uso e precauções incorporados |
+| WO3 Máscara Protein Force 300 ml | Conferidos | Composição integral legível, pH, etapa, uso e precauções incorporados |
+| WO3 Máscara Lipid Control 300 ml | Conferidos | Composição integral legível, pH, etapa, uso e precauções incorporados |
+| WO3 Máscara Hydra Balance 300 ml | Conferidos | Composição integral legível, pH, etapa, uso e precauções incorporados |
+| Visaris 60 cápsulas de 590 mg | Conferidos | Ingredientes, informação nutricional, uso, advertências e identificação transcritos das fotos anteriores |
+| Supremo Elixir 100 ml | Conferidos | Conteúdo confirmado publicado; faltam ingredientes integrais, pirâmide olfativa, advertências específicas do rótulo e preço próprio de consultor |
+
+Supremo permanece no preço comum até definição comercial. Não foi copiada fórmula/preço da apresentação de 17 ml. Estoque provisório 9999 permanece conforme a decisão do usuário e não é anunciado como promessa de quantidade física. Evidência: [verificação pública dos oito produtos](verificacao-novos-produtos-2026-12-03.json).
+
+O catálogo inteiro não pode ser considerado integralmente documentado só porque estes oito cadastros estão publicados. O registro editorial atual de 115 apresentações ainda contém 108 marcações de informação documental faltante. Parte dessas marcações é genérica/histórica; a contagem não significa 108 páginas quebradas nem demonstra que todas as informações públicas estejam ausentes. Ela impede declarar que todos os rótulos e fórmulas do catálogo foram integralmente confirmados. Nenhuma marcação foi apagada para fabricar conclusão.
+
+## Funções e publicação: o que está demonstrado
+
+| Área solicitada | Estado e evidência |
+| --- | --- |
+| Versão atual | Lote `bd8eeae` confirmado publicado em 3/12; documentação posterior `4e53bc4` não disparou nova publicação. As revisões anteriores de interface e integração fazem parte deste histórico, não são aplicações separadas. |
+| Mobile da loja | Navegação inferior, busca, categorias/filtros, cards, ficha, carrinho, conta e formulários implementados; revisão digital documentada em várias larguras. |
+| Mobile administrativo | Dez telas revisadas em nove larguras; buscas, menu, edição com cancelamento, tabelas, benefício e tema conferidos dentro do escopo documentado. |
+| Acessibilidade | Widget mobile reformulado; fundo verde indevido no desktop corrigido; foco, Escape e texto ampliado conferidos. Não é certificação integral de acessibilidade. |
+| Preço com benefício | Nome preservado; preço comum riscado, preço reduzido em verde e percentual quando há desconto; consulta e autorização de preço continuam no servidor. |
+| Administração, cliente e suporte | Sinais privados conectam listas, pedidos, benefício, catálogo, suporte, avaliações e lembretes; recuperação periódica mantida. Prova entre duas contas em 1/12 mostrou a resposta no cliente em 1.205 ms sem recarregar. |
+| E-mails | Abertura e resposta de suporte tiveram entregas reais para cliente e loja, fila conferida, sem duplicar os envios. Outras ramificações têm verificações próprias de código/SQL; não se declara entrega real de todos os eventos por essa única prova. |
+| Mercado Pago | Nota oficial registrada em 2/12: 100/100 em homologação, zero requisitos/recomendações pendentes; crédito, boleto, notificações e proteções conferidos nos escopos documentados. Não é prova de liquidação financeira real de todas as modalidades. |
+| Débito | Consulta sem cobrança identificou Elo Débito ativo na conta real. A aprovação de uma compra real não foi demonstrada. Não foi identificada uma configuração adicional que o usuário precise alterar. |
+| PWA | Manifesto, ícones, atualização, offline e exclusão de dados dinâmicos do cache verificados digitalmente; instalação e interação em aparelhos físicos permanecem distintas. |
+| Nome e identidade | Título atual conferido no navegador: Ozonteck Recife. Na home aberta hoje não apareceu o selo Powered by Netlify. O endereço continua sendo ozonteck-recife.netlify.app; nenhum domínio próprio foi contratado. |
+| Google | Identidade técnica e sitemap configurados; o aceite do sitemap e as tentativas de rastreamento estão documentados. Nome e posição nos resultados são determinados pelo Google. Não foi feita nova consulta ao Search Console hoje. |
+
+Fontes de implementação e verificações: [integração real](integracao-adm-cliente-2026-12-01.md), [mobile](redesign-mobile-revisao-2026-12-02.md), [fechamento](fechamento-consolidado-2026-12-02.md), [pagamentos](mercadopago-configuracao-2026-12-02.md).
+
+## Por que desempenho não está em 100
+
+A medição pública mais recente, feita na entrega de 3/12, registrou 97 na home e 95 em Equilibrium, com 100 em acessibilidade automatizada, boas práticas e SEO nas duas. O conteúdo principal apareceu em 2,621 s e 2,569 s; o produto registrou 158 ms de bloqueio de execução. Isso ainda permite otimização e não foi chamado de perfeição.
+
+A nota é calculada por métricas de laboratório e varia com as condições; não representa a porcentagem de funcionalidades prontas. Não existe demonstração de que 100 seja impossível, mas ele também não foi atingido. Não se promete uma nota fixa para qualquer rede ou aparelho. [Documentação oficial sobre cálculo e variação](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/).
+
+A alternativa de embutir todos os estilos foi testada localmente e descartada: aumentava o HTML comprimido do produto de 27.430 para 82.917 bytes, perdia cache separado dos estilos e piorou a medição local. Ela não foi publicada. [Resultados e limites](rotulos-desempenho-2026-12-03.md).
+
+## O que não está declarado 100% concluído
+
+- Meta de desempenho 100 nas duas páginas: não atingida; é otimização técnica, não tarefa transferida ao usuário.
+- Informação integral de todos os produtos: não comprovada; há lacunas documentais, incluindo as específicas de Supremo acima.
+- Nome/posição no Google: processamento e escolha externos. Um nome correto no código não força primeiro lugar.
+- Um domínio próprio sem netlify.app: não contratado/configurado; não é necessário para o site atual funcionar.
+- Instalação e uso em iPhone/Android físicos: revisão digital feita; validação física ainda não realizada pelo agente.
+- Liquidação real de todas as modalidades: não foi criada cobrança real para fabricar essa prova.
+- Histórico sem comprovantes de pagamento e categorias antigas sem backup: não reconstruído por suposição, não excluído nem aprovado artificialmente.
+- Pesquisa futura com clientes: posterior ao desenvolvimento, não requisito impeditivo desta entrega.
+
+Assim, é correto reconhecer as funcionalidades implementadas, publicadas e testadas nos escopos acima. Não é correto dizer que absolutamente todas as demandas do histórico e todas as validações do site já terminaram em 100%.
