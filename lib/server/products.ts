@@ -2,6 +2,7 @@ import 'server-only';
 import { cache } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import type { Product } from '@/lib/data';
+import { catalogImage } from '@/lib/catalog-image';
 import { getProductResearch } from '@/lib/product-research';
 import { isHiddenTestProduct as isTestProduct } from '@/lib/products';
 import { isRetiredProduct } from '@/lib/catalog-availability';
@@ -15,27 +16,27 @@ export function catalogClient() {
 
 type CatalogRow = {
   id: string; code: string; name: string; category: string;
-  description: string | null; price: number; image_url: string | null; estoque: number | null;
+  description?: string | null; price: number; image_url: string | null; estoque: number | null;
 };
-const columns = 'id, code, name, category, description, price, image_url, estoque';
+const cardColumns = 'id, code, name, category, price, image_url, estoque';
 function mapProduct(row: CatalogRow): Product {
   const price = Number(row.price);
   if (!Number.isFinite(price) || price < 0) throw new Error('Preço indisponível.');
   return { id: row.id, code: row.code, name: row.name, category: row.category,
-    description: row.description || '', price, imagePlaceholder: row.image_url || '',
+    description: row.description || '', price, imagePlaceholder: catalogImage(row.image_url),
     estoque: Math.max(0, row.estoque || 0) };
 }
 
 export const getProduct = cache(async (code: string): Promise<Product | null> => {
   if (!code || code.length > 200) return null;
-  const { data, error } = await catalogClient().from('produtos').select(columns)
+  const { data, error } = await catalogClient().from('produtos').select(`${cardColumns}, description`)
     .eq('code', code).eq('is_deleted', false).maybeSingle();
   if (error) throw new Error('Não foi possível consultar o catálogo.');
   return data && !isRetiredProduct(data) && !isTestProduct(data) ? mapProduct(data) : null;
 });
 
 export async function getRelatedProducts(product: Product) {
-  const { data, error } = await catalogClient().from('produtos').select(columns)
+  const { data, error } = await catalogClient().from('produtos').select(cardColumns)
     .eq('is_deleted', false).eq('category', product.category).neq('id', product.id)
     .order('code').limit(100);
   if (error) return [];

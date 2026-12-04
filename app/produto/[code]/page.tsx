@@ -78,7 +78,7 @@ export default async function ProductPage({ params }: Props) {
           <section className="overflow-hidden rounded-[2rem] border border-teal-900/10 bg-white shadow-[0_16px_55px_-30px_rgba(15,76,71,.3)]" aria-labelledby="purchase-title">
             <div className="flex items-center gap-2 bg-teal-950 px-6 py-3 text-white"><ShoppingLabel /><h2 id="purchase-title" className="text-[11px] font-semibold uppercase tracking-[.16em]">Sua escolha, com cuidado</h2></div>
             <div className="p-5 sm:p-7">
-              <ProductActions product={product} />
+              <ProductActions product={{ id: product.id, code: product.code, name: product.name, price: product.price, estoque: product.estoque }} />
               {teaser && <p className="mt-5 border-t border-slate-100 pt-5 text-sm leading-relaxed text-slate-600">{teaser}<a href="#details-title" className="ml-1 inline-flex min-h-6 items-center font-semibold text-teal-800 inline-link">Ler mais</a></p>}
             </div>
           </section>

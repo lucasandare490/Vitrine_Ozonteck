@@ -4,6 +4,7 @@ import Pagination from './Pagination';
 
 import GoogleStoreReviewsLink from '@/components/GoogleStoreReviewsLink';
 import { isRetiredProduct } from '@/lib/catalog-availability';
+import { catalogImage } from '@/lib/catalog-image';
 import { isHiddenTestProduct as isTestProduct } from '@/lib/products';
 import { matchesPerfumeryVolume, type PerfumeryVolume } from '@/lib/perfumery-filter';
 
@@ -52,7 +53,7 @@ function toProduct(item: DatabaseProduct): Product {
     description: item.description || '',
     category: item.category,
     price: Number(item.price),
-    imagePlaceholder: item.image_url || '',
+    imagePlaceholder: catalogImage(item.image_url),
     estoque: item.estoque ?? 0,
   };
 }
@@ -114,10 +115,31 @@ const AvaliacoesDaLoja = () => {
   const [estatisticas, setEstatisticas] = useState({ media: 0, total: 0 });
   const [loading, setLoading] = useState(true);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const placeholder = useRef<HTMLDivElement>(null);
+  const [nearReviews, setNearReviews] = useState(false);
 
   useEffect(() => {
+    const target = placeholder.current;
+    if (!target || typeof IntersectionObserver === 'undefined') {
+      setNearReviews(true);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        setNearReviews(true);
+      }
+    }, { rootMargin: '600px' });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!nearReviews) return;
+    const controller = new AbortController();
     async function buscarAvaliacoes() {
-      const { data: summary, error } = await supabase.rpc('listar_avaliacoes_loja', { p_pagina: page });
+      const { data: summary, error } = await supabase.rpc('listar_avaliacoes_loja', { p_pagina: page }).abortSignal(controller.signal);
+      if (controller.signal.aborted) return;
       if (!error && summary) {
         setAvaliacoes(summary.items);
         setEstatisticas({ total: summary.total, media: Number(Number(summary.average || 0).toFixed(1)) });
@@ -131,7 +153,9 @@ const AvaliacoesDaLoja = () => {
         .from('public_reviews')
         .select('id, nome_cliente, nota, comentario, created_at')
         .gte('nota', 4) 
-        .order('created_at', { ascending: false });
+        .order('created_at', { ascending: false })
+        .abortSignal(controller.signal);
+      if (controller.signal.aborted) return;
       
       if (data && data.length > 0) {
         setAvaliacoes(data);
@@ -143,7 +167,8 @@ const AvaliacoesDaLoja = () => {
       setLoading(false);
     }
     void buscarAvaliacoes();
-  }, [page]);
+    return () => controller.abort();
+  }, [page, nearReviews]);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -153,7 +178,8 @@ const AvaliacoesDaLoja = () => {
     }
   };
 
-  if (loading || estatisticas.total === 0) return null; 
+  if (!nearReviews || loading) return <div ref={placeholder} aria-hidden="true" />;
+  if (estatisticas.total === 0) return null;
 
   return (
     <section className="w-full py-16 sm:py-24 relative z-10">
@@ -477,8 +503,7 @@ function HomeContent() {
             ) : (
               <PaginatedGrid key={`${selectedCategory}:${perfumeryVolume}:${searchQuery}:${sort}`} contextKey={`${selectedCategory}:${perfumeryVolume}:${searchQuery}:${sort}`} className="catalog-product-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-x-3 sm:gap-x-4 gap-y-6 sm:gap-y-12">
                 {filteredProducts.map((product, index) => (
-                  <RevealOnScroll key={product.id} delay={index < 4 ? index * 100 : 0}>
-                    <div className="relative group">
+                    <div key={product.id} className="relative group">
                       <button
                         onClick={(e) => {
                           e.preventDefault(); 
@@ -498,9 +523,8 @@ function HomeContent() {
                         />
                       </button>
 
-                      <ProductCard product={product} />
+                      <ProductCard product={product} prioritizeImage={index === 0} />
                     </div>
-                  </RevealOnScroll>
                 ))}
               </PaginatedGrid>
             )}

@@ -17,9 +17,17 @@ A nova execução de `verify-november-products.mts` usou o endereço público. P
 | Visaris 60 cápsulas de 590 mg | Conferidos | Ingredientes, informação nutricional, uso, advertências e identificação transcritos das fotos anteriores |
 | Supremo Elixir 100 ml | Conferidos | Conteúdo confirmado publicado; faltam ingredientes integrais, pirâmide olfativa, advertências específicas do rótulo e preço próprio de consultor |
 
-Supremo permanece no preço comum até definição comercial. Não foi copiada fórmula/preço da apresentação de 17 ml. Estoque provisório 9999 permanece conforme a decisão do usuário e não é anunciado como promessa de quantidade física. Evidência: [verificação pública dos oito produtos](verificacao-novos-produtos-2026-12-03.json).
+Na consulta autenticada de 03/12, a ficha do Supremo Elixir 100 ml exibiu R$ 199,90 no campo “Preço”, código 47454, EAN 7898760210660, peso de 330 g e dimensões de 5,50 × 11 × 5,50 cm. O campo de descrição estava vazio. O Escritório indicou os centros de Guarapari e Curitiba. Nas vitrines de pedidos consultadas, a busca pelo frasco de 100 ml não apresentou um segundo valor identificável como preço de consultor. A loja mantém o preço comum de R$ 199,90 até haver confirmação para essa apresentação. [Ficha oficial no Escritório](https://office.grupoozonteck.com/catalog/870/modal).
+
+O estoque provisório de 9999 segue a decisão comercial da loja. A vitrine informa a disponibilidade para solicitação. [Verificação pública dos oito produtos](verificacao-novos-produtos-2026-12-03.json).
 
 O catálogo inteiro não pode ser considerado integralmente documentado só porque estes oito cadastros estão publicados. O registro editorial atual de 115 apresentações ainda contém 108 marcações de informação documental faltante. Parte dessas marcações é genérica/histórica; a contagem não significa 108 páginas quebradas nem demonstra que todas as informações públicas estejam ausentes. Ela impede declarar que todos os rótulos e fórmulas do catálogo foram integralmente confirmados. Nenhuma marcação foi apagada para fabricar conclusão.
+
+### Conferência complementar de preços no Escritório (04/12)
+
+No catálogo oficial, Soft Cleanse (40901) custa R$ 335,40 e Deep Cleanse (40902) custa R$ 375,40. As máscaras AMR (40903), CIF (40905), HMS (40906) e LPC (40907) custam, respectivamente, R$ 595,40, R$ 495,40, R$ 515,40 e R$ 555,40. São as apresentações profissionais de 1 litro. O catálogo informou um preço por apresentação. A loja de pedidos da unidade Ozonteck Recife exibiu a linha de 300 ml, sem oferta individual identificada para essas seis apresentações de 1 litro. Para elas e para o Supremo de 100 ml, a igualdade de preços entre públicos segue sem confirmação oficial.
+
+Visaris (5002901) apareceu por R$ 179,90 no catálogo e R$ 89,95 na loja autenticada de Recife e Curitiba, com 50% de desconto. Os R$ 89,95 para ambos os públicos na Vitrine Recife decorrem da decisão comercial local. Esta conferência foi apenas de leitura. [Catálogo do Escritório](https://office.grupoozonteck.com/catalog) · [Loja de pedidos](https://office.grupoozonteck.com/customer-store/store).
 
 ## Funções e publicação: o que está demonstrado
 
@@ -60,3 +68,15 @@ A alternativa de embutir todos os estilos foi testada localmente e descartada: a
 - Pesquisa futura com clientes: posterior ao desenvolvimento, não requisito impeditivo desta entrega.
 
 Assim, é correto reconhecer as funcionalidades implementadas, publicadas e testadas nos escopos acima. Não é correto dizer que absolutamente todas as demandas do histórico e todas as validações do site já terminaram em 100%.
+
+## Conferência de 4 de dezembro
+
+A ficha do Equilibrium consultou os mesmos 26 produtos relacionados com 5.756 bytes de JSON, ante 22.391 bytes na seleção anterior. As oito fotos arquivadas na loja coincidiram com as assinaturas dos arquivos do cadastro. A vitrine usa essas cópias enquanto a URL da foto corresponde ao arquivo original. Ao substituir a foto no administrativo, a nova URL tem precedência.
+
+Na prévia de produção, o Chrome carregou a primeira foto do catálogo, a foto principal, a ampliação e os quatro itens relacionados em 360 e 1366 px. O fechamento com Escape e a largura das páginas passaram nas duas dimensões. A compilação passou. Nos testes, 234 verificações de lógica e 109 de componentes passaram. Um teste HTTP condicional ficou ignorado.
+
+### Conferência de embalagens
+
+O Diário Oficial identifica oito cosméticos de +Briefing, CNPJ 21.566.221/0001-00, em medida de recolhimento e suspensão para todos os lotes das apresentações citadas. São OX3, Revita Tonic, Ozon Fresh, Mind Chai, Sofh, Life Shii, leave-in Kids Ozon Splash e condicionador Kids Ozon Splash. Uma medida relativa à Brazilian Dubai, CNPJ 36.042.664/0001-60, especifica dizeres no rótulo para o Life Shii e o tônico capilar. A loja deve conferir os fabricantes, lotes e rótulos físicos antes de oferecer unidades potencialmente abrangidas. [Diário Oficial, cosméticos de +Briefing](https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?captchafield=firstAccess&data=06%2F10%2F2025&jornal=515&pagina=235) · [Diário Oficial, apresentações da Brazilian Dubai](https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?captchafield=firstAccess&data=12%2F05%2F2025&jornal=515&pagina=204).
+
+O Visaris fotografado identifica a O3TECK, CNPJ 55.172.192/0001-05. O comunicado de agosto relativo a suplementos identifica a Lemavi, CNPJ 38.540.165/0001-29. Existe relato de suspensão judicial posterior para essa segunda empresa. O alcance atual dessa decisão depende da situação do processo. [Comunicado da Anvisa](https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-determina-apreensao-de-suplementos-alimentares-com-ozonio/) · [Histórico e fontes da conferência](paginas-produto-e-visaris-2026-11-27.md).

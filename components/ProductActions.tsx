@@ -9,7 +9,9 @@ import { useCartStore } from '@/store/useCartStore';
 import { useProductPrice, StorePrice } from '@/components/StorePricing';
 import { benefitPrice } from '@/lib/benefit-price';
 
-export default function ProductActions({ product: original }: { product: Product }) {
+type PurchaseItem = Pick<Product, 'id' | 'code' | 'name' | 'price' | 'estoque'>;
+
+export default function ProductActions({ product: original }: { product: PurchaseItem }) {
   const pricing = useProductPrice(original.code, original.price);
   const product = { ...original, price: pricing.price };
   const offer = benefitPrice(original.price, pricing.price, pricing.enabled, pricing.ready);

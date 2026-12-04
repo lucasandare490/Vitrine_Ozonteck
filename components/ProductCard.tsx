@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { productPath } from '@/lib/products';
 import { useProductPrice, StorePrice } from '@/components/StorePricing';
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({ product, prioritizeImage = false }: { product: Product; prioritizeImage?: boolean }) {
   const pricing = useProductPrice(product.code, product.price);
   const addItem = useCartStore((state) => state.addItem);
   
@@ -47,6 +47,8 @@ export default function ProductCard({ product }: { product: Product }) {
         {product.imagePlaceholder && failedImage !== product.imagePlaceholder ? (
           <Image
             src={product.imagePlaceholder}
+            loading={prioritizeImage ? 'eager' : 'lazy'}
+            fetchPriority={prioritizeImage ? 'high' : undefined}
             alt={product.name}
             onError={() => setFailedImage(product.imagePlaceholder)}
             fill

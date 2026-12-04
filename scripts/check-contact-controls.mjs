@@ -24,7 +24,8 @@ function pricePresentation(state) {
 for(const enabled of [false,true])test(`price presentation: ${enabled?'active benefit with equal price':'benefit off'} keeps common price black without a false discount`,()=>{
   const tree=pricePresentation({prices:{QA:100},enabled,ready:true,error:false});
   assert.equal(elements(tree,'s').length,0);assert.match(text(tree),/R\$ 100.00/);
-  assert.ok(elements(tree,'span').some(n=>text(n)==='R$ 100.00'&&n.props.className==='text-slate-900'));
+  const value = elements(tree, 'span').find(node => text(node) === 'R$ 100.00' && node.props.className?.split(' ').includes('store-price-value'));
+  assert.match(value?.props.className ?? '', /\btext-slate-900\b/);
   assert.doesNotMatch(text(tree),/%|benefício aplicado/);
 });
 test('price presentation: a real enabled benefit strikes the common price above the green reduced price with its percentage',()=>{
