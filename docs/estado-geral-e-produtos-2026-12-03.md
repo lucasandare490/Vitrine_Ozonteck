@@ -75,7 +75,17 @@ A ficha do Equilibrium consultou os mesmos 26 produtos relacionados com 5.756 by
 
 Na prévia de produção, o Chrome carregou a primeira foto do catálogo, a foto principal, a ampliação e os quatro itens relacionados em 360 e 1366 px. O fechamento com Escape e a largura das páginas passaram nas duas dimensões. A compilação passou. Nos testes, 234 verificações de lógica e 109 de componentes passaram. Um teste HTTP condicional ficou ignorado.
 
-### Conferência de embalagens
+### Publicação e resultados do Google
+
+O lote `a185fb0` entrou em produção em 04/12. A verificação pública confirmou a nova origem das imagens nas oito fichas e resposta HTTP 200 para cada ficha e cada foto otimizada. O teste de identidade do site que exige uma URL também foi executado em produção e passou.
+
+No PageSpeed móvel, a home registrou 91 de desempenho, LCP de 3,3 s, TBT de 110 ms e CLS zero. Equilibrium registrou 93, LCP de 2,6 s, TBT de 200 ms e CLS de 0,001. Acessibilidade automatizada, práticas recomendadas e SEO atingiram 100 nas duas. As notas anteriores de desempenho foram 97 e 95. O volume menor da resposta de produtos relacionados é uma economia confirmada, mas as medições públicas não demonstraram melhora global de velocidade. [Relatório da home](https://pagespeed.web.dev/analysis/https-ozonteck-recife-netlify-app/6znkbaie2xvlfx5rizs6hx?form_factor=mobile) · [Relatório do produto](https://pagespeed.web.dev/analysis/https-ozonteck-recife-netlify-app-produto-CAP-WO3-EQ-300/rxh374japn7yi9dgg7wich?form_factor=mobile).
+
+O Search Console confirmou que a página inicial está indexada. A visão geral mostrava uma página indexada e 112 fora do índice. A tentativa de solicitar novo rastreamento depois da publicação recebeu a resposta “A cota foi excedida”.
+
+Foi experimentada na prévia uma página inicial que já entrega o catálogo no HTML consultando o banco a cada visita. No Lighthouse local, a alternativa obteve 70 nas duas execuções, com LCP de 6,1 e 5,8 s, ante 70 e 6,0 s na versão de referência. O HTML da alternativa chegou a 25.863 bytes em gzip, ante 13.558 no HTML público. A experiência não demonstrou ganho suficiente para justificar a consulta adicional por visita e foi retirada da prévia. Nenhuma nova publicação da loja foi necessária para esse experimento.
+
+### Identificação dos cosméticos e suplementos
 
 O Diário Oficial identifica oito cosméticos de +Briefing, CNPJ 21.566.221/0001-00, em medida de recolhimento e suspensão para todos os lotes das apresentações citadas. São OX3, Revita Tonic, Ozon Fresh, Mind Chai, Sofh, Life Shii, leave-in Kids Ozon Splash e condicionador Kids Ozon Splash. Uma medida relativa à Brazilian Dubai, CNPJ 36.042.664/0001-60, especifica dizeres no rótulo para o Life Shii e o tônico capilar. A loja deve conferir os fabricantes, lotes e rótulos físicos antes de oferecer unidades potencialmente abrangidas. [Diário Oficial, cosméticos de +Briefing](https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?captchafield=firstAccess&data=06%2F10%2F2025&jornal=515&pagina=235) · [Diário Oficial, apresentações da Brazilian Dubai](https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?captchafield=firstAccess&data=12%2F05%2F2025&jornal=515&pagina=204).
 
