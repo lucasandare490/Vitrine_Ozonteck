@@ -17,7 +17,7 @@ function harness() {
     visible:()=>visible, later:callback=>{const id=++next;timers.set(id,callback);return id;},cancel:id=>{timers.delete(id);},
     listen:(event,callback)=>{events.set(event,callback);return()=>{events.delete(event);};},
   });
-  return {subscribe,channels,events,auth:(id:string|null)=>auth('SIGNED_IN',id?{user:{id}}:null),hide:()=>{visible=false;},show:()=>{visible=true;events.get('visibilitychange')?.();},
+  return {subscribe,channels,events,auth:(id:string|null,event='SIGNED_IN')=>auth(event,id?{user:{id}}:null),hide:()=>{visible=false;},show:()=>{visible=true;events.get('visibilitychange')?.();},
     flush(){const current=[...timers.values()];timers.clear();current.forEach(callback=>callback());},
     emit(topic:unknown,index=channels.length-1){channels[index].callbacks[0]({new:{topic}});},get removals(){return removals;},get unsubscribes(){return unsubscribes;}};
 }
@@ -40,6 +40,25 @@ test('identity change discards old-channel events and reconnects outside auth ca
   const m=harness();let reads=0;const stop=m.subscribe(['support'],()=>{reads++;});
   m.auth('account-b');assert.equal(m.channels.length,1);m.emit('support',0);m.flush();assert.equal(m.channels.length,2);m.flush();
   assert.equal(reads,1);m.emit('support',0);m.flush();assert.equal(reads,1);m.emit('support');m.flush();assert.equal(reads,2);stop();
+});
+test('an anonymous initial session keeps its channel and later sign-in and sign-out each reconnect', () => {
+  const m = harness();
+  let reads = 0;
+  const stop = m.subscribe(['pricing'], () => { reads++; });
+  m.auth(null, 'INITIAL_SESSION');
+  m.flush();
+  assert.equal(m.channels.length, 1);
+  m.channels[0].status?.('SUBSCRIBED');
+  m.flush();
+  assert.equal(reads, 1);
+  for (const id of ['customer', null]) {
+    m.auth(id);
+    m.flush();
+    m.flush();
+  }
+  assert.equal(m.channels.length, 3);
+  assert.equal(reads, 3);
+  stop();
 });
 test('unmount removes pending refreshes and queued auth reconnects',()=>{
   const m=harness();let reads=0;const stop=m.subscribe(['orders'],()=>{reads++;});

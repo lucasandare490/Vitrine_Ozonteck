@@ -15,9 +15,10 @@ export function StorePricing({ children }: { children: ReactNode }) {
     let active = true;
     let generation = 0;
     let currentUserId: string | null | undefined;
-    async function refresh(reset = false) {
+    let authRefresh: number | undefined;
+    async function refresh() {
+      if (currentUserId === undefined) return;
       const run = ++generation;
-      if (reset) setState({ prices: {}, enabled: false, ready: false, error: false });
       let result;
       try { result = await supabase.rpc('my_store_prices'); }
       catch { if (active && run === generation) setState({ prices: {}, enabled: false, ready: false, error: true }); return; }
@@ -37,15 +38,15 @@ export function StorePricing({ children }: { children: ReactNode }) {
         currentUserId = nextUserId;
         setState({ prices: {}, enabled: false, ready: false, error: false });
       }
-      window.setTimeout(() => { if (active) void refresh(); }, 0);
+      window.clearTimeout(authRefresh);
+      authRefresh = window.setTimeout(() => { if (active) void refresh(); }, 0);
     });
-    void refresh();
     const focus = () => { if (document.visibilityState === 'visible') void refresh(); };
     const interval = window.setInterval(focus, 30000);
     window.addEventListener('focus', focus);
     window.addEventListener('store-pricing-changed', focus);
     const stopSync = subscribeStoreUpdates(['pricing'], focus);
-    return () => { active = false; generation++; stopSync(); subscription.unsubscribe(); window.clearInterval(interval); window.removeEventListener('focus', focus); window.removeEventListener('store-pricing-changed', focus); };
+    return () => { active = false; generation++; stopSync(); subscription.unsubscribe(); window.clearTimeout(authRefresh); window.clearInterval(interval); window.removeEventListener('focus', focus); window.removeEventListener('store-pricing-changed', focus); };
   }, []);
   return <PricingContext.Provider value={state}>{children}</PricingContext.Provider>;
 }

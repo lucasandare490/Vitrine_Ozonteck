@@ -12,5 +12,5 @@ test('clearer packaging videos replace partial ingredients on the same six prese
     assert.equal(p.sections.filter(s=>s.title==='Modo de uso').length,1);
   }
   assert.deepEqual(['AMR','PTN','LIP','HYD'].map(key=>novemberHairLabels[`CAP-WO3-${key}-300`].step),[1,2,3,4]);
-  assert.equal(novemberLaunchProducts.length,8);
+  assert.equal(novemberLaunchProducts.length,7);
 });

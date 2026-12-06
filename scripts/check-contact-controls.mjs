@@ -7,6 +7,55 @@ import { runInNewContext } from 'node:vm';
 import ts from 'typescript';
 const text=tree=>typeof tree==='string'?tree:Array.isArray(tree)?tree.map(text).join(' '):tree&&typeof tree==='object'?text(tree.props?.children):'';
 const nodeRequire=createRequire(import.meta.url);
+test('pricing starts once for the initial session and rejects stale prices after account changes', async () => {
+  const requests = [];
+  let authChanged;
+  const harness = createComponentHarness('components/StorePricing.tsx', {
+    entry: 'StorePricing',
+    document: { visibilityState: 'visible' },
+    supabase: {
+      auth: { onAuthStateChange(callback) {
+        authChanged = callback;
+        return { data: { subscription: { unsubscribe() {} } } };
+      } },
+      rpc(name) {
+        assert.equal(name, 'my_store_prices');
+        return new Promise(resolve => requests.push(resolve));
+      },
+    },
+    imports: { '@/lib/products': {}, '@/lib/benefit-price': {} },
+  });
+  const current = () => harness.render().props.value;
+  const result = (enabled, price) => ({ data: { enabled, prices: { QA: price } }, error: null });
+  current();
+  harness.dispatchWindowEvent('focus');
+  assert.equal(requests.length, 0);
+  authChanged('INITIAL_SESSION', null);
+  harness.flushTimeouts();
+  assert.equal(requests.length, 1);
+  requests[0](result(false, 100));
+  await flushAsync();
+  assert.equal(current().prices.QA, 100);
+  const session = { user: { id: 'consultant' } };
+  authChanged('SIGNED_IN', session);
+  authChanged('TOKEN_REFRESHED', session);
+  assert.equal(current().ready, false);
+  harness.flushTimeouts();
+  assert.equal(requests.length, 2);
+  requests[1](result(true, 50));
+  await flushAsync();
+  assert.equal(current().prices.QA, 50);
+  harness.emitStoreUpdate('pricing');
+  authChanged('SIGNED_OUT', null);
+  assert.equal(current().prices.QA, undefined);
+  harness.flushTimeouts();
+  requests[3](result(false, 100));
+  requests[2](result(true, 50));
+  await flushAsync();
+  assert.equal(current().enabled, false);
+  assert.equal(current().prices.QA, 100);
+  harness.unmount();
+});
 function pricePresentation(state) {
   const load=(path,imports)=>{
     const exports={};

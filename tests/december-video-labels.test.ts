@@ -40,6 +40,6 @@ test('the formulas preserve readable differences rather than copying the range f
 test('products absent from the ZIP keep their own existing content and disclosures', () => {
   assert.equal(labels['P100-SUPREMO'], undefined);
   assert.equal(labels['NUT-VISARIS'], undefined);
-  assert.ok(novemberLaunchProducts.find(product => product.code === 'P100-SUPREMO')!.missing.length > 0);
+  assert.equal(novemberLaunchProducts.find(product => product.code === 'P100-SUPREMO'), undefined);
   assert.match(JSON.stringify(getPublicProductContent('NUT-VISARIS')), /590 mg/);
 });

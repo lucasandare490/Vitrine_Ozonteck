@@ -1,4 +1,4 @@
-// Explicit eight-product batch. Default is a read-only plan; --apply only inserts.
+// Active November products. Default is a read-only plan; --apply only inserts.
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import pg from 'pg';
@@ -49,7 +49,7 @@ for (const p of novemberLaunchProducts) {
 }
 
 const values = rows.map(p => `(${[p.code, p.name, p.category].map(quote).join(',')},${p.price},${p.consultant ?? 'null'},${quote(p.imageUrl)},${quote(p.description)})`).join(',\n');
-const sql = `-- Authorized by Lucas, 2026-11-30. Insert eight new identities only; never update existing products.
+const sql = `-- Authorized by Lucas, 2026-11-30. Insert active November identities only; never update existing products.
 set local lock_timeout='5s';
 lock table public.produtos, public.affiliate_prices in share row exclusive mode;
 create temporary table launch_november(code text primary key,name text,category text,price numeric,consultant numeric,image_url text,description text) on commit drop;
@@ -66,7 +66,7 @@ insert into public.affiliate_prices(product_code,price)
  select n.code,n.consultant from launch_november n where n.consultant is not null
  and not exists(select 1 from public.affiliate_prices a where a.product_code=n.code);
 `;
-await writeFile('supabase/manual/20261130_cadastrar_8_produtos.sql', `begin;\n${sql}\ncommit;\n`);
+await writeFile('tmp/november-products/registro.sql', `begin;\n${sql}\ncommit;\n`);
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 15000 });
 try {
   await client.connect();
@@ -89,15 +89,15 @@ try {
       const after = hash(await snapshot());
       if (before !== after) throw new Error('EXISTING_CATALOG_CHANGED');
       const registered = (await client.query('select p.code,p.name,p.price,p.estoque,p.is_deleted,p.image_url,a.price as consultant from public.produtos p left join public.affiliate_prices a on a.product_code=p.code where p.code=any($1) order by p.code', [codes])).rows;
-      if (registered.length !== 8 || registered.some(p => p.is_deleted)) throw new Error('INCOMPLETE_REGISTRATION');
+      if (registered.length !== rows.length || registered.some(p => p.is_deleted)) throw new Error('INCOMPLETE_REGISTRATION');
       for (const p of registered) {
         const expected = rows.find(row => row.code === p.code)!;
         if (Number(p.price) !== expected.price || p.estoque !== 9999 || p.image_url !== expected.imageUrl
           || (p.consultant === null ? null : Number(p.consultant)) !== expected.consultant) throw new Error('REGISTERED_VALUES_DIFFER');
       }
       await client.query('commit');
-      const result = { date: '2026-11-30', mode: 'applied', inserted: 8 - existing.length, existingCatalogUnchanged: before === after, existingCatalogHash: before, registered };
-      await writeFile('docs/cadastro-oito-produtos-resultado-2026-11-30.json', JSON.stringify(result, null, 2) + '\n');
+      const result = { date: new Date().toISOString(), mode: 'applied', inserted: rows.length - existing.length, existingCatalogUnchanged: before === after, existingCatalogHash: before, registered };
+      await writeFile('tmp/november-products/registro.json', JSON.stringify(result, null, 2) + '\n');
       console.log(JSON.stringify(result));
     } catch (error) { await client.query('rollback'); throw error; }
   }

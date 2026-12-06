@@ -41,9 +41,14 @@ export function createStoreUpdateBus(client: Client, runtime: Runtime) {
     if (listeners.size === 1) {
       connect();
       cleanupEvents = ['visibilitychange', 'online'].map(event => runtime.listen(event as 'visibilitychange' | 'online', () => invalidate()));
-      auth = client.auth.onAuthStateChange((_event, session) => {
+      auth = client.auth.onAuthStateChange((event, session) => {
         const next = session?.user.id ?? null;
         if (next === account) return;
+        // The first channel already covers an anonymous initial session.
+        if (account === undefined && event === 'INITIAL_SESSION' && next === null) {
+          account = null;
+          return;
+        }
         account = next;
         // Defer auth/database work until outside the provider's auth lock.
         ++version;

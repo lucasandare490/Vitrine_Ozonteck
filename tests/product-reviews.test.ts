@@ -12,8 +12,8 @@ test('review photos cannot point to arbitrary hosts, scripts or traversals', () 
   for (const path of ['https://evil.test/photo.jpg', '../photo.jpg', 'javascript:alert(1)', 'id/file.svg', '']) assert.equal(reviewImageUrl(path, 'https://example.supabase.co'), null);
   assert.equal(reviewImageUrl('00000000-0000-0000-0000-000000000000/photo.webp', 'https://example.supabase.co'), 'https://example.supabase.co/storage/v1/object/public/avaliacoes-produtos/00000000-0000-0000-0000-000000000000/photo.webp');
 });
-test('editorial catalog covers 131 separate products without commercial overrides', () => {
-  assert.equal(Object.keys(productResearch).length, 131);
+test('editorial catalog covers 130 separate products without commercial overrides', () => {
+  assert.equal(Object.keys(productResearch).length, 130);
   for (const [code, item] of Object.entries(productResearch)) {
     assert.ok(!code.includes('TEST'));
     assert.equal('price' in item, false);

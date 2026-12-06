@@ -6,6 +6,7 @@ export const discontinuedProductCodes = [
   'BE-TOQUE-LUM', 'BE-XBOOST-269',
   // Owner confirmed both discontinued on 2026-11-26; the Mel mask remains active.
   'CAP-SH-MEL', 'CAP-CO-MEL',
+  'P100-SUPREMO',
 ] as const;
 export const retiredProductCodes = [...retiredAccessoryCodes, ...discontinuedProductCodes] as const;
 

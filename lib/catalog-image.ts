@@ -8,7 +8,6 @@ const uploads = new Set([
   '35ee89d70c3f48f9-wo3-lipid-control-300ml.webp',
   'b136f8c149957eb1-wo3-protein-force-300ml.webp',
   'f59cb10be774f96f-visaris-590mg.webp',
-  '39bbf52cce8fec22-supremo-elixir-100ml.webp',
 ]);
 
 export function catalogImage(src: string | null) {

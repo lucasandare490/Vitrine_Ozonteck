@@ -1,5 +1,5 @@
 begin;
--- Authorized by Lucas, 2026-11-30. Insert eight new identities only; never update existing products.
+-- Authorized by Lucas, 2026-11-30. Insert active November identities only; never update existing products.
 set local lock_timeout='5s';
 lock table public.produtos, public.affiliate_prices in share row exclusive mode;
 create temporary table launch_november(code text primary key,name text,category text,price numeric,consultant numeric,image_url text,description text) on commit drop;
@@ -135,26 +135,6 @@ Dimensões (largura × altura × comprimento): 5 × 22 × 5 cm.
 Peso logístico da unidade embalada: 324 g. Esse peso inclui a embalagem e não representa o conteúdo líquido.
 
 Código original: 47325. EAN: 7898760211445.'),
-('P100-SUPREMO','Supremo Elixir 100 ml','Perfumaria',199.9,null,'https://tnqdecfmpkmnihpctumo.supabase.co/storage/v1/object/public/produtos/catalogo-2026-11/39bbf52cce8fec22-supremo-elixir-100ml.webp','Supremo Elixir é uma fragrância masculina de perfil amadeirado aromático. Esta apresentação contém 100 ml e complementa a versão de 17 ml, com identidade e código próprios.
-
-Apresentação:
-Frasco de 100 ml.
-
-Família olfativa:
-Amadeirado aromático.
-
-Características:
-Fragrância masculina de uso externo.
-
-Cuidados:
-Evite contato com os olhos e mucosas. Não aplique sobre pele irritada ou lesionada.
-Conserve fechado e protegido da luz e do calor. Mantenha fora do alcance de crianças. Suspenda o uso em caso de irritação.
-
-Embalagem para transporte:
-Dimensões (largura × altura × comprimento): 5,5 × 11 × 5,5 cm.
-Peso logístico da unidade embalada: 330 g. Esse peso inclui a embalagem e não representa o conteúdo líquido.
-
-Código original: 47454. EAN: 7898760210660.'),
 ('NUT-VISARIS','Visaris 60 cápsulas de 590 mg','Nutracêuticos',89.95,89.95,'https://tnqdecfmpkmnihpctumo.supabase.co/storage/v1/object/public/produtos/catalogo-2026-11/f59cb10be774f96f-visaris-590mg.webp','Visaris é um suplemento alimentar em cápsulas da Ozonteck, com vitamina A, astaxantina, luteína e zeaxantina. O frasco contém 60 cápsulas de 590 mg, correspondentes a 30 porções de duas cápsulas. A vitamina A auxilia na visão. Este produto não é um medicamento.
 
 Apresentação:

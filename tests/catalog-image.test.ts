@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { catalogImage } from '../lib/catalog-image.ts';
 
-test('bundled copies match the eight immutable uploads and replacements keep their original URL', (t) => {
+test('bundled copies match the active immutable uploads and replacements keep their original URL', (t) => {
   const evidence = JSON.parse(readFileSync(new URL('../docs/cadastro-oito-produtos-resultado-2026-11-30.json', import.meta.url), 'utf8'));
   const origin = new URL(evidence.registered[0].image_url).origin;
   const previous = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -14,7 +14,7 @@ test('bundled copies match the eight immutable uploads and replacements keep the
     else process.env.NEXT_PUBLIC_SUPABASE_URL = previous;
   });
   assert.equal(evidence.registered.length, 8);
-  for (const { image_url } of evidence.registered) {
+  for (const { image_url } of evidence.registered.filter((p: {code: string}) => p.code !== 'P100-SUPREMO')) {
     const path = catalogImage(image_url);
     assert.match(path, /^\/produtos\//);
     const bytes = readFileSync(new URL('../public' + path, import.meta.url));

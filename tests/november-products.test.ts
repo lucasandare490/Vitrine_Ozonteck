@@ -6,9 +6,9 @@ import { productOfficialCodes, isValidEan13 } from '../lib/product-official-code
 import { getPublicProductContent, getPublicProductSpecifications } from '../lib/product-public-content.ts';
 import { matchesPerfumeryVolume } from '../lib/perfumery-filter.ts';
 
-test('all eight new identities have distinct valid EANs, official photos and usable public pages', () => {
-  assert.equal(novemberLaunchProducts.length, 8);
-  assert.equal(new Set(novemberLaunchProducts.map(p => p.ean)).size, 8);
+test('all seven new identities have distinct valid EANs, official photos and usable public pages', () => {
+  assert.equal(novemberLaunchProducts.length, 7);
+  assert.equal(new Set(novemberLaunchProducts.map(p => p.ean)).size, 7);
   for (const p of novemberLaunchProducts) {
     assert.ok(isValidEan13(p.ean), p.code);
     assert.equal(productOfficialCodes[p.code].codigoOriginal, p.officialCode);
@@ -32,12 +32,11 @@ test('WO3 home-care presentations keep their own volume, instructions and identi
   }
 });
 
-test('Supremo 100 ml appears in the 100 ml filter without changing the 17 ml presentation', () => {
-  assert.equal(matchesPerfumeryVolume('P100-SUPREMO', '100'), true);
+test('Supremo 100 ml stays retired without changing the 17 ml presentation', () => {
+  assert.equal(matchesPerfumeryVolume('P100-SUPREMO', '100'), false);
   assert.equal(matchesPerfumeryVolume('P100-SUPREMO', '17'), false);
   assert.equal(matchesPerfumeryVolume('PERF-SUPREMO', '17'), true);
-  const text = JSON.stringify(getPublicProductContent('P100-SUPREMO'));
-  assert.doesNotMatch(text, /12 horas|vegano|cruelty|inspirado|Dior/i);
+  assert.equal(getPublicProductContent('P100-SUPREMO'), undefined);
 });
 
 test('Visaris retains the photographed daily portion, full ingredients and safety warnings', () => {

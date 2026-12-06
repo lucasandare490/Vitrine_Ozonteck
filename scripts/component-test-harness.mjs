@@ -22,6 +22,7 @@ export function createComponentHarness(path, { supabase, imports = {}, window: w
   const sameDeps = (before, after) => before && after && before.length === after.length
     && before.every((value, index) => Object.is(value, after[index]));
   const hooks = {
+    createContext() { return { Provider: 'context-provider' }; },
     Suspense: Symbol('Suspense'),
     useSyncExternalStore(_subscribe, getSnapshot) { return getSnapshot(); },
     useId() { const index = cursor++; slots[index] ||= { value: `:test-${index}:` }; return slots[index].value; },

@@ -6,8 +6,8 @@ import { sanitizeCartItems } from '../store/useCartStore.ts';
 import { getPublicProductContent } from '../lib/product-public-content.ts';
 
 test('owner-confirmed withdrawals stay blocked while Mel mask and capsule Xbooster remain available', () => {
-  assert.equal(discontinuedProductCodes.length, 12);
-  assert.equal(new Set(discontinuedProductCodes).size, 12);
+  assert.equal(discontinuedProductCodes.length, 13);
+  assert.equal(new Set(discontinuedProductCodes).size, 13);
   for (const code of discontinuedProductCodes) {
     assert.ok(isRetiredProduct({ code }));
     assert.equal(getPublicProductContent(code), undefined);
@@ -16,7 +16,7 @@ test('owner-confirmed withdrawals stay blocked while Mel mask and capsule Xboost
     assert.ok(isRetiredProduct({ code }), code);
     assert.equal(getPublicProductContent(code), undefined, code);
   }
-  for (const code of ['CAP-MAS-MEL', 'NUT-XBOOST', 'NUT-BORYS']) {
+  for (const code of ['CAP-MAS-MEL', 'NUT-XBOOST', 'NUT-BORYS', 'PERF-SUPREMO']) {
     assert.equal(isRetiredProduct({ code }), false);
     assert.ok(getPublicProductContent(code));
   }

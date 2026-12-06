@@ -66,15 +66,6 @@ export const novemberLaunchProducts: LaunchProduct[] = [
     sourceUrl: `${shop}wo3-quantic-complex-protein-force-mascara-m327g/`, missing: ['Lista INCI integral e advertências específicas da embalagem.'],
   },
   {
-    code: 'P100-SUPREMO', name: 'Supremo Elixir 100 ml', category: 'Perfumaria',
-    officialCode: '47454', ean: '7898760210660', image: 'supremo-elixir-100ml.webp', officeId: '870', line: 'supremo-elixir',
-    summary: 'Supremo Elixir é uma fragrância masculina de perfil amadeirado aromático. Esta apresentação contém 100 ml e complementa a versão de 17 ml, com identidade e código próprios.',
-    sections: [section('Apresentação', 'Frasco de 100 ml.'), section('Família olfativa', 'Amadeirado aromático.'),
-      section('Características', 'Fragrância masculina de uso externo.'),
-      section('Cuidados', 'Evite contato com os olhos e mucosas. Não aplique sobre pele irritada ou lesionada.', 'Conserve fechado e protegido da luz e do calor. Mantenha fora do alcance de crianças. Suspenda o uso em caso de irritação.')],
-    sourceUrl: `${shop}supremo-elixir-100-ml-1mojr/`, missing: ['Ingredientes integrais, pirâmide olfativa e advertências do rótulo.', 'Preço de consultor próprio desta apresentação; permanece no preço comum até definição.'],
-  },
-  {
     code: 'NUT-VISARIS', name: 'Visaris 60 cápsulas de 590 mg', category: 'Nutracêuticos',
     officialCode: '5002901', ean: '7898760211513', image: 'visaris-590mg.webp', officeId: '875', line: 'visaris',
     summary: 'Visaris é um suplemento alimentar em cápsulas da Ozonteck, com vitamina A, astaxantina, luteína e zeaxantina. O frasco contém 60 cápsulas de 590 mg, correspondentes a 30 porções de duas cápsulas. A vitamina A auxilia na visão. Este produto não é um medicamento.',
@@ -111,8 +102,8 @@ for (const p of novemberLaunchProducts) {
       'Esta relação é parcial e não representa a composição completa do produto.'));
     p.missing = ['Transcrição integral da composição INCI; alguns trechos pequenos dos vídeos não permitem leitura segura.'];
   }
-  const dimensions = p.code === 'NUT-VISARIS' ? '5 × 11 × 5 cm' : p.code === 'P100-SUPREMO' ? '5,5 × 11 × 5,5 cm' : '5 × 22 × 5 cm';
-  const weight = p.code === 'NUT-VISARIS' ? 110 : p.code === 'P100-SUPREMO' ? 330 : p.code.includes('-EQ-') || p.code.includes('-DTX-') ? 339 : 324;
+  const dimensions = p.code === 'NUT-VISARIS' ? '5 × 11 × 5 cm' : '5 × 22 × 5 cm';
+  const weight = p.code === 'NUT-VISARIS' ? 110 : p.code.includes('-EQ-') || p.code.includes('-DTX-') ? 339 : 324;
   p.sections.push(section('Embalagem para transporte', `Dimensões (largura × altura × comprimento): ${dimensions}.`, `Peso logístico da unidade embalada: ${weight} g. Esse peso inclui a embalagem e não representa o conteúdo líquido.`));
   const reviewedLabel = productVideoLabels20261202[p.code];
   if (reviewedLabel) {

@@ -126,6 +126,7 @@ function FullFooter() {
             <h2 id="footer-navigation-title" className="mb-5 text-xs font-bold uppercase text-slate-900">Ozonteck Recife</h2>
             <ul className="space-y-3 text-sm text-slate-600">
               <li><Link prefetch={false} href="/#catalogo" className="transition-colors hover:text-teal-700">Catálogo de produtos</Link></li>
+              <li><Link prefetch={false} href="/catalogo" className="transition-colors hover:text-teal-700">Produtos por categoria</Link></li>
               <li><Link prefetch={false} href="/#loja-fisica" className="transition-colors hover:text-teal-700">Nossa loja física</Link></li>
               <li><Link prefetch={false} href="/sobre_cliente" className="transition-colors hover:text-teal-700">Conheça o consultor</Link></li>
               <li><Link prefetch={false} href="/suporte" className="transition-colors hover:text-teal-700">Central de ajuda</Link></li>

@@ -9,6 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
   const routes = [
     { path: '/', priority: 1, changeFrequency: 'daily' as const },
+    { path: '/catalogo', priority: 0.8, changeFrequency: 'daily' as const },
     { path: '/sobre_cliente', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/suporte', priority: 0.6, changeFrequency: 'monthly' as const },
     { path: '/junte-se-a-nos', priority: 0.6, changeFrequency: 'monthly' as const },

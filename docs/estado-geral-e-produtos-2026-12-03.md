@@ -2,6 +2,10 @@
 
 Este registro consolida o repositório atual, as evidências das entregas de 1 a 3/12 e a conferência pública de hoje. Não transforma testes anteriores em novas execuções nem certifica cada combinação de conta, navegador e aparelho.
 
+**Atualização de 05/12.** A loja confirmou que o Supremo Elixir de 100 ml não é fabricado. O cadastro foi arquivado no banco de produção. A linha sobre esse frasco e o número de oito lançamentos abaixo documentam a situação anterior. Restam sete lançamentos ativos no lote de novembro. O Supremo de 17 ml mantém seu próprio cadastro. As lacunas de preço e rótulo do frasco retirado estão encerradas.
+
+O Search Console consultado em 05/12 exibiu quatro cliques na pesquisa. O relatório de indexação, atualizado pelo Google em 29/11, registrava uma página indexada e 112 detectadas aguardando indexação. O diretório público em `/catalogo` oferece links de navegação por categoria para as fichas ativas.
+
 ## Produtos novos: oito cadastros conferidos em produção
 
 A nova execução de `verify-november-products.mts` usou o endereço público. Passaram os oito registros, oito páginas, oito fotos otimizadas e oito entradas no sitemap. Os seis rótulos WO3 também passaram por nova consulta de correspondência das descrições salvas, sem qualquer gravação necessária.
@@ -90,3 +94,13 @@ Foi experimentada na prévia uma página inicial que já entrega o catálogo no 
 O Diário Oficial identifica oito cosméticos de +Briefing, CNPJ 21.566.221/0001-00, em medida de recolhimento e suspensão para todos os lotes das apresentações citadas. São OX3, Revita Tonic, Ozon Fresh, Mind Chai, Sofh, Life Shii, leave-in Kids Ozon Splash e condicionador Kids Ozon Splash. Uma medida relativa à Brazilian Dubai, CNPJ 36.042.664/0001-60, especifica dizeres no rótulo para o Life Shii e o tônico capilar. A loja deve conferir os fabricantes, lotes e rótulos físicos antes de oferecer unidades potencialmente abrangidas. [Diário Oficial, cosméticos de +Briefing](https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?captchafield=firstAccess&data=06%2F10%2F2025&jornal=515&pagina=235) · [Diário Oficial, apresentações da Brazilian Dubai](https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?captchafield=firstAccess&data=12%2F05%2F2025&jornal=515&pagina=204).
 
 O Visaris fotografado identifica a O3TECK, CNPJ 55.172.192/0001-05. O comunicado de agosto relativo a suplementos identifica a Lemavi, CNPJ 38.540.165/0001-29. Existe relato de suspensão judicial posterior para essa segunda empresa. O alcance atual dessa decisão depende da situação do processo. [Comunicado da Anvisa](https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-determina-apreensao-de-suplementos-alimentares-com-ozonio/) · [Histórico e fontes da conferência](paginas-produto-e-visaris-2026-11-27.md).
+
+## Carregamento e preços na prévia de 5 de dezembro
+
+A primeira consulta de preços agora aguarda a identificação da sessão pelo Supabase. Ao entrar ou sair da conta, a vitrine limpa o preço anterior e descarta respostas atrasadas. Visitantes anônimos reaproveitam a conexão inicial de atualizações. A confirmação da conexão continua acionando uma leitura para recuperar mudanças ocorridas durante a abertura da página.
+
+Em perfis novos do Chrome a 390 px, a home e a ficha do Equilibrium fizeram quatro consultas de preço bem-sucedidas cada no site público e duas cada na prévia. A contagem cobriu a abertura da página até três segundos depois do primeiro preço visível. O primeiro preço da home foi R$ 119,90 e o do Equilibrium foi R$ 109,90 nos dois ambientes. A prévia também passou a 1366 px, com duas consultas por página e sem rolagem horizontal nas larguras testadas.
+
+Os estilos passaram a ser gerados a partir das pastas que compõem o aplicativo. O maior CSS passou de 135.720 para 134.549 bytes, ou de 22.593 para 22.470 bytes com gzip. Na simulação móvel local do Lighthouse 12.8.2, a home marcou 71 e o Equilibrium marcou 69, ante 70 e 66 no teste anterior. O LCP foi de 5,9 e 5,6 segundos, respectivamente. Foi uma medição por página nesta rodada, em computador com antivírus que injeta código no navegador. A pontuação pública permanece a da medição de 4 de dezembro.
+
+A compilação passou, assim como 235 testes de lógica e 110 de componentes. O teste HTTP condicional foi executado separadamente com o endereço público configurado e passou junto com os outros seis testes de identidade da loja. As mudanças desta rodada estão na prévia local e aguardam uma publicação consolidada.
