@@ -7,6 +7,7 @@ function translator(initialMobile) {
   let mobile = initialMobile, initialized = 0;
   const scripts = [], listeners = new Map();
   const h = createComponentHarness('components/VLibrasWidget.tsx', {
+    imports: { 'lucide-react': { Hand: 'svg' } },
     window: { matchMedia: () => ({ matches: mobile }), MutationObserver: class { observe() {} disconnect() {} }, VLibras: { Widget: class { constructor() { initialized++; } } } },
     document: {
       documentElement: { dataset: {} },
@@ -18,14 +19,17 @@ function translator(initialMobile) {
   });
   const render = () => h.render();
   const hidden = () => elements(render(), 'div')[0].props.hidden;
-  return { h, scripts, listeners, hidden, resize: value => { mobile = value; }, loaded: () => listeners.get('load')?.(), initialized: () => initialized };
+  const shortcut = () => elements(render(), 'button')[0];
+  return { h, scripts, listeners, hidden, shortcut, resize: value => { mobile = value; }, loaded: () => listeners.get('load')?.(), initialized: () => initialized };
 }
 
-test('mobile translator: no script or visible launcher until the accessibility action is requested', () => {
+test('mobile translator: a visible shortcut loads the script on demand', () => {
   const m = translator(true);
   assert.equal(m.hidden(), true); assert.equal(m.scripts.length, 0);
-  m.h.dispatchWindowEvent('ozonteck:enable-libras');
+  assert.equal(m.shortcut().props['aria-label'], 'Ativar tradutor de Libras');
+  m.shortcut().props.onClick();
   assert.equal(m.hidden(), false); assert.equal(m.scripts.length, 1);
+  assert.equal(m.shortcut().props.disabled, true);
   m.loaded(); assert.equal(m.initialized(), 1);
   m.h.dispatchWindowEvent('ozonteck:enable-libras'); m.hidden();
   assert.equal(m.scripts.length, 1); assert.equal(m.initialized(), 1); m.h.unmount();

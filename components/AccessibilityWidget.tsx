@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import type { CSSProperties, PointerEvent, RefObject } from 'react';
 import { type A11yPreferences, serializeA11yPreferences, useAccessibilityStore } from '@/store/useAccessibilityStore';
 import { supabase } from '@/lib/supabase';
 import { startAccessibilitySync } from '@/lib/accessibility-sync';
@@ -15,6 +16,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 
 const subscribeToClientMount = () => () => undefined;
+const guestPositionKey = 'ozk-a11y-launcher-position';
 
 const UniversalAccessIcon = ({ size = 24, className = "" }: { size?: number; className?: string }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
@@ -118,6 +120,73 @@ const ToggleSwitch = ({ label, description, active, onChange }: { label: string;
   </div>
 );
 
+type LauncherPoint = { x: number; y: number };
+
+function AccessibilityLauncher({ buttonRef, open, onOpen, position }: {
+  buttonRef: RefObject<HTMLButtonElement | null>;
+  open: boolean;
+  onOpen: () => void;
+  position: A11yPreferences['widgetPosition'];
+}) {
+  const [point, setPoint] = useState<LauncherPoint | null>(null);
+  const gesture = useRef<{ id: number; origin: LauncherPoint; pointer: LauncherPoint } | null>(null);
+  const dragged = useRef(false);
+
+  function start(event: PointerEvent<HTMLButtonElement>) {
+    if (!event.isPrimary || event.button !== 0) return;
+    const { left, top } = event.currentTarget.getBoundingClientRect();
+    gesture.current = { id: event.pointerId, origin: { x: left, y: top }, pointer: { x: event.clientX, y: event.clientY } };
+    dragged.current = false;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function move(event: PointerEvent<HTMLButtonElement>) {
+    const current = gesture.current;
+    if (!current || current.id !== event.pointerId) return;
+    const dx = event.clientX - current.pointer.x;
+    const dy = event.clientY - current.pointer.y;
+    if (!dragged.current && Math.hypot(dx, dy) < 8) return;
+    dragged.current = true;
+    setPoint({ x: current.origin.x + dx, y: current.origin.y + dy });
+  }
+
+  function end(event: PointerEvent<HTMLButtonElement>) {
+    if (gesture.current?.id === event.pointerId) gesture.current = null;
+  }
+
+  function release(event: PointerEvent<HTMLButtonElement>) {
+    const current = gesture.current;
+    if (current?.id !== event.pointerId) return;
+    end(event);
+    if (!dragged.current && Math.hypot(event.clientX - current.pointer.x, event.clientY - current.pointer.y) < 8) onOpen();
+  }
+
+  return (
+    <button
+      type="button"
+      ref={buttonRef}
+      className="a11y-floating-trigger"
+      data-position={position}
+      data-dragged={point ? '' : undefined}
+      style={point ? { '--launcher-x': `${point.x}px`, '--launcher-y': `${point.y}px` } as CSSProperties : undefined}
+      aria-expanded={open}
+      aria-haspopup="dialog"
+      aria-controls="a11y-panel"
+      aria-label="Menu de ferramentas de acessibilidade"
+      onPointerDown={start}
+      onPointerMove={move}
+      onPointerUp={release}
+      onPointerCancel={end}
+      onLostPointerCapture={end}
+      onClick={event => {
+        if (event.detail === 0) onOpen();
+      }}
+    >
+      <UniversalAccessIcon size={28} />
+    </button>
+  );
+}
+
 export default function AccessibilityWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [currentMenu, setCurrentMenu] = useState<'main'|'visual'|'text'|'nav'|'audio'|'focus'>('main');
@@ -165,7 +234,15 @@ export default function AccessibilityWidget() {
       const { error } = await supabase.from('profiles').update({ accessibility_settings: serializeA11yPreferences(state) }).eq('id', identity);
       if (error) throw error;
     },
-    onGuest: () => { try { localStorage.removeItem('ozk-a11y-preferences'); } catch { /* Storage is optional. */ } },
+    onGuest: () => {
+      try {
+        localStorage.removeItem('ozk-a11y-preferences');
+        hydrateSettings({ widgetPosition: localStorage.getItem(guestPositionKey) });
+      } catch { /* Storage is optional. */ }
+    },
+    onGuestChange: ({ widgetPosition }) => {
+      try { localStorage.setItem(guestPositionKey, widgetPosition); } catch { /* Storage is optional. */ }
+    },
     onError: () => toast.error('Não foi possível sincronizar os ajustes de acessibilidade. Recarregue para tentar novamente.'),
   }), [hydrateSettings, resetAll]);
   // =========================================================================
@@ -197,7 +274,10 @@ export default function AccessibilityWidget() {
     closeBtnRef.current?.focus();
     return () => {
       panel.close(); document.body.style.overflow = overflow;
-      if (returnFocus.current?.isConnected) returnFocus.current.focus();
+      const target = returnFocus.current?.isConnected
+        ? returnFocus.current
+        : document.querySelector<HTMLButtonElement>('#a11y-widget-root .a11y-floating-trigger');
+      target?.focus();
     };
   }, [isOpen]);
 
@@ -385,14 +465,6 @@ export default function AccessibilityWidget() {
   if (!isMounted) return null;
 
   const positionClasses = {
-    trigger: {
-      'top-left': 'top-10 left-0 rounded-r-xl',
-      'center-left': 'top-1/2 -translate-y-1/2 left-0 rounded-r-xl',
-      'bottom-left': 'bottom-10 left-0 rounded-r-xl',
-      'top-right': 'top-10 right-0 rounded-l-xl',
-      'center-right': 'top-1/2 -translate-y-1/2 right-0 rounded-l-xl',
-      'bottom-right': 'bottom-10 right-0 rounded-l-xl',
-    },
     panel: {
       'top-left': 'top-10 left-4 sm:left-6',
       'center-left': 'top-1/2 -translate-y-1/2 left-4 sm:left-6',
@@ -400,14 +472,6 @@ export default function AccessibilityWidget() {
       'top-right': 'top-10 right-4 sm:right-6',
       'center-right': 'top-1/2 -translate-y-1/2 right-4 sm:right-6',
       'bottom-right': 'bottom-10 right-4 sm:right-6',
-    },
-    triggerOpen: {
-      'top-left': '-translate-x-14 opacity-0',
-      'center-left': '-translate-x-14 opacity-0',
-      'bottom-left': '-translate-x-14 opacity-0',
-      'top-right': 'translate-x-14 opacity-0',
-      'center-right': 'translate-x-14 opacity-0',
-      'bottom-right': 'translate-x-14 opacity-0',
     },
     panelClosed: {
       'top-left': '-translate-x-[120%] opacity-0 pointer-events-none',
@@ -460,20 +524,12 @@ export default function AccessibilityWidget() {
         <div className="fixed inset-0 z-[9998] pointer-events-none transition-transform duration-75" style={{ background: `radial-gradient(circle 160px at ${mouseX}px ${mouseY}px, transparent 0%, rgba(0,0,0,0.8) 100%)` }} aria-hidden="true" />
       )}
 
-    <div id="a11y-widget-root" data-side={isLeft ? 'left' : 'right'} className="fixed top-0 left-0 w-full h-full z-[99998] pointer-events-none" role="group" aria-label="Camada de Acessibilidade">
-        
-        <button
-          type="button"
-          ref={triggerRef}
-          onClick={() => { returnFocus.current = triggerRef.current; setIsOpen(!isOpen); if (!isOpen) setCurrentMenu('main'); }}
-          aria-expanded={isOpen} aria-haspopup="dialog" aria-controls="a11y-panel"
-          aria-label="Menu de ferramentas de acessibilidade"
-          className={`a11y-floating-trigger pointer-events-auto absolute w-14 h-16 bg-emerald-800 hover:bg-emerald-900 text-white flex items-center justify-center shadow-lg transition-all focus:outline-none focus:ring-4 focus:ring-emerald-500/50
-            ${positionClasses.trigger[pos]}
-            ${isOpen ? positionClasses.triggerOpen[pos] : 'translate-x-0 opacity-100'}`}
-        >
-          <UniversalAccessIcon size={34} />
-        </button>
+    <div id="a11y-widget-root" className="fixed top-0 left-0 w-full h-full z-[99998] pointer-events-none" role="group" aria-label="Camada de Acessibilidade">
+        <AccessibilityLauncher key={pos} position={pos} buttonRef={triggerRef} open={isOpen} onOpen={() => {
+          returnFocus.current = triggerRef.current;
+          setCurrentMenu('main');
+          setIsOpen(true);
+        }} />
 
         <dialog
           id="a11y-panel" ref={panelRef} aria-label="Painel de Controle de Acessibilidade"
@@ -592,7 +648,7 @@ export default function AccessibilityWidget() {
                   <>
                     <div className="pb-4 mb-4 border-b border-slate-100">
                       <SelectGroup 
-                        label="POSIÇÃO DO BOTÃO" 
+                        label="POSIÇÃO INICIAL DO BOTÃO"
                         currentValue={store.widgetPosition} 
                         onChange={(value) => store.updateValue('widgetPosition', value as A11yPreferences['widgetPosition'])}
                         options={[

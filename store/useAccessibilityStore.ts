@@ -64,7 +64,7 @@ export interface A11yState extends A11yPreferences {
 
 const initialPreferences: A11yPreferences = {
   activeProfiles: [],
-  widgetPosition: 'center-left',
+  widgetPosition: 'bottom-left',
   highContrast: 0,
   invertColors: false,
   daltonism: 'none',

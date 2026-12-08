@@ -10,6 +10,7 @@ type SyncDependencies<State extends A11yPreferences> = {
   read: (identity: string) => Promise<Partial<A11yPreferences> | null>;
   write: (identity: string, state: State) => Promise<void>;
   onGuest: () => void;
+  onGuestChange?: (state: State) => void;
   onError: () => void;
 };
 
@@ -48,7 +49,11 @@ export function startAccessibilitySync<State extends A11yPreferences>(deps: Sync
     }, 0);
   };
   const stopState = deps.subscribeState(() => {
-    if (disposed || applying || !identity) return;
+    if (disposed || applying || !known) return;
+    if (!identity) {
+      deps.onGuestChange?.(deps.getState());
+      return;
+    }
     dirty = true;
     if (ready) save();
   });

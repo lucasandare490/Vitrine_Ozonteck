@@ -12,6 +12,7 @@ function setup(t: TestContext) {
   let initial!: (owner: string | null) => void;
   const reads: Array<{ owner: string; resolve: (settings: Partial<A11yPreferences> | null) => void; reject: (error: Error) => void }> = [];
   const writes: Array<{ owner: string; textSize: number }> = [];
+  const guestWrites: number[] = [];
   let errors = 0;
   const stop = startAccessibilitySync({
     getIdentity: () => new Promise<string | null>(resolve => { initial = resolve; }),
@@ -23,12 +24,25 @@ function setup(t: TestContext) {
     read: owner => new Promise((resolve, reject) => reads.push({ owner, resolve, reject })),
     write: async (owner, settings) => { writes.push({ owner, textSize: settings.textSize }); },
     onGuest: () => undefined, onError: () => { errors++; },
+    onGuestChange: preferences => { guestWrites.push(preferences.textSize); },
   });
-  return { reads, writes, stop, initial: (owner: string | null) => initial(owner),
+  return { reads, writes, guestWrites, stop, initial: (owner: string | null) => initial(owner),
     auth: (owner: string | null) => auth(owner),
     change: (textSize: number) => { state = { ...state, textSize }; changed(); },
     get state() { return state; }, get errors() { return errors; } };
 }
+
+test('only guest changes reach browser-local persistence', async t => {
+  const m = setup(t);
+  m.change(110);
+  m.auth(null);
+  m.change(120);
+  m.auth('A');
+  m.change(130);
+  m.auth(null);
+  assert.deepEqual(m.guestWrites, [120]);
+  m.stop();
+});
 
 test('accessibility sync: a stale initial session cannot replace a newer auth event', async t => {
   const m = setup(t); m.auth('B'); m.initial('A'); await setImmediate(); t.mock.timers.tick(1);

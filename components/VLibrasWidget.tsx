@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { Hand } from 'lucide-react';
 
 function subscribeMobile(listener: () => void) {
   const media = window.matchMedia('(max-width: 767px)');
@@ -32,6 +33,7 @@ export default function VLibrasWidget() {
   // on phones before the media-query subscription corrects the snapshot.
   const mobile = useSyncExternalStore<boolean | null>(subscribeMobile, () => window.matchMedia('(max-width: 767px)').matches, () => null);
   const [requested, setRequested] = useState(false);
+  const [launcherReady, setLauncherReady] = useState(false);
   const enabled = mobile === false || requested;
   useEffect(() => {
     const activate = () => setRequested(true);
@@ -55,6 +57,7 @@ export default function VLibrasWidget() {
         style.textContent = '@media(max-width:767px){#vlibras-access{top:auto;bottom:calc(var(--app-nav-height,0px) + var(--app-product-action,0px) + .75rem);right:.75rem;height:44px;width:44px}#vlibras-button{width:44px;height:44px}#vlibras-popup{height:44px}}';
         shadow.appendChild(style);
       }
+      setLauncherReady(true);
       return true;
     };
     if (positionLauncher()) return;
@@ -69,32 +72,49 @@ export default function VLibrasWidget() {
       new window.VLibras.Widget('https://vlibras.gov.br/app');
       document.documentElement.dataset.vlibrasInitialized = 'true';
     };
+    const handleLoadError = (event: Event) => {
+      (event.currentTarget as HTMLScriptElement).remove();
+      setRequested(false);
+    };
 
     const existingScript = document.querySelector<HTMLScriptElement>('script[data-vlibras-script]');
-    if (existingScript) {
-      if (window.VLibras) initializeWidget();
-      else existingScript.addEventListener('load', initializeWidget, { once: true });
-      return () => existingScript.removeEventListener('load', initializeWidget);
+    const script = existingScript ?? document.createElement('script');
+    if (existingScript && window.VLibras) initializeWidget();
+    else script.addEventListener('load', initializeWidget, { once: true });
+    script.addEventListener('error', handleLoadError, { once: true });
+    if (!existingScript) {
+      script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+      script.async = true;
+      script.dataset.vlibrasScript = 'true';
+      document.body.appendChild(script);
     }
-
-    const script = document.createElement('script');
-    script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
-    script.async = true;
-    script.dataset.vlibrasScript = 'true';
-    script.addEventListener('load', initializeWidget, { once: true });
-    document.body.appendChild(script);
 
     return () => {
       script.removeEventListener('load', initializeWidget);
+      script.removeEventListener('error', handleLoadError);
     };
   }, [enabled]);
 
   return (
-    <div vw="true" className="enabled" hidden={!enabled}>
-      <div vw-access-button="true" className="active"></div>
-      <div vw-plugin-wrapper="true">
-        <div className="vw-plugin-top-wrapper"></div>
+    <>
+      {mobile === true && (!requested || !launcherReady) && (
+        <button
+          type="button"
+          className="mobile-libras-launcher"
+          aria-label={requested ? 'Carregando tradutor de Libras' : 'Ativar tradutor de Libras'}
+          disabled={requested}
+          onClick={() => setRequested(true)}
+        >
+          <Hand aria-hidden="true" size={20} />
+          <span>Libras</span>
+        </button>
+      )}
+      <div vw="true" className="enabled" hidden={!enabled}>
+        <div vw-access-button="true" className="active"></div>
+        <div vw-plugin-wrapper="true">
+          <div className="vw-plugin-top-wrapper"></div>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
