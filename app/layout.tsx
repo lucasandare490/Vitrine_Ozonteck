@@ -105,6 +105,7 @@ export default function RootLayout({
           className="app-whatsapp fixed bottom-6 right-5 sm:right-6 z-[60] flex items-center justify-center w-14 h-14 bg-[#25D366] hover:bg-[#1da851] text-white rounded-full shadow-[0_10px_35px_rgba(37,211,102,0.4)] transition-transform hover:scale-110"
           title="Fale conosco no WhatsApp"
           aria-label="Fale conosco no WhatsApp"
+          draggable={false}
         >
           <WhatsAppIcon size={28} />
           <span className="absolute top-0 right-0 w-3.5 h-3.5 bg-green-200 border-2 border-white rounded-full animate-pulse"></span>

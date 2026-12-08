@@ -117,13 +117,21 @@ html:has(dialog[open]) { overflow: hidden; }
   .mobile-wordmark { gap: .5rem; font-size: 1.125rem; }
   .mobile-wordmark small { font-size: .5625rem; letter-spacing: .2em; }
   .mobile-icon-button { width: 2.75rem; height: 2.75rem; border-radius: .75rem; background: transparent; }
+  .mobile-libras-slot { display: grid; flex: 0 0 44px; height: 44px; place-items: center; }
   .mobile-search-entry { min-height: 2.875rem; margin-bottom: 0; padding: .625rem .875rem; border-radius: .75rem; font-size: .875rem; color: #526662; }
   .mobile-bottom-nav { height: var(--app-nav-height); padding-top: .25rem; padding-bottom: max(.25rem,env(safe-area-inset-bottom,0px)); box-shadow: none; border-color: var(--mobile-line); }
   .mobile-bottom-nav > a, .mobile-bottom-nav > button { min-height: 3.5rem; gap: .125rem; border-radius: .5rem; font-size: .6875rem; color: #526662; font-weight: 600; }
   .mobile-tab-icon { min-height: 1.75rem; width: 2.75rem; border-radius: .625rem; }
   .mobile-bottom-nav > .is-active { color: #075e52; }
   .mobile-bottom-nav > .is-active .mobile-tab-icon { background: #e3f3ee; }
-  .app-whatsapp { display: none; }
+  .app-whatsapp, html[data-screen="product"] .app-whatsapp {
+    left: max(.75rem, env(safe-area-inset-left, 0px));
+    right: auto;
+    bottom: calc(var(--app-nav-height, 0px) + var(--app-product-action, 0px) + .75rem);
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .app-whatsapp > svg { width: 1.375rem; height: 1.375rem; }
   [vw].enabled { position: fixed !important; top: auto !important; bottom: calc(var(--app-nav-height) + var(--app-product-action,0px) + .75rem) !important; right: .5rem !important; transform: none !important; }
   html[data-keyboard="open"] :is([vw].enabled, #vlibras-access-wrapper) { display: none; }
 
@@ -369,8 +377,15 @@ html:has(dialog[open]) { overflow: hidden; }
     --a11y-mobile-gap: 2rem;
   }
   .a11y-floating-trigger svg { width: 1.625rem; height: 1.625rem; }
-  html:has([vw].enabled, #vlibras-access-wrapper) .a11y-floating-trigger[data-position="bottom-right"]:not([data-dragged]) {
+  html:not(:has(.mobile-libras-slot)) .a11y-floating-trigger[data-position="bottom-right"]:not([data-dragged]),
+  html:not([data-screen="admin"], [data-screen="checkout"]) .a11y-floating-trigger[data-position="bottom-left"]:not([data-dragged]) {
     bottom: calc(var(--a11y-mobile-offset) + 3.75rem);
+  }
+  html:has(.mobile-libras-slot) .a11y-floating-trigger[data-position^="top-"]:not([data-dragged]) {
+    top: calc(var(--launcher-top) + 3.5rem);
+  }
+  html:has(.mobile-search-entry) .a11y-floating-trigger[data-position^="top-"]:not([data-dragged]) {
+    top: calc(var(--launcher-top) + 7.25rem);
   }
   .a11y-panel[open] {
     inset: auto 0 max(.75rem, env(safe-area-inset-bottom, 0px)) !important;
@@ -416,7 +431,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .a11y-text-resize .hero-actions > button { flex: 1 1 100%; min-width: 0; white-space: normal; }
   .a11y-text-resize .mobile-app-header { padding-inline: 16px; }
   .a11y-text-resize .mobile-app-header-row { gap: 4px; }
-  .a11y-text-resize .mobile-app-header-row:has(.mobile-wordmark) { display: grid; grid-template-columns: minmax(0,1fr) repeat(3,44px); }
+  .a11y-text-resize .mobile-app-header-row:has(.mobile-wordmark) { display: grid; grid-template-columns: minmax(0,1fr) 44px 44px; }
   .a11y-text-resize .mobile-wordmark { font-size: 18px; gap: 8px; min-width: 0; }
   .a11y-text-resize .mobile-wordmark small { font-size: 11px; }
   .a11y-text-resize .mobile-wordmark > span { min-width: 0; }
