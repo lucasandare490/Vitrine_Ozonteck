@@ -123,7 +123,12 @@ html:has(dialog[open]) { overflow: hidden; }
   .mobile-tab-icon { min-height: 1.75rem; width: 2.75rem; border-radius: .625rem; }
   .mobile-bottom-nav > .is-active { color: #075e52; }
   .mobile-bottom-nav > .is-active .mobile-tab-icon { background: #e3f3ee; }
-  .app-whatsapp { display: none; } /* Contact remains in help, product and footer. */
+  .app-whatsapp, html[data-screen="product"] .app-whatsapp {
+    right: max(.75rem, env(safe-area-inset-right, 0px));
+    bottom: calc(var(--app-nav-height, 0px) + var(--app-product-action, 0px) + 4.25rem);
+    width: 2.75rem;
+    height: 2.75rem;
+  }
   /* Current official VLibras creates its own shadow host outside the legacy
      [vw] root. Keep a desktop-to-mobile resize from bypassing mobile opt-in. */
   html:not([data-libras-requested="true"]) :is(#vlibras-access-wrapper,#vlibras-app-root) { display: none !important; }
@@ -375,6 +380,9 @@ html:has(dialog[open]) { overflow: hidden; }
   html:has([vw].enabled:not([hidden]), .mobile-libras-launcher) .a11y-floating-trigger[data-position="bottom-right"]:not([data-dragged]) {
     bottom: calc(var(--a11y-mobile-offset) + 3.75rem);
   }
+  html:not([data-screen="admin"], [data-screen="checkout"]) .a11y-floating-trigger[data-position="bottom-right"]:not([data-dragged]) {
+    bottom: calc(var(--a11y-mobile-offset) + 6.75rem);
+  }
   .mobile-libras-launcher {
     position: fixed;
     z-index: 70;
@@ -439,7 +447,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .a11y-text-resize .hero-actions > button { flex: 1 1 100%; min-width: 0; white-space: normal; }
   .a11y-text-resize .mobile-app-header { padding-inline: 16px; }
   .a11y-text-resize .mobile-app-header-row { gap: 4px; }
-  .a11y-text-resize .mobile-app-header-row:has(.mobile-wordmark) { display: grid; grid-template-columns: minmax(0,1fr) 44px; }
+  .a11y-text-resize .mobile-app-header-row:has(.mobile-wordmark) { display: grid; grid-template-columns: minmax(0,1fr) 44px 44px; }
   .a11y-text-resize .mobile-wordmark { font-size: 18px; gap: 8px; min-width: 0; }
   .a11y-text-resize .mobile-wordmark small { font-size: 11px; }
   .a11y-text-resize .mobile-wordmark > span { min-width: 0; }
@@ -465,14 +473,14 @@ html:has(dialog[open]) { overflow: hidden; }
   footer[data-footer-variant="compact"] nav > a { display: flex; align-items: center; min-height: 2.75rem; }
   .mobile-footer-contact { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-bottom: .75rem; border-bottom: 1px solid var(--mobile-line); }
   .mobile-footer-contact h2 { color: var(--mobile-ink); font-size: 1.125rem; font-weight: 750; }
-  .mobile-footer-contact p, .mobile-footer-legal, .mobile-footer-details p { margin-top: .25rem; color: var(--mobile-muted); font-size: .8125rem; line-height: 1.5; }
+  .mobile-footer-contact p, .mobile-footer-legal, .mobile-footer-group p { margin-top: .25rem; color: var(--mobile-muted); font-size: .8125rem; line-height: 1.5; }
   .mobile-store-footer .mobile-footer-whatsapp { flex: none; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: .625rem; background: #064e49; color: white; }
   .mobile-footer-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: .75rem; padding-block: .5rem; }
   .mobile-footer-links a { display: flex; align-items: center; min-height: 2.75rem; color: var(--mobile-ink); font-size: .8125rem; font-weight: 650; }
-  .mobile-footer-details { border-top: 1px solid var(--mobile-line); padding-bottom: .125rem; }
-  .mobile-footer-details summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 2.75rem; cursor: pointer; color: var(--mobile-ink); font-size: .8125rem; font-weight: 700; }
-  .mobile-footer-details[open] summary svg { rotate: 180deg; }
-  .mobile-footer-details[open] { padding-bottom: .75rem; }
+  .mobile-footer-group { border-top: 1px solid var(--mobile-line); padding-block: .75rem; }
+  .mobile-footer-group h2 { margin: 0 0 .625rem; color: var(--mobile-ink); font-size: .875rem; font-weight: 750; }
+  .mobile-footer-group ul > li { min-height: 4.25rem; padding: .375rem; }
+  .mobile-footer-group ul > li > span:first-child { height: 1.625rem; scale: .77; }
   .mobile-footer-legal { border-top: 1px solid var(--mobile-line); padding-top: .75rem; }
   footer [aria-label="Bandeiras e formas de pagamento"] > li { min-height: 3.5rem; }
   @media (prefers-reduced-motion: reduce) {

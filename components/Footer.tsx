@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import {
   ArrowUp,
   Camera,
-  ChevronDown,
   CreditCard,
   Heart,
   Lock,
@@ -107,14 +106,14 @@ function FullFooter() {
           <Link href="/junte-se-a-nos">Conhecer a equipe</Link>
           <a href="tel:+5581981472684">Ligar para a loja</a>
         </nav>
-        <details className="mobile-footer-details">
-          <summary>Pagamento e segurança <ChevronDown size={18} aria-hidden="true" /></summary>
+        <section className="mobile-footer-group" aria-labelledby="mobile-footer-payments">
+          <h2 id="mobile-footer-payments">Pagamento e segurança</h2>
           <PaymentBrands />
-        </details>
-        <details className="mobile-footer-details">
-          <summary>Redes sociais <ChevronDown size={18} aria-hidden="true" /></summary>
+        </section>
+        <section className="mobile-footer-group" aria-labelledby="mobile-footer-social">
+          <h2 id="mobile-footer-social">Redes sociais</h2>
           <SocialLinks />
-        </details>
+        </section>
         <p className="mobile-footer-legal">CNPJ 42.648.567/0001-19 · Desenvolvido por Lucas André</p>
       </div>
       <div className="mx-auto hidden w-full max-w-[1536px] px-5 sm:px-8 md:block lg:px-12">

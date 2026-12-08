@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { Hand } from 'lucide-react';
 
 function subscribeMobile(listener: () => void) {
@@ -14,6 +14,7 @@ declare global {
     VLibras?: {
       Widget: new (url: string) => unknown;
     };
+    VLibrasWidget?: { initBtn?: HTMLButtonElement };
   }
 }
 
@@ -34,12 +35,17 @@ export default function VLibrasWidget() {
   const mobile = useSyncExternalStore<boolean | null>(subscribeMobile, () => window.matchMedia('(max-width: 767px)').matches, () => null);
   const [requested, setRequested] = useState(false);
   const [launcherReady, setLauncherReady] = useState(false);
+  const [openRequest, setOpenRequest] = useState(0);
   const enabled = mobile === false || requested;
+  const activate = useCallback(() => {
+    setRequested(true);
+    setOpenRequest(request => request + 1);
+  }, []);
+
   useEffect(() => {
-    const activate = () => setRequested(true);
     window.addEventListener('ozonteck:enable-libras', activate);
     return () => window.removeEventListener('ozonteck:enable-libras', activate);
-  }, []);
+  }, [activate]);
   useEffect(() => {
     document.documentElement.dataset.librasRequested = String(requested);
     return () => { delete document.documentElement.dataset.librasRequested; };
@@ -65,6 +71,23 @@ export default function VLibrasWidget() {
     observer.observe(document.body, { childList: true });
     return () => observer.disconnect();
   }, [enabled]);
+  useEffect(() => {
+    if (!enabled || !openRequest) return;
+    let frame: number | undefined;
+    const openOfficialPanel = () => {
+      const launcher = window.VLibrasWidget?.initBtn;
+      if (!launcher?.isConnected) return false;
+      // Wait for the accessibility dialog to close and for the launcher to be visible.
+      frame = window.requestAnimationFrame(() => launcher.click());
+      return true;
+    };
+    const observer = new window.MutationObserver(() => { if (openOfficialPanel()) observer.disconnect(); });
+    if (!openOfficialPanel()) observer.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
+    };
+  }, [enabled, openRequest]);
   useEffect(() => {
     if (!enabled) return;
     const initializeWidget = () => {
@@ -103,7 +126,7 @@ export default function VLibrasWidget() {
           className="mobile-libras-launcher"
           aria-label={requested ? 'Carregando tradutor de Libras' : 'Ativar tradutor de Libras'}
           disabled={requested}
-          onClick={() => setRequested(true)}
+          onClick={activate}
         >
           <Hand aria-hidden="true" size={20} />
           <span>Libras</span>

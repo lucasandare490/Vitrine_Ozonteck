@@ -4,11 +4,23 @@ import test from 'node:test';
 import { createComponentHarness, elements } from './component-test-harness.mjs';
 
 function translator(initialMobile) {
-  let mobile = initialMobile, initialized = 0;
-  const scripts = [], listeners = new Map();
+  let mobile = initialMobile, initialized = 0, opened = 0;
+  const scripts = [], listeners = new Map(), observers = new Set();
+  const browser = {
+    matchMedia: () => ({ matches: mobile }),
+    MutationObserver: class {
+      constructor(callback) { this.callback = callback; }
+      observe() { observers.add(this.callback); }
+      disconnect() { observers.delete(this.callback); }
+    },
+    requestAnimationFrame: callback => { callback(); return 1; },
+    cancelAnimationFrame() {},
+    VLibras: { Widget: class { constructor() { initialized++; } } },
+    VLibrasWidget: {},
+  };
   const h = createComponentHarness('components/VLibrasWidget.tsx', {
     imports: { 'lucide-react': { Hand: 'svg' } },
-    window: { matchMedia: () => ({ matches: mobile }), MutationObserver: class { observe() {} disconnect() {} }, VLibras: { Widget: class { constructor() { initialized++; } } } },
+    window: browser,
     document: {
       documentElement: { dataset: {} },
       getElementById: () => null,
@@ -20,7 +32,11 @@ function translator(initialMobile) {
   const render = () => h.render();
   const hidden = () => elements(render(), 'div')[0].props.hidden;
   const shortcut = () => elements(render(), 'button')[0];
-  return { h, scripts, listeners, hidden, shortcut, resize: value => { mobile = value; }, loaded: () => listeners.get('load')?.(), initialized: () => initialized };
+  const ready = () => {
+    browser.VLibrasWidget.initBtn = { isConnected: true, click: () => { opened++; } };
+    for (const observer of [...observers]) observer();
+  };
+  return { h, scripts, listeners, hidden, shortcut, ready, opened: () => opened, resize: value => { mobile = value; }, loaded: () => listeners.get('load')?.(), initialized: () => initialized };
 }
 
 test('mobile translator: a visible shortcut loads the script on demand', () => {
@@ -31,8 +47,10 @@ test('mobile translator: a visible shortcut loads the script on demand', () => {
   assert.equal(m.hidden(), false); assert.equal(m.scripts.length, 1);
   assert.equal(m.shortcut().props.disabled, true);
   m.loaded(); assert.equal(m.initialized(), 1);
+  assert.equal(m.opened(), 0);
+  m.ready(); assert.equal(m.opened(), 1);
   m.h.dispatchWindowEvent('ozonteck:enable-libras'); m.hidden();
-  assert.equal(m.scripts.length, 1); assert.equal(m.initialized(), 1); m.h.unmount();
+  assert.equal(m.scripts.length, 1); assert.equal(m.initialized(), 1); assert.equal(m.opened(), 2); m.h.unmount();
 });
 
 test('desktop translator: preserves automatic loading and reuses the instance through viewport changes', () => {

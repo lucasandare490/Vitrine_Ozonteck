@@ -130,9 +130,11 @@ function AccessibilityLauncher({ buttonRef, open, onOpen, position }: {
   position: A11yPreferences['widgetPosition'];
 }) {
   const gesture = useRef<{ id: number; origin: LauncherPoint; pointer: LauncherPoint; dragged: boolean } | null>(null);
+  const skipPointerClick = useRef(false);
 
   function start(event: PointerEvent<HTMLButtonElement>) {
     if (!event.isPrimary || event.button !== 0) return;
+    skipPointerClick.current = false;
     const { left, top } = event.currentTarget.getBoundingClientRect();
     gesture.current = { id: event.pointerId, origin: { x: left, y: top }, pointer: { x: event.clientX, y: event.clientY }, dragged: false };
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -162,7 +164,8 @@ function AccessibilityLauncher({ buttonRef, open, onOpen, position }: {
     if (current?.id !== event.pointerId) return;
     move(event);
     end(event);
-    if (!current.dragged) onOpen();
+    skipPointerClick.current = current.dragged || event.pointerType === 'touch';
+    if (!current.dragged && event.pointerType === 'touch') onOpen();
   }
 
   return (
@@ -181,7 +184,7 @@ function AccessibilityLauncher({ buttonRef, open, onOpen, position }: {
       onPointerCancel={end}
       onLostPointerCapture={end}
       onClick={event => {
-        if (event.detail === 0) onOpen();
+        if (event.detail === 0 || !skipPointerClick.current) onOpen();
       }}
     >
       <UniversalAccessIcon size={28} />
@@ -209,6 +212,7 @@ export default function AccessibilityWidget() {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDialogElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
+  const pressedBackdrop = useRef(false);
 
   // =========================================================================
   // 🟢 INTEGRAÇÃO COM SUPABASE E CONTROLE ESTRITO DE SESSÃO
@@ -258,7 +262,7 @@ export default function AccessibilityWidget() {
   useEffect(() => {
     if (!isOpen) return;
     const target = currentMenu === 'main' ? closeBtnRef.current : panelRef.current?.querySelector<HTMLButtonElement>('.a11y-detail-view button');
-    target?.focus();
+    target?.focus({ preventScroll: true });
   }, [currentMenu, isOpen]);
 
   useEffect(() => {
@@ -273,13 +277,14 @@ export default function AccessibilityWidget() {
     if (!returnFocus.current?.isConnected) returnFocus.current = document.activeElement as HTMLElement | null;
     const overflow = document.body.style.overflow;
     panel.showModal(); document.body.style.overflow = 'hidden';
-    closeBtnRef.current?.focus();
+    pressedBackdrop.current = false;
+    closeBtnRef.current?.focus({ preventScroll: true });
     return () => {
       panel.close(); document.body.style.overflow = overflow;
       const target = returnFocus.current?.isConnected
         ? returnFocus.current
         : document.querySelector<HTMLButtonElement>('#a11y-widget-root .a11y-floating-trigger');
-      target?.focus();
+      target?.focus({ preventScroll: true });
     };
   }, [isOpen]);
 
@@ -537,7 +542,16 @@ export default function AccessibilityWidget() {
           id="a11y-panel" ref={panelRef} aria-label="Painel de Controle de Acessibilidade"
           onKeyDown={event => keepDialogFocus(event, event.currentTarget)}
           onCancel={event => { event.preventDefault(); setIsOpen(false); }}
-          onClick={event => { const box = event.currentTarget.getBoundingClientRect(); if (event.target === event.currentTarget && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) setIsOpen(false); }}
+          onPointerDown={event => {
+            const box = event.currentTarget.getBoundingClientRect();
+            pressedBackdrop.current = event.target === event.currentTarget && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom);
+          }}
+          onPointerCancel={() => { pressedBackdrop.current = false; }}
+          onClick={event => {
+            const box = event.currentTarget.getBoundingClientRect();
+            if (pressedBackdrop.current && event.target === event.currentTarget && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) setIsOpen(false);
+            pressedBackdrop.current = false;
+          }}
           className={`a11y-panel m-0 pointer-events-auto fixed w-[min(340px,calc(100vw-2rem))] sm:w-[380px] bg-white border border-slate-200 shadow-[0_20px_60px_rgba(0,0,0,0.15)] flex flex-col max-h-[85dvh] rounded-2xl overflow-hidden transition-transform duration-300 ease-out
           ${positionClasses.panel[pos]}
           ${isOpen ? 'translate-x-0 opacity-100' : positionClasses.panelClosed[pos]}`}>
@@ -567,7 +581,7 @@ export default function AccessibilityWidget() {
                 <NavRow icon={Keyboard} title="Navegação e Foco" onClick={() => setCurrentMenu('nav')} />
                 <NavRow icon={Volume2} title="Áudio e Narração (TTS)" onClick={() => setCurrentMenu('audio')} />
                 <NavRow icon={Focus} title="Foco e Animações" onClick={() => setCurrentMenu('focus')} />
-                <NavRow icon={Globe} title="Tradução em Libras" ariaLabel="Ativar tradutor de Libras" onClick={() => { setIsOpen(false); window.dispatchEvent(new Event('ozonteck:enable-libras')); toast('Tradutor de Libras ativado. Use o botão azul na lateral.'); }} />
+                <NavRow icon={Globe} title="Tradução em Libras" ariaLabel="Ativar tradutor de Libras" onClick={() => { setIsOpen(false); window.dispatchEvent(new Event('ozonteck:enable-libras')); }} />
               </div>
 
               <div className="mb-4">
