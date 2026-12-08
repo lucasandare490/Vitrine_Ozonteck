@@ -192,7 +192,7 @@ export default function PedidosPage() {
         
         {/* CABEÇALHO */}
         <div className="mb-8 pb-5 border-b border-slate-200/60">
-          <BackButton fallback="/conta" className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-teal-600 mb-5 transition-colors uppercase tracking-widest">
+          <BackButton fallback="/conta" className="mobile-page-back inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-teal-600 mb-5 transition-colors uppercase tracking-widest">
             <ArrowLeft size={12} /> Voltar
           </BackButton>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">

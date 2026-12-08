@@ -155,7 +155,7 @@ export default function VisaoGeralAdmin() {
 
       <AdminTaskShortcuts />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="admin-operating-metrics grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white dark:bg-[#171717] p-5 rounded-2xl border border-slate-200 dark:border-[#2D2D2D] shadow-sm flex items-center gap-4 transition-colors">
           <div className="w-12 h-12 bg-teal-50 dark:bg-teal-500/10 rounded-full flex items-center justify-center shrink-0 border border-teal-100 dark:border-teal-500/20">
             <TrendingUp size={20} className="text-teal-600 dark:text-teal-500" />

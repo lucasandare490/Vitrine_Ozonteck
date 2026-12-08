@@ -14,44 +14,11 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useEffect, useState, useRef, useSyncExternalStore, ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 // IMPORTADO O STORE DE ACESSIBILIDADE PARA LER O ESTADO DE PAUSAR ANIMAÇÕES
 import { useAccessibilityStore } from '@/store/useAccessibilityStore';
 import badgeStyles from './badge.module.css';
 import JaspeCoin from './JaspeCoin';
-
-const subscribeToHydration = () => () => undefined;
-
-const RevealOnScroll = ({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-      } ${className}`}
-    >
-      {children}
-    </div>
-  );
-};
 
 const OzoneBackground = () => (
   <div className="mobile-decorative-background fixed inset-0 z-0 overflow-hidden bg-[#FAFAFC] pointer-events-none">
@@ -150,7 +117,7 @@ const conquistas: Achievement[] = [
   },
 ];
 
-const GalleryCard = ({ item, delay, pauseAnimations }: { item: Achievement; delay: number; pauseAnimations: boolean }) => {
+const GalleryCard = ({ item, pauseAnimations }: { item: Achievement; pauseAnimations: boolean }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -168,7 +135,7 @@ const GalleryCard = ({ item, delay, pauseAnimations }: { item: Achievement; dela
   };
 
   return (
-    <RevealOnScroll delay={delay} className="w-[75vw] sm:w-[280px] lg:w-full shrink-0 snap-center">
+    <div className="about-gallery-item w-[75vw] sm:w-[280px] lg:w-full shrink-0 snap-center">
       {/* CORREÇÃO: Transformado a div interativa em um botão semântico (button) */}
       <button 
         className="group w-full text-left bg-white/60 backdrop-blur-xl border border-slate-200/60 rounded-xl lg:rounded-2xl overflow-hidden hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] transition-all duration-300 h-full flex flex-col cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-emerald-500/70"
@@ -185,7 +152,7 @@ const GalleryCard = ({ item, delay, pauseAnimations }: { item: Achievement; dela
               src={item.fotos[currentIndex]}
               alt={`${item.titulo} - Foto ${currentIndex + 1}`}
               fill
-              sizes="(max-width: 640px) 75vw, (max-width: 1024px) 280px, 300px"
+              sizes="(max-width: 767px) 48vw, (max-width: 1024px) 280px, 300px"
               quality={75}
               className="object-cover object-center"
             />
@@ -210,15 +177,12 @@ const GalleryCard = ({ item, delay, pauseAnimations }: { item: Achievement; dela
           </p>
         </div>
       </button>
-    </RevealOnScroll>
+    </div>
   );
 };
 
 export default function SobreCliente() {
-  const isMounted = useSyncExternalStore(subscribeToHydration, () => true, () => false);
-  const { pauseAnimations } = useAccessibilityStore(); // Lendo a variável de acessibilidade
-
-  if (!isMounted) return null;
+  const pauseAnimations = useAccessibilityStore(state => state.pauseAnimations);
 
   return (
     <main className="about-page min-h-screen text-slate-900 selection:bg-teal-600 selection:text-white relative pb-20 overflow-x-hidden">
@@ -226,17 +190,17 @@ export default function SobreCliente() {
 
       <div className="max-w-[1800px] mx-auto px-5 sm:px-10 lg:px-16 pt-10 sm:pt-14 relative z-10">
         
-        <RevealOnScroll delay={100}>
+        <div className="hidden md:block">
           <BackButton fallback="/#catalogo" className="inline-flex items-center text-xs lg:text-[13px] font-bold text-teal-700 bg-white hover:bg-teal-600 hover:text-white border border-teal-200/60 rounded-full px-5 py-2 lg:px-6 lg:py-2 mb-10 transition-all duration-300 shadow-sm hover:shadow-md">
             <ArrowLeft className="mr-2 w-3.5 h-3.5 lg:w-4 lg:h-4" /> Voltar
           </BackButton>
-        </RevealOnScroll>
+        </div>
 
         <section className="mb-20 lg:mb-24 max-w-7xl mx-auto">
-          <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-center lg:items-start">
+          <div className="about-intro flex flex-col lg:flex-row gap-10 lg:gap-16 items-center lg:items-start">
             
-            <RevealOnScroll delay={200} className="w-full lg:flex-1 order-2 lg:order-1">
-              <div className="mb-6 lg:mb-8 text-center lg:text-left">
+            <div className="about-intro-copy w-full lg:flex-1 order-2 lg:order-1">
+              <div className="about-identity mb-6 lg:mb-8 text-center lg:text-left">
                 <div className="inline-block px-3 py-1 mb-4 sm:mb-5 rounded-full border border-teal-200/60 bg-teal-50/50 text-teal-700 text-[9px] sm:text-[10px] font-black tracking-widest uppercase backdrop-blur-md shadow-sm">
                   Distribuidor Autorizado
                 </div>
@@ -245,7 +209,7 @@ export default function SobreCliente() {
                 </h1>
               </div>
 
-              <div className="space-y-5 text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
+              <div className="about-story space-y-5 text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
                 <p>
                   A trajetória de Rogério no mercado de relacionamento começou como uma busca por renda extra para complementar seus horários de folga. Enfrentando os desafios de uma época sem internet e com comunicação limitada, ele construiu sua jornada com tanto esforço que o que era apenas um complemento transformou-se em sua principal profissão.
                 </p>
@@ -307,9 +271,9 @@ export default function SobreCliente() {
                   </div>
                 </nav>
               </div>
-            </RevealOnScroll>
+            </div>
 
-            <RevealOnScroll delay={400} className="w-full max-w-sm lg:max-w-md xl:max-w-[450px] order-1 lg:order-2 lg:sticky lg:top-24">
+            <div className="about-portrait w-full max-w-sm lg:max-w-md xl:max-w-[450px] order-1 lg:order-2 lg:sticky lg:top-24">
               <div className="relative w-full aspect-[3/4] flex items-end justify-center">
                 <div className="absolute inset-0 bg-gradient-to-t from-teal-100/40 to-transparent rounded-[3rem] -z-10 blur-xl"></div>
                 <Image
@@ -318,12 +282,12 @@ export default function SobreCliente() {
                   fill
                   loading="eager"
                   fetchPriority="high"
-                  sizes="(max-width: 1024px) 384px, 450px"
+                  sizes="(max-width: 767px) 128px, (max-width: 1024px) 384px, 450px"
                   className="object-contain object-bottom drop-shadow-[0_20px_40px_rgb(13,148,136,0.15)]"
                 />
                 
                 <div 
-                  className={`absolute top-[5%] right-[-5%] sm:right-[-10%] lg:right-[-15%] z-20 pointer-events-none w-40 h-40 sm:w-48 sm:h-48 lg:w-[220px] lg:h-[220px] ${badgeStyles.badge} ${pauseAnimations ? badgeStyles.paused : ''}`}
+                  className={`about-portrait-badge absolute top-[5%] right-[-5%] sm:right-[-10%] lg:right-[-15%] z-20 pointer-events-none w-40 h-40 sm:w-48 sm:h-48 lg:w-[220px] lg:h-[220px] ${badgeStyles.badge} ${pauseAnimations ? badgeStyles.paused : ''}`}
                   role="img"
                   aria-label="Nível Jaspe"
                 >
@@ -331,14 +295,14 @@ export default function SobreCliente() {
                 </div>
                 
               </div>
-            </RevealOnScroll>
+            </div>
             
           </div>
         </section>
 
         <section aria-labelledby="rogerio-quote-title" className="mx-auto mb-20 max-w-6xl lg:mb-24">
-          <RevealOnScroll delay={150}>
-            <div className="grid gap-8 border-y border-slate-200/80 py-10 sm:py-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.6fr)] lg:items-start lg:gap-14">
+          <div>
+            <div className="about-quote grid gap-8 border-y border-slate-200/80 py-10 sm:py-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.6fr)] lg:items-start lg:gap-14">
               <div>
                 <Quote size={34} strokeWidth={1.5} className="mb-5 text-teal-600" aria-hidden="true" />
                 <p className="mb-2 text-xs font-bold uppercase text-teal-700">Relato pessoal</p>
@@ -357,38 +321,38 @@ export default function SobreCliente() {
                 </footer>
               </blockquote>
             </div>
-          </RevealOnScroll>
+          </div>
         </section>
 
         <section className="mb-20 lg:mb-24">
-          <RevealOnScroll delay={200}>
+          <div>
             <div className="text-center mb-10">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-3">Trajetória e Reconhecimento</h2>
               <p className="text-slate-500 font-medium max-w-2xl mx-auto text-sm lg:text-base">
                 O compromisso com a saúde e o bem-estar dos clientes resultou em prêmios e reconhecimentos nacionais e internacionais pela diretoria da Ozonteck.
               </p>
             </div>
-          </RevealOnScroll>
+          </div>
 
-          <div className="relative w-screen -ml-5 sm:-ml-10 lg:w-full lg:ml-0 px-5 sm:px-10 lg:px-0">
-            <div className="flex overflow-x-auto lg:grid lg:grid-cols-4 gap-4 sm:gap-5 xl:gap-6 pb-6 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {conquistas.map((item, index) => (
-                <GalleryCard key={item.id} item={item} delay={300 + (index * 100)} pauseAnimations={pauseAnimations} />
+          <div className="about-gallery-shell relative w-screen -ml-5 sm:-ml-10 lg:w-full lg:ml-0 px-5 sm:px-10 lg:px-0">
+            <div className="about-gallery flex overflow-x-auto lg:grid lg:grid-cols-4 gap-4 sm:gap-5 xl:gap-6 pb-6 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {conquistas.map(item => (
+                <GalleryCard key={item.id} item={item} pauseAnimations={pauseAnimations} />
               ))}
             </div>
           </div>
         </section>
 
-        <section aria-labelledby="about-join-title" className="mb-16 border-y border-teal-200 py-10">
+        <section aria-labelledby="about-join-title" className="about-join mb-16 border-y border-teal-200 py-10">
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-teal-800">Faça parte desta história</p>
           <h2 id="about-join-title" className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Construa seu negócio na rede de Rogério</h2>
           <p className="mt-4 max-w-3xl leading-relaxed text-slate-600">Você também pode fazer parte dessa trajetória como distribuidor independente na rede de Rogério André. Conheça a atuação com venda direta de produtos e desenvolvimento de equipe, entenda a proposta e converse com ele sobre os próximos passos para entrar na rede.</p>
           <Link href="/junte-se-a-nos" className="mt-5 inline-flex min-h-11 items-center rounded-md font-bold text-teal-800 action-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">Conhecer a oportunidade com Rogério</Link>
         </section>
 
-        <section>
-          <RevealOnScroll delay={300}>
-            <div className="max-w-5xl mx-auto bg-white/60 backdrop-blur-xl border border-slate-200/60 rounded-[1.5rem] lg:rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-[0_4px_20px_rgb(0,0,0,0.03)] relative overflow-hidden">
+        <section aria-labelledby="about-developer-title">
+          <div>
+            <div className="about-developer max-w-5xl mx-auto bg-white/60 backdrop-blur-xl border border-slate-200/60 rounded-[1.5rem] lg:rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-[0_4px_20px_rgb(0,0,0,0.03)] relative overflow-hidden">
               <div className="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-teal-50 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
               
               <div className="flex flex-col md:flex-row gap-6 lg:gap-10 items-center md:items-start relative z-10">
@@ -397,7 +361,7 @@ export default function SobreCliente() {
                     src="/foto-lucas.jpg" 
                     alt="Lucas André - Desenvolvedor" 
                     fill
-                    sizes="160px"
+                    sizes="(max-width: 767px) 56px, 160px"
                     className="object-cover"
                   />
                 </div>
@@ -408,9 +372,9 @@ export default function SobreCliente() {
                     <span>A Tecnologia por trás do atendimento</span>
                   </div>
                   
-                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900">
+                  <h2 id="about-developer-title" className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900">
                     O projeto de um filho para um pai.
-                  </h3>
+                  </h2>
                   
                   <p className="text-slate-600 text-xs sm:text-sm lg:text-[15px] font-medium leading-relaxed">
                 Esta plataforma de e-commerce foi desenvolvida e arquitetada por <strong>Lucas André</strong>, Desenvolvedor de Software e filho de Rogério. 
@@ -433,7 +397,7 @@ export default function SobreCliente() {
                 </div>
               </div>
             </div>
-          </RevealOnScroll>
+          </div>
         </section>
 
       </div>

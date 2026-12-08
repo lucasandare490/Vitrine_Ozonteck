@@ -182,10 +182,10 @@ const AvaliacoesDaLoja = () => {
   if (estatisticas.total === 0) return null;
 
   return (
-    <section className="w-full py-16 sm:py-24 relative z-10">
+    <section className="store-reviews w-full py-16 sm:py-24 relative z-10">
       <RevealOnScroll>
         <div className="max-w-[1600px] mx-auto px-5 sm:px-10 lg:px-16">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="store-reviews-intro flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Experiências de compra no site</h2>
               <p className="text-slate-500 text-sm mt-1">{legacy ? 'Seleção de depoimentos com notas 4 e 5 sobre a experiência de compra.' : 'Opiniões sobre atendimento, entrega e embalagem, publicadas neste site.'}</p>
@@ -532,7 +532,7 @@ function HomeContent() {
         )}
       </section>
 
-      <section aria-labelledby="team-invitation-title" className="relative z-10 w-full border-t border-slate-200 bg-white px-5 py-8 sm:px-10 lg:px-16">
+      <section aria-labelledby="team-invitation-title" className="relative z-10 hidden w-full border-t border-slate-200 bg-white px-5 py-8 sm:px-10 md:block lg:px-16">
         <div className="mx-auto flex max-w-[1400px] flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
             <h2 id="team-invitation-title" className="text-xl font-bold text-slate-900">Conheça a equipe de Rogério André</h2>
@@ -543,7 +543,18 @@ function HomeContent() {
       </section>
 
       <section id="loja-fisica" className="w-full bg-white border-y border-slate-200 py-16 sm:py-24 relative z-10 scroll-mt-20">
-        <RevealOnScroll>
+        <div className="mobile-store-visit md:hidden">
+          <div className="mobile-store-visit-copy">
+            <MapPin size={23} aria-hidden="true" />
+            <div><h2>Visite a loja no Recife</h2><p>Rua da União, 295 · Boa Vista</p><p>Atendimento com Rogério André</p></div>
+          </div>
+          <div className="mobile-store-visit-actions">
+            <a href="https://www.google.com/maps/search/?api=1&query=Rua+da+Uni%C3%A3o+295+Boa+Vista+Recife" target="_blank" rel="noopener noreferrer">Como chegar</a>
+            <a href="https://wa.me/5581981472684" target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" /> WhatsApp</a>
+          </div>
+        </div>
+        <div className="hidden md:block">
+          <RevealOnScroll>
           <div className="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
             
             <div className="w-full lg:w-5/12 flex flex-col justify-center text-left">
@@ -599,7 +610,8 @@ function HomeContent() {
             </div>
 
           </div>
-        </RevealOnScroll>
+          </RevealOnScroll>
+        </div>
       </section>
 
       <AvaliacoesDaLoja />

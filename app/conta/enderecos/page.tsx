@@ -249,7 +249,7 @@ export default function EnderecosPage() {
         
         {/* CABEÇALHO */}
         <div className="mb-8 pb-5 border-b border-slate-200/60">
-          <BackButton fallback="/conta" className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-teal-600 mb-5 transition-colors uppercase tracking-widest">
+          <BackButton fallback="/conta" className="mobile-page-back inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-teal-600 mb-5 transition-colors uppercase tracking-widest">
             <ArrowLeft size={12} /> Voltar
           </BackButton>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -275,36 +275,8 @@ export default function EnderecosPage() {
         {/* GRADE DE 12 COLUNAS (GRID OFFSET) */}
         <div className="account-workspace grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           
-          {/* COLUNA ESQUERDA: Contexto de Logística */}
-          <div className="lg:col-span-4 xl:col-span-3 flex flex-col gap-6">
-            
-            {/* Info de Entregas */}
-            <div className="bg-slate-900 text-white rounded-xl p-6 shadow-sm border border-slate-800">
-              <div className="w-10 h-10 rounded-lg bg-teal-500/10 border border-teal-500/20 text-teal-400 flex items-center justify-center mb-5">
-                <Truck size={20} strokeWidth={2} />
-              </div>
-              <h3 className="text-lg font-bold mb-2 tracking-tight">Logística Ozonteck</h3>
-              <p className="text-slate-400 text-xs leading-relaxed mb-6">
-                O endereço marcado como &quot;Principal&quot; será selecionado automaticamente na hora do seu Checkout. Mantenha os dados precisos para evitar devoluções.
-              </p>
-              <div className="pt-4 border-t border-slate-800 space-y-3">
-                <div className="flex items-center gap-2.5 text-xs font-medium text-slate-300">
-                  <CheckCircle2 size={16} className="text-teal-500 shrink-0" />
-                  Entrega combinada com o atendimento
-                </div>
-                <div className="flex items-center gap-2.5 text-xs font-medium text-slate-300">
-                  <CheckCircle2 size={16} className="text-teal-500 shrink-0" />
-                  Acompanhamento pelo painel de pedidos
-                </div>
-              </div>
-            </div>
-
-            <PickupPoint />
-
-          </div>
-
           {/* COLUNA DIREITA: Área de Cartões de Endereço */}
-          <div className="lg:col-span-8 xl:col-span-8 xl:col-start-5">
+          <div className="lg:col-span-8 lg:col-start-5 lg:row-start-1 xl:col-span-8 xl:col-start-5">
             
             {loadError ? <div className="rounded-xl border border-amber-200 bg-amber-50 p-6"><p role="alert" className="text-sm text-slate-800">{loadError}</p><button type="button" onClick={() => void fetchEnderecos()} className="action-link mt-4">Conferir novamente</button></div> : enderecos.length === 0 ? (
               <div className="bg-white border border-dashed border-slate-300 rounded-xl py-16 px-6 flex flex-col items-center justify-center text-center">
@@ -402,6 +374,34 @@ export default function EnderecosPage() {
             )}
             
           </div>
+          {/* COLUNA ESQUERDA: Contexto de Logística */}
+          <div className="account-address-guide lg:col-span-4 lg:col-start-1 lg:row-start-1 xl:col-span-3 flex flex-col gap-6">
+
+            {/* Info de Entregas */}
+            <div className="bg-slate-900 text-white rounded-xl p-6 shadow-sm border border-slate-800">
+              <div className="w-10 h-10 rounded-lg bg-teal-500/10 border border-teal-500/20 text-teal-400 flex items-center justify-center mb-5">
+                <Truck size={20} strokeWidth={2} />
+              </div>
+              <h3 className="text-lg font-bold mb-2 tracking-tight">Logística Ozonteck</h3>
+              <p className="text-slate-400 text-xs leading-relaxed mb-6">
+                O endereço marcado como &quot;Principal&quot; será selecionado automaticamente na hora do seu Checkout. Mantenha os dados precisos para evitar devoluções.
+              </p>
+              <div className="pt-4 border-t border-slate-800 space-y-3">
+                <div className="flex items-center gap-2.5 text-xs font-medium text-slate-300">
+                  <CheckCircle2 size={16} className="text-teal-500 shrink-0" />
+                  Entrega combinada com o atendimento
+                </div>
+                <div className="flex items-center gap-2.5 text-xs font-medium text-slate-300">
+                  <CheckCircle2 size={16} className="text-teal-500 shrink-0" />
+                  Acompanhamento pelo painel de pedidos
+                </div>
+              </div>
+            </div>
+
+            <PickupPoint />
+
+          </div>
+
         </div>
 
         {/* MODAL DE CADASTRO */}

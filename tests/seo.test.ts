@@ -136,7 +136,7 @@ test('SEO: HTTP home exposes coherent metadata and crawlable brand assets', { sk
   const structuredData = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
   const websites = structuredData.filter(data => data['@type'] === 'WebSite');
   assert.equal(websites.length, 1);
-  assert.deepEqual(websites[0], evaluate(websiteExpression!));
+  assert.deepEqual(websites[0], { ...evaluate(websiteExpression!), url: new URL('/', baseUrl).href });
   const icons = [...html.matchAll(/<link\b[^>]*>/g)].map(match => attributes(match[0]))
     .filter(link => link.rel === 'icon' || link.rel === 'apple-touch-icon');
   assert.ok(icons.some(link => new URL(link.href, baseUrl).pathname === '/favicon.ico'), 'Next file-based favicon');
@@ -154,4 +154,31 @@ test('SEO: HTTP home exposes coherent metadata and crawlable brand assets', { sk
   const rules = await robots.text();
   assert.match(rules, /Allow: \/(?:\r?\n|$)/i);
   assert.doesNotMatch(rules, /Disallow: \/(?:\r?\n|$)|Disallow: \/(?:favicon|brand)/i);
+  assert.ok(rules.split(/\r?\n/).includes(`Sitemap: ${new URL('/sitemap.xml', baseUrl)}`));
+});
+
+test('SEO: public sitemap excludes the retired Supremo and includes the 17 ml version', { skip: !baseUrl }, async () => {
+  const [sitemap, retired, active] = await Promise.all(
+    ['/sitemap.xml', '/produto/P100-SUPREMO', '/produto/PERF-SUPREMO'].map(path => fetch(new URL(path, baseUrl))),
+  );
+  assert.equal(sitemap.status, 200);
+  assert.match(sitemap.headers.get('content-type') || '', /(?:application|text)\/xml/i);
+  const urls = [...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+  for (const path of ['/', '/produto/PERF-SUPREMO']) {
+    assert.ok(urls.includes(new URL(path, baseUrl).href), `Missing sitemap entry for ${path}`);
+  }
+  assert.ok(!urls.includes(retired.url));
+  assert.equal(retired.status, 410);
+  assert.equal(active.status, 200);
+});
+
+test('SEO: the legacy directory redirects directly to the storefront catalog', { skip: !baseUrl }, async () => {
+  const url = new URL('/catalogo', baseUrl);
+  const [redirect, sitemap] = await Promise.all([
+    fetch(url, { redirect: 'manual' }),
+    fetch(new URL('/sitemap.xml', baseUrl)),
+  ]);
+  assert.equal(redirect.status, 308);
+  assert.equal(new URL(redirect.headers.get('location')!, url).href, new URL('/#catalogo', url).href);
+  assert.ok(!(await sitemap.text()).includes(`<loc>${url.href}</loc>`));
 });

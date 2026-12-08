@@ -167,6 +167,11 @@ export default function SuportePage() {
           </div>
         </div>
       </section>
+      <div className="mx-auto flex max-w-5xl px-5 pt-4 md:hidden">
+        <button type="button" className="action-link inline-flex min-h-11 items-center gap-2 font-semibold text-teal-900" aria-haspopup="dialog" aria-controls="a11y-panel" onClick={event => window.dispatchEvent(new CustomEvent('ozonteck:open-accessibility', { detail: event.currentTarget }))}>
+          Acessibilidade
+        </button>
+      </div>
 
       <div className="max-w-[1200px] mx-auto px-5 -mt-8 relative z-20">
 

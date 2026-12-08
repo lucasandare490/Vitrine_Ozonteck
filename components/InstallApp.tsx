@@ -21,9 +21,12 @@ export default function InstallApp() {
         try { await pending.prompt(); await pending.userChoice; } catch { setMessage('O navegador não concluiu a instalação. Você pode usar as instruções abaixo.'); } finally { setBusy(false); }
       }}><Download size={20} />{busy ? 'Abrindo instalação…' : 'Instalar Ozonteck'}</button>}
       {message && <p role="status" className="mt-3 text-sm text-slate-600">{message}</p>}
-      <h2 className="mb-3 mt-4 text-xl font-bold">Um atalho para cuidar de você</h2>
-      <p className="text-sm leading-relaxed text-slate-600">Abra a loja pela tela inicial, com a mesma conta e os recursos disponíveis neste navegador. A instalação é opcional e não exige pagamento.</p>
-      <div className="mt-5 space-y-4 text-sm leading-relaxed"><p><strong>iPhone ou iPad:</strong> no Safari, toque em Compartilhar <Share className="inline" size={16} aria-hidden="true" />, escolha “Adicionar à Tela de Início” e confirme. A opção depende da versão do sistema.</p><p><strong>Android:</strong> no Chrome, use “Instalar Ozonteck”, quando disponível, ou abra o menu e procure “Instalar aplicativo” / “Adicionar à tela inicial”.</p><p className="rounded-xl bg-teal-50 p-4 text-teal-900">Compras, preços e pedidos exigem conexão. Os dados da sua conta não ficam disponíveis no cache offline do aplicativo. Ao mudar de navegador ou usar uma sessão separada do sistema, pode ser necessário entrar novamente.</p></div>
+      <h2 className="mb-3 mt-4 text-xl font-bold">Como instalar</h2>
+      <div className="install-platforms grid gap-3 text-sm leading-relaxed sm:grid-cols-2">
+        <div><h3>iPhone ou iPad</h3><p>No Safari, toque em Compartilhar <Share className="inline" size={16} aria-hidden="true" />, escolha “Adicionar à Tela de Início” e confirme.</p></div>
+        <div><h3>Android</h3><p>No Chrome, use “Instalar Ozonteck” ou procure “Instalar aplicativo” ou “Adicionar à tela inicial” no menu do navegador.</p></div>
+      </div>
+      <details className="install-offline mt-4 text-sm leading-relaxed"><summary>Conexão e conta</summary><p>Compras, preços e pedidos exigem conexão. Os dados da sua conta ficam fora do cache offline. Se o aplicativo abrir em uma sessão separada do navegador, entre com sua conta da loja.</p></details>
     </>}
   </section>;
 }

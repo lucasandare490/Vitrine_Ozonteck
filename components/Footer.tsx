@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import {
   ArrowUp,
   Camera,
+  ChevronDown,
   CreditCard,
   Heart,
   Lock,
@@ -90,7 +91,33 @@ function CompactFooter({ checkout }: { checkout: boolean }) {
 function FullFooter() {
   return (
     <footer className="relative z-10 mt-auto w-full border-t-4 border-teal-800 bg-[#eef4f3] [&_a]:rounded-sm [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-teal-700" data-footer-variant="full">
-      <div className="mx-auto w-full max-w-[1536px] px-5 sm:px-8 lg:px-12">
+      <div className="mobile-store-footer md:hidden">
+        <div className="mobile-footer-contact">
+          <div>
+            <h2>Ozonteck Recife</h2>
+            <p>R. da União, 295 · Boa Vista, Recife</p>
+          </div>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mobile-footer-whatsapp" aria-label="Atendimento pelo WhatsApp"><MessageCircle size={19} aria-hidden="true" /></a>
+        </div>
+        <nav aria-label="Informações da loja" className="mobile-footer-links">
+          <Link href="/#loja-fisica">Visitar a loja</Link>
+          <Link href="/sobre_cliente">Conhecer Rogério</Link>
+          <Link href="/suporte">Central de ajuda</Link>
+          <Link href="/instalar">Instalar aplicativo</Link>
+          <Link href="/junte-se-a-nos">Conhecer a equipe</Link>
+          <a href="tel:+5581981472684">Ligar para a loja</a>
+        </nav>
+        <details className="mobile-footer-details">
+          <summary>Pagamento e segurança <ChevronDown size={18} aria-hidden="true" /></summary>
+          <PaymentBrands />
+        </details>
+        <details className="mobile-footer-details">
+          <summary>Redes sociais <ChevronDown size={18} aria-hidden="true" /></summary>
+          <SocialLinks />
+        </details>
+        <p className="mobile-footer-legal">CNPJ 42.648.567/0001-19 · Desenvolvido por Lucas André</p>
+      </div>
+      <div className="mx-auto hidden w-full max-w-[1536px] px-5 sm:px-8 md:block lg:px-12">
         <section aria-label="Vantagens da compra" className="grid grid-cols-1 gap-7 border-b border-slate-100 py-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-slate-100">
           <div className="flex items-start gap-4 md:pr-8">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-teal-50 text-teal-700">
@@ -126,7 +153,6 @@ function FullFooter() {
             <h2 id="footer-navigation-title" className="mb-5 text-xs font-bold uppercase text-slate-900">Ozonteck Recife</h2>
             <ul className="space-y-3 text-sm text-slate-600">
               <li><Link prefetch={false} href="/#catalogo" className="transition-colors hover:text-teal-700">Catálogo de produtos</Link></li>
-              <li><Link prefetch={false} href="/catalogo" className="transition-colors hover:text-teal-700">Produtos por categoria</Link></li>
               <li><Link prefetch={false} href="/#loja-fisica" className="transition-colors hover:text-teal-700">Nossa loja física</Link></li>
               <li><Link prefetch={false} href="/sobre_cliente" className="transition-colors hover:text-teal-700">Conheça o consultor</Link></li>
               <li><Link prefetch={false} href="/suporte" className="transition-colors hover:text-teal-700">Central de ajuda</Link></li>
