@@ -35,9 +35,9 @@ const UniversalAccessIcon = ({ size = 24, className = "" }: { size?: number; cla
 );
 
 const NavRow = ({ icon: Icon, title, onClick, ariaLabel }: { icon: LucideIcon; title: string; onClick: () => void; ariaLabel?: string }) => (
-  <button onClick={onClick} aria-label={ariaLabel || `Abrir menu de ${title}`} className="w-full flex items-center justify-between p-4 bg-white border border-slate-200 mb-2 rounded-xl transition-colors hover:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-700 shadow-sm">
+  <button onClick={onClick} aria-label={ariaLabel || `Abrir menu de ${title}`} className="w-full flex items-center justify-between p-4 bg-white border border-slate-200 mb-2 rounded-xl transition-colors hover:border-[var(--a11y-teal-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--a11y-teal-accent)] shadow-sm">
     <div className="flex items-center gap-3">
-      <Icon size={18} className="text-emerald-800" aria-hidden="true" />
+      <Icon size={18} className="text-[var(--a11y-teal-deep)]" aria-hidden="true" />
       <span className="font-semibold text-[15px] text-slate-800">{title}</span>
     </div>
     <ChevronRight size={18} className="text-slate-400" aria-hidden="true" />
@@ -48,11 +48,11 @@ const ProfileCard = ({ icon: Icon, title, desc, onClick, active }: { icon: Lucid
   <button 
     onClick={onClick} 
     aria-pressed={active}
-    className={`flex flex-col p-4 rounded-xl border text-left shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-700 transition-all ${active ? 'bg-emerald-50 border-emerald-600 ring-1 ring-emerald-600' : 'bg-white border-slate-200 hover:bg-slate-50'}`}
+    className={`flex flex-col p-4 rounded-xl border text-left shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--a11y-teal-accent)] transition-all ${active ? 'bg-[var(--a11y-teal-soft)] border-[var(--a11y-teal-accent)] ring-1 ring-[var(--a11y-teal-accent)]' : 'bg-white border-slate-200 hover:bg-slate-50'}`}
   >
     <div className="flex items-center gap-2 mb-2">
-      <Icon size={18} className={active ? 'text-emerald-700' : 'text-slate-700'} aria-hidden="true" />
-      <h4 className={`font-bold text-[14px] ${active ? 'text-emerald-900' : 'text-slate-800'}`}>{title}</h4>
+      <Icon size={18} className={active ? 'text-[var(--a11y-teal-accent)]' : 'text-slate-700'} aria-hidden="true" />
+      <h4 className={`font-bold text-[14px] ${active ? 'text-[var(--a11y-teal-deep)]' : 'text-slate-800'}`}>{title}</h4>
     </div>
     <p className="text-[13px] text-slate-600 leading-relaxed">{desc}</p>
   </button>
@@ -64,7 +64,7 @@ const RangeSliderRow = ({ label, value, min, max, step, unit = "%", onChange }: 
     <div className="py-3 border-b border-slate-100">
       <div className="flex justify-between items-center mb-3">
         <span className="text-[14px] font-medium text-slate-800" id={`label-${label.replace(/\s+/g, '-')}`}>{label}</span>
-        <span className="text-[13px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-100" aria-live="polite" aria-atomic="true">
+        <span className="text-[13px] font-bold text-[var(--a11y-teal-accent)] bg-[var(--a11y-teal-soft)] px-2.5 py-0.5 rounded-md border border-[var(--a11y-teal-border)]" aria-live="polite" aria-atomic="true">
           {value}{unit}
         </span>
       </div>
@@ -74,8 +74,8 @@ const RangeSliderRow = ({ label, value, min, max, step, unit = "%", onChange }: 
         aria-labelledby={`label-${label.replace(/\s+/g, '-')}`}
         value={value} 
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full h-2 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-700 a11y-custom-slider"
-        style={{ background: `linear-gradient(to right, #047857 0%, #047857 ${percentage}%, #e2e8f0 ${percentage}%, #e2e8f0 100%)` }}
+        className="w-full h-2 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--a11y-teal-accent)] a11y-custom-slider"
+        style={{ background: `linear-gradient(to right, var(--a11y-teal-accent) 0%, var(--a11y-teal-accent) ${percentage}%, #e2e8f0 ${percentage}%, #e2e8f0 100%)` }}
       />
     </div>
   );
@@ -96,7 +96,7 @@ const SelectGroup = ({ label, options, currentValue, onChange }: { label: string
         <button 
           key={opt.value} role="radio" aria-checked={currentValue === opt.value} tabIndex={currentValue === opt.value ? 0 : -1}
           onClick={() => onChange(opt.value)} 
-          className={`px-3 py-2 rounded-lg text-[13px] font-semibold border transition-all focus:outline-none focus:ring-2 focus:ring-emerald-700 ${currentValue === opt.value ? 'bg-emerald-800 border-emerald-900 text-white shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}
+          className={`px-3 py-2 rounded-lg text-[13px] font-semibold border transition-all focus:outline-none focus:ring-2 focus:ring-[var(--a11y-teal-accent)] ${currentValue === opt.value ? 'bg-[var(--a11y-teal-deep)] border-[var(--a11y-teal-dark)] text-white shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}
         >
           {opt.label}
         </button>
@@ -111,7 +111,7 @@ const ToggleSwitch = ({ label, description, active, onChange }: { label: string;
       <span className="text-[14px] font-medium text-slate-800 group-hover:text-slate-900 transition-colors" id={`label-${label.replace(/\s+/g, '-')}`}>{label}</span>
       <button 
         role="switch" aria-checked={active} aria-labelledby={`label-${label.replace(/\s+/g, '-')}`}
-        className={`relative flex items-center h-6 w-11 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-700 shrink-0 ${active ? 'bg-emerald-600' : 'bg-slate-200'}`}
+        className={`relative flex items-center h-6 w-11 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--a11y-teal-accent)] shrink-0 ${active ? 'bg-[var(--a11y-teal-accent)]' : 'bg-slate-200'}`}
       >
         <span className={`inline-block w-4 h-4 rounded-full bg-white transition-transform duration-300 shadow-sm ${active ? 'translate-x-6' : 'translate-x-1'}`} />
       </button>
@@ -403,9 +403,9 @@ export default function AccessibilityWidget() {
 
     globalCSS += `
       .a11y-custom-slider { -webkit-appearance: none; appearance: none; background: transparent; }
-      .a11y-custom-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; background: #ffffff; border: 2.5px solid #047857; border-radius: 50%; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.25); transition: transform 0.1s ease; }
+      .a11y-custom-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; background: #ffffff; border: 2.5px solid var(--a11y-teal-accent); border-radius: 50%; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.25); transition: transform 0.1s ease; }
       .a11y-custom-slider::-webkit-slider-thumb:hover { transform: scale(1.1); }
-      .a11y-custom-slider::-moz-range-thumb { width: 18px; height: 18px; background: #ffffff; border: 2.5px solid #047857; border-radius: 50%; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+      .a11y-custom-slider::-moz-range-thumb { width: 18px; height: 18px; background: #ffffff; border: 2.5px solid var(--a11y-teal-accent); border-radius: 50%; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
     `;
 
     if (store.invertColors) globalCSS += `html.a11y-invert img, html.a11y-invert video, html.a11y-invert iframe, body.a11y-invert img, body.a11y-invert video, body.a11y-invert iframe { filter: none !important; }`;
@@ -546,7 +546,7 @@ export default function AccessibilityWidget() {
           <div className="a11y-panel-header p-5 flex justify-between items-center text-white shrink-0">
             <div>
               <h2 className="font-bold text-[16px] flex items-center gap-2"><UniversalAccessIcon size={20} /> Acessibilidade</h2>
-              <p className="text-[12px] text-teal-200 mt-1 font-medium">Painel de Preferências Ozonteck</p>
+              <p className="text-[12px] text-[var(--a11y-teal-on-dark)] mt-1 font-medium">Painel de Preferências Ozonteck</p>
             </div>
             <button 
               ref={closeBtnRef} onClick={() => setIsOpen(false)} aria-label="Fechar painel" 
@@ -610,9 +610,9 @@ export default function AccessibilityWidget() {
                     <div className="py-4 border-b border-slate-100">
                       <span className="text-[11px] font-bold text-slate-500 uppercase tracking-widest block mb-3">CORES E CONTRASTE</span>
                       <div className="flex flex-wrap gap-2 mb-4">
-                        <button aria-pressed={store.highContrast === 0 && !store.invertColors} onClick={() => { store.updateValue('highContrast', 0); store.updateValue('invertColors', false); }} className={`px-4 py-2 rounded-lg text-[13px] font-semibold border transition-all ${(store.highContrast === 0 && !store.invertColors) ? 'bg-emerald-800 border-emerald-900 text-white shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}>Padrão</button>
-                        <button aria-pressed={store.highContrast > 0} onClick={() => store.updateValue('highContrast', store.highContrast > 0 ? 0 : 50)} className={`px-4 py-2 rounded-lg text-[13px] font-semibold border transition-all ${store.highContrast > 0 ? 'bg-emerald-800 border-emerald-900 text-white shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}>Alto Contraste</button>
-                        <button aria-pressed={store.invertColors} onClick={() => store.updateValue('invertColors', !store.invertColors)} className={`px-4 py-2 rounded-lg text-[13px] font-semibold border transition-all ${store.invertColors ? 'bg-emerald-800 border-emerald-900 text-white shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}>Inverter Cores</button>
+                        <button aria-pressed={store.highContrast === 0 && !store.invertColors} onClick={() => { store.updateValue('highContrast', 0); store.updateValue('invertColors', false); }} className={`px-4 py-2 rounded-lg text-[13px] font-semibold border transition-all ${(store.highContrast === 0 && !store.invertColors) ? 'bg-[var(--a11y-teal-deep)] border-[var(--a11y-teal-dark)] text-white shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}>Padrão</button>
+                        <button aria-pressed={store.highContrast > 0} onClick={() => store.updateValue('highContrast', store.highContrast > 0 ? 0 : 50)} className={`px-4 py-2 rounded-lg text-[13px] font-semibold border transition-all ${store.highContrast > 0 ? 'bg-[var(--a11y-teal-deep)] border-[var(--a11y-teal-dark)] text-white shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}>Alto Contraste</button>
+                        <button aria-pressed={store.invertColors} onClick={() => store.updateValue('invertColors', !store.invertColors)} className={`px-4 py-2 rounded-lg text-[13px] font-semibold border transition-all ${store.invertColors ? 'bg-[var(--a11y-teal-deep)] border-[var(--a11y-teal-dark)] text-white shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}>Inverter Cores</button>
                       </div>
                       {store.highContrast > 0 && <div className="mt-4 border-t border-slate-100 pt-2 animate-in fade-in slide-in-from-top-2"><RangeSliderRow label="Nível de Contraste" value={store.highContrast} min={10} max={100} step={10} onChange={(v:number) => store.updateValue('highContrast', v)} /></div>}
                     </div>
@@ -681,9 +681,9 @@ export default function AccessibilityWidget() {
                     <div className="mb-6 pt-4 border-t border-slate-100 mt-4">
                       <span className="text-[11px] font-bold text-slate-500 uppercase tracking-widest block mb-3">Leitura em voz alta</span>
                       <div className="flex flex-wrap gap-2 mb-4">
-                        <button onClick={handleReadSelected} className="px-4 py-2 rounded-xl border border-slate-200 text-[13px] font-medium text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors bg-white shadow-sm focus:ring-2 focus:ring-emerald-700">Ler texto selecionado</button>
-                        <button onClick={handleReadPage} className="px-4 py-2 rounded-xl border border-slate-200 text-[13px] font-medium text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors bg-white shadow-sm focus:ring-2 focus:ring-emerald-700">Ler página</button>
-                        <button onClick={handlePauseResume} className="px-4 py-2 rounded-xl border border-slate-200 text-[13px] font-medium text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors bg-white shadow-sm focus:ring-2 focus:ring-emerald-700">Pausar / Retomar</button>
+                        <button onClick={handleReadSelected} className="px-4 py-2 rounded-xl border border-slate-200 text-[13px] font-medium text-slate-700 hover:border-[var(--a11y-teal-accent)] hover:text-[var(--a11y-teal-accent)] transition-colors bg-white shadow-sm focus:ring-2 focus:ring-[var(--a11y-teal-accent)]">Ler texto selecionado</button>
+                        <button onClick={handleReadPage} className="px-4 py-2 rounded-xl border border-slate-200 text-[13px] font-medium text-slate-700 hover:border-[var(--a11y-teal-accent)] hover:text-[var(--a11y-teal-accent)] transition-colors bg-white shadow-sm focus:ring-2 focus:ring-[var(--a11y-teal-accent)]">Ler página</button>
+                        <button onClick={handlePauseResume} className="px-4 py-2 rounded-xl border border-slate-200 text-[13px] font-medium text-slate-700 hover:border-[var(--a11y-teal-accent)] hover:text-[var(--a11y-teal-accent)] transition-colors bg-white shadow-sm focus:ring-2 focus:ring-[var(--a11y-teal-accent)]">Pausar / Retomar</button>
                         <button onClick={handleStop} className="px-4 py-2 rounded-xl border border-slate-200 text-[13px] font-medium text-slate-700 hover:border-red-500 hover:text-red-700 transition-colors bg-white shadow-sm focus:ring-2 focus:ring-red-700">Parar</button>
                       </div>
                       <div className="border-t border-slate-100 pt-3">
@@ -719,7 +719,7 @@ export default function AccessibilityWidget() {
           </div>
 
           <div className="p-4 bg-slate-50 border-t border-slate-100 shrink-0 flex items-center justify-between">
-            <button onClick={store.resetAll} aria-label="Redefinir todas as configurações" className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-[13px] uppercase tracking-widest rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-700 transition-colors w-full">
+            <button onClick={store.resetAll} aria-label="Redefinir todas as configurações" className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-[13px] uppercase tracking-widest rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--a11y-teal-accent)] transition-colors w-full">
               <RotateCcw size={15} aria-hidden="true" /> Redefinir tudo
             </button>
           </div>
