@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import type { CSSProperties, PointerEvent, RefObject } from 'react';
+import type { PointerEvent, RefObject } from 'react';
 import { type A11yPreferences, serializeA11yPreferences, useAccessibilityStore } from '@/store/useAccessibilityStore';
 import { supabase } from '@/lib/supabase';
 import { startAccessibilitySync } from '@/lib/accessibility-sync';
@@ -121,6 +121,7 @@ const ToggleSwitch = ({ label, description, active, onChange }: { label: string;
 );
 
 type LauncherPoint = { x: number; y: number };
+const launcherDragThreshold = 5;
 
 function AccessibilityLauncher({ buttonRef, open, onOpen, position }: {
   buttonRef: RefObject<HTMLButtonElement | null>;
@@ -128,15 +129,12 @@ function AccessibilityLauncher({ buttonRef, open, onOpen, position }: {
   onOpen: () => void;
   position: A11yPreferences['widgetPosition'];
 }) {
-  const [point, setPoint] = useState<LauncherPoint | null>(null);
-  const gesture = useRef<{ id: number; origin: LauncherPoint; pointer: LauncherPoint } | null>(null);
-  const dragged = useRef(false);
+  const gesture = useRef<{ id: number; origin: LauncherPoint; pointer: LauncherPoint; dragged: boolean } | null>(null);
 
   function start(event: PointerEvent<HTMLButtonElement>) {
     if (!event.isPrimary || event.button !== 0) return;
     const { left, top } = event.currentTarget.getBoundingClientRect();
-    gesture.current = { id: event.pointerId, origin: { x: left, y: top }, pointer: { x: event.clientX, y: event.clientY } };
-    dragged.current = false;
+    gesture.current = { id: event.pointerId, origin: { x: left, y: top }, pointer: { x: event.clientX, y: event.clientY }, dragged: false };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
@@ -145,9 +143,14 @@ function AccessibilityLauncher({ buttonRef, open, onOpen, position }: {
     if (!current || current.id !== event.pointerId) return;
     const dx = event.clientX - current.pointer.x;
     const dy = event.clientY - current.pointer.y;
-    if (!dragged.current && Math.hypot(dx, dy) < 8) return;
-    dragged.current = true;
-    setPoint({ x: current.origin.x + dx, y: current.origin.y + dy });
+    if (!current.dragged && Math.hypot(dx, dy) < launcherDragThreshold) return;
+    const button = event.currentTarget;
+    if (!current.dragged) {
+      current.dragged = true;
+      button.setAttribute('data-dragged', '');
+    }
+    button.style.setProperty('--launcher-x', `${current.origin.x + dx}px`);
+    button.style.setProperty('--launcher-y', `${current.origin.y + dy}px`);
   }
 
   function end(event: PointerEvent<HTMLButtonElement>) {
@@ -157,8 +160,9 @@ function AccessibilityLauncher({ buttonRef, open, onOpen, position }: {
   function release(event: PointerEvent<HTMLButtonElement>) {
     const current = gesture.current;
     if (current?.id !== event.pointerId) return;
+    move(event);
     end(event);
-    if (!dragged.current && Math.hypot(event.clientX - current.pointer.x, event.clientY - current.pointer.y) < 8) onOpen();
+    if (!current.dragged) onOpen();
   }
 
   return (
@@ -167,8 +171,6 @@ function AccessibilityLauncher({ buttonRef, open, onOpen, position }: {
       ref={buttonRef}
       className="a11y-floating-trigger"
       data-position={position}
-      data-dragged={point ? '' : undefined}
-      style={point ? { '--launcher-x': `${point.x}px`, '--launcher-y': `${point.y}px` } as CSSProperties : undefined}
       aria-expanded={open}
       aria-haspopup="dialog"
       aria-controls="a11y-panel"
@@ -541,14 +543,14 @@ export default function AccessibilityWidget() {
           ${isOpen ? 'translate-x-0 opacity-100' : positionClasses.panelClosed[pos]}`}>
           {isOpen && <>
           
-          <div className="bg-emerald-800 p-5 flex justify-between items-center text-white shrink-0">
+          <div className="a11y-panel-header p-5 flex justify-between items-center text-white shrink-0">
             <div>
               <h2 className="font-bold text-[16px] flex items-center gap-2"><UniversalAccessIcon size={20} /> Acessibilidade</h2>
-              <p className="text-[12px] text-emerald-200 mt-1 font-medium">Painel de Preferências Ozonteck</p>
+              <p className="text-[12px] text-teal-200 mt-1 font-medium">Painel de Preferências Ozonteck</p>
             </div>
             <button 
               ref={closeBtnRef} onClick={() => setIsOpen(false)} aria-label="Fechar painel" 
-              className="p-2 hover:bg-emerald-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-white"
+              className="p-2 hover:bg-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-white"
             >
               <X size={20} aria-hidden="true" />
             </button>

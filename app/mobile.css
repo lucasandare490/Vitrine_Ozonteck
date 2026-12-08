@@ -4,6 +4,7 @@
 .a11y-panel:not([open]) { display: none; }
 .a11y-panel::backdrop { background: transparent; }
 .a11y-panel { inset-inline-end: auto; color: #0f172a; }
+.a11y-panel-header { background: #064e49; }
 [vw][hidden] { display: none !important; }
 html:has(dialog[open]) { overflow: hidden; }
 
@@ -40,8 +41,10 @@ html:has(dialog[open]) { overflow: hidden; }
 .a11y-floating-trigger[data-position^="top-"] { top: var(--launcher-top); bottom: auto; }
 .a11y-floating-trigger[data-position^="center-"] { top: calc(50% - var(--launcher-size) / 2); bottom: auto; }
 .a11y-floating-trigger[data-dragged] {
-  inset: clamp(var(--launcher-top), var(--launcher-y), calc(100dvh - var(--launcher-size) - var(--a11y-mobile-offset))) auto auto
-    clamp(var(--launcher-left), var(--launcher-x), calc(100% - var(--launcher-size) - var(--launcher-right)));
+  inset: 0 auto auto 0;
+  translate:
+    clamp(var(--launcher-left), var(--launcher-x), calc(100dvw - var(--launcher-size) - var(--launcher-right)))
+    clamp(var(--launcher-top), var(--launcher-y), calc(100dvh - var(--launcher-size) - var(--a11y-mobile-offset)));
 }
 @media (prefers-reduced-motion: reduce) {
   .a11y-floating-trigger { transition: none; }
@@ -336,9 +339,9 @@ html:has(dialog[open]) { overflow: hidden; }
   @media (prefers-reduced-motion: reduce) {
     .a11y-panel * { transition-duration: 0s; }
   }
-  .a11y-panel > div:first-child { padding: .625rem .875rem; background: #064e49; }
-  .a11y-panel > div:first-child p { display: none; }
-  .a11y-panel > div:first-child > button { min-height: 2.75rem; min-width: 2.75rem; border-radius: .75rem; }
+  .a11y-panel-header { padding: .625rem .875rem; }
+  .a11y-panel-header p { display: none; }
+  .a11y-panel-header > button { min-height: 2.75rem; min-width: 2.75rem; border-radius: .75rem; }
   .a11y-panel .a11y-views { min-height: 0 !important; }
   .a11y-panel .a11y-main-view { padding: 1rem; }
   .a11y-panel .a11y-main-view > .space-y-1 { margin-bottom: 1.25rem; }
