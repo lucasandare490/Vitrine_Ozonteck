@@ -37,7 +37,7 @@ test('SEO: the site name, page title and social previews use one identity', () =
   assert.equal(metadata.twitter.title, metadata.title.default);
   assert.equal(metadata.openGraph.description, metadata.description);
   assert.equal(metadata.twitter.description, metadata.description);
-  assert.match(metadata.title.default, /Rogério André/);
+  assert.equal(metadata.title.default, 'Ozonteck Recife');
 });
 
 test('SEO: WebSite JSON-LD matches the name and configured home URL', () => {

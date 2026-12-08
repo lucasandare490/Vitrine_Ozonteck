@@ -460,9 +460,10 @@ export default function AccessibilityWidget() {
         <div className="fixed inset-0 z-[9998] pointer-events-none transition-transform duration-75" style={{ background: `radial-gradient(circle 160px at ${mouseX}px ${mouseY}px, transparent 0%, rgba(0,0,0,0.8) 100%)` }} aria-hidden="true" />
       )}
 
-    <div id="a11y-widget-root" className="fixed top-0 left-0 w-full h-full z-[99998] pointer-events-none" role="group" aria-label="Camada de Acessibilidade">
+    <div id="a11y-widget-root" data-side={isLeft ? 'left' : 'right'} className="fixed top-0 left-0 w-full h-full z-[99998] pointer-events-none" role="group" aria-label="Camada de Acessibilidade">
         
         <button
+          type="button"
           ref={triggerRef}
           onClick={() => { returnFocus.current = triggerRef.current; setIsOpen(!isOpen); if (!isOpen) setCurrentMenu('main'); }}
           aria-expanded={isOpen} aria-haspopup="dialog" aria-controls="a11y-panel"

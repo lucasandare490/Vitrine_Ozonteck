@@ -19,7 +19,7 @@ import BackNavigation from '@/components/BackNavigation';
 
 const inter = Inter({ subsets: ["latin"] });
 const siteName = "Ozonteck Recife";
-const siteTitle = `${siteName} | Produtos e atendimento com Rogério André`;
+const siteTitle = siteName;
 const siteDescription = "Cosméticos, cuidados capilares e produtos ozonizados com atendimento de Rogério André em Recife. Consulte os produtos e as opções de entrega ou retirada.";
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#064e49', interactiveWidget: 'resizes-content' };
 

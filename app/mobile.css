@@ -18,7 +18,7 @@ html:has(dialog[open]) { overflow: hidden; }
     --app-nav-height: calc(4rem + env(safe-area-inset-bottom, 0px));
   }
   html { scroll-padding-top: 5rem; }
-  .a11y-panel::backdrop { background: rgb(15 23 42 / .28); }
+  .a11y-panel::backdrop { background: rgb(15 23 42 / .16); }
   body { padding-bottom: calc(var(--app-nav-height) + var(--app-product-action, 0px)); background: #f5f8f7; }
   html[data-screen="auth"] { --app-nav-height: 0px; }
   html[data-screen="product"] { --app-product-action: 4.5rem; }
@@ -246,10 +246,55 @@ html:has(dialog[open]) { overflow: hidden; }
   .dark .admin-table tbody tr { background: #17221e; border-color: #3b5148; }
   .dark .admin-table td:first-child, .dark .admin-table td:last-child { border-color: #3b5148; }
 
-  /* Accessibility is available in the header, never lost under commerce overlays. */
-  .a11y-floating-trigger { display: none; }
-  .a11y-panel[open] { position: fixed; inset: auto 0 0 !important; margin: 0; translate: none !important; transform: none !important; width: 100%; max-width: 100%; max-height: calc(100dvh - env(safe-area-inset-top,0px) - .75rem); height: min(88dvh,46rem); border: 0; border-radius: 1.25rem 1.25rem 0 0; box-shadow: none; padding: 0 0 env(safe-area-inset-bottom,0px); }
-  .a11y-panel > div:first-child { padding: 1rem; background: #064e49; }
+  #a11y-widget-root {
+    --a11y-mobile-gap: .75rem;
+    --a11y-mobile-offset: max(calc(env(safe-area-inset-bottom, 0px) + .75rem), calc(var(--app-nav-height) + var(--app-product-action, 0px) + var(--a11y-mobile-gap)));
+  }
+  html:not(.a11y-text-resize):has(:is(.product-mobile-action, .checkout-mobile-action)) #a11y-widget-root {
+    --a11y-mobile-gap: 2rem;
+  }
+  .a11y-floating-trigger {
+    position: fixed;
+    inset: auto auto var(--a11y-mobile-offset) max(.75rem, env(safe-area-inset-left, 0px));
+    translate: none;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid #5eead4;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 24%, #1d8b80, #07534d 53%, #04342f 84%);
+    box-shadow: inset 0 0 0 3px rgb(204 251 241 / .1), 0 4px 14px rgb(4 52 47 / .24);
+    transition: opacity .16s ease, scale .16s ease;
+  }
+  .a11y-floating-trigger svg { width: 1.625rem; height: 1.625rem; }
+  .a11y-floating-trigger:active { scale: .94; }
+  .a11y-floating-trigger[aria-expanded="true"] { opacity: 0; }
+  #a11y-widget-root[data-side="right"] .a11y-floating-trigger {
+    left: auto;
+    right: max(.75rem, env(safe-area-inset-right, 0px));
+  }
+  html:has([vw].enabled) #a11y-widget-root[data-side="right"] .a11y-floating-trigger {
+    bottom: calc(var(--a11y-mobile-offset) + 3.75rem);
+  }
+  .a11y-panel[open] {
+    inset: auto 0 max(.75rem, env(safe-area-inset-bottom, 0px)) !important;
+    margin: 0 auto;
+    translate: none !important;
+    transform: none !important;
+    width: min(25rem, calc(100% - 1.5rem));
+    height: min(64dvh, 32rem);
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 1.5rem);
+    border: 1px solid #c8dcd8;
+    border-radius: 1.25rem;
+    box-shadow: 0 12px 40px rgb(8 46 43 / .24);
+  }
+  @media (max-height: 480px) {
+    .a11y-panel[open] { height: min(80dvh, 21rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .a11y-floating-trigger, .a11y-panel * { transition-duration: 0s; }
+  }
+  .a11y-panel > div:first-child { padding: .625rem .875rem; background: #064e49; }
+  .a11y-panel > div:first-child p { display: none; }
   .a11y-panel > div:first-child > button { min-height: 2.75rem; min-width: 2.75rem; border-radius: .75rem; }
   .a11y-panel .a11y-views { min-height: 0 !important; }
   .a11y-panel .a11y-main-view { padding: 1rem; }
@@ -262,7 +307,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .a11y-detail-view > div:last-child { padding: 1rem; }
   .a11y-panel input[type="range"] { min-height: 2.75rem; background-size: 100% 4px !important; background-repeat: no-repeat !important; background-position: center !important; }
   .a11y-panel button[role="radio"] { min-height: 2.75rem; }
-  .a11y-panel > div:last-child { padding: .75rem 1rem; }
+  .a11y-panel > div:last-child { padding: .5rem .875rem; }
   .app-bottom-sheet { max-height: calc(100dvh - env(safe-area-inset-top,0px) - 1rem); border-radius: 1.25rem 1.25rem 0 0; padding-inline: 1rem; }
   .app-bottom-sheet h2 { font-size: 1.125rem; }
   .app-bottom-sheet button { min-height: 2.75rem; border-radius: .75rem; }
