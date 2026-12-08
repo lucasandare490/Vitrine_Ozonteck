@@ -143,7 +143,7 @@ function dockLauncher(button: HTMLButtonElement) {
       .sort((a, b) => Math.abs(a - top) - Math.abs(b - top))[0];
     if (clearTop !== undefined) button.style.setProperty('--launcher-y', `${clearTop}px`);
   }
-  button.setAttribute('data-docked', '');
+  button.dataset.docked = right ? 'right' : 'left';
   button.style.setProperty('--launcher-x', right ? 'calc(100dvw - var(--launcher-size) - var(--launcher-right))' : 'var(--launcher-left)');
 }
 
@@ -162,6 +162,7 @@ function AccessibilityLauncher({ buttonRef, open, onOpen, position }: {
     const { left, top } = event.currentTarget.getBoundingClientRect();
     gesture.current = { id: event.pointerId, origin: { x: left, y: top }, pointer: { x: event.clientX, y: event.clientY }, dragged: false };
     event.currentTarget.setPointerCapture(event.pointerId);
+    event.currentTarget.setAttribute('data-pressed', '');
   }
 
   function move(event: PointerEvent<HTMLButtonElement>) {
@@ -174,7 +175,6 @@ function AccessibilityLauncher({ buttonRef, open, onOpen, position }: {
     if (!current.dragged) {
       current.dragged = true;
       button.setAttribute('data-dragged', '');
-      button.setAttribute('data-dragging', '');
       button.removeAttribute('data-docked');
     }
     button.style.setProperty('--launcher-x', `${current.origin.x + dx}px`);
@@ -185,10 +185,8 @@ function AccessibilityLauncher({ buttonRef, open, onOpen, position }: {
     const current = gesture.current;
     if (current?.id !== event.pointerId) return;
     gesture.current = null;
-    if (current.dragged) {
-      event.currentTarget.removeAttribute('data-dragging');
-      dockLauncher(event.currentTarget);
-    }
+    event.currentTarget.removeAttribute('data-pressed');
+    if (current.dragged) dockLauncher(event.currentTarget);
   }
 
   function release(event: PointerEvent<HTMLButtonElement>) {
@@ -236,9 +234,7 @@ export default function AccessibilityWidget() {
   const hydrateSettings = useAccessibilityStore((state) => state.hydrateSettings);
   const resetAll = useAccessibilityStore((state) => state.resetAll);
   
-  type PositionKey = 'top-left' | 'center-left' | 'bottom-left' | 'top-right' | 'center-right' | 'bottom-right';
-  const pos = store.widgetPosition as PositionKey;
-  const isLeft = pos.includes('left');
+  const pos = store.widgetPosition;
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -503,29 +499,6 @@ export default function AccessibilityWidget() {
 
   if (!isMounted) return null;
 
-  const positionClasses = {
-    panel: {
-      'top-left': 'top-10 left-4 sm:left-6',
-      'center-left': 'top-1/2 -translate-y-1/2 left-4 sm:left-6',
-      'bottom-left': 'bottom-10 left-4 sm:left-6',
-      'top-right': 'top-10 right-4 sm:right-6',
-      'center-right': 'top-1/2 -translate-y-1/2 right-4 sm:right-6',
-      'bottom-right': 'bottom-10 right-4 sm:right-6',
-    },
-    panelClosed: {
-      'top-left': '-translate-x-[120%] opacity-0 pointer-events-none',
-      'center-left': '-translate-x-[120%] opacity-0 pointer-events-none',
-      'bottom-left': '-translate-x-[120%] opacity-0 pointer-events-none',
-      'top-right': 'translate-x-[120%] opacity-0 pointer-events-none',
-      'center-right': 'translate-x-[120%] opacity-0 pointer-events-none',
-      'bottom-right': 'translate-x-[120%] opacity-0 pointer-events-none',
-    },
-    contentSlideOut: {
-      'left': '-translate-x-full',
-      'right': 'translate-x-full',
-    }
-  };
-
   return (
     <>
       <svg aria-hidden="true" style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }}>
@@ -571,7 +544,7 @@ export default function AccessibilityWidget() {
         }} />
 
         <dialog
-          id="a11y-panel" ref={panelRef} aria-label="Painel de Controle de Acessibilidade"
+          id="a11y-panel" ref={panelRef} data-position={pos} aria-label="Painel de Controle de Acessibilidade"
           onKeyDown={event => keepDialogFocus(event, event.currentTarget)}
           onCancel={event => { event.preventDefault(); setIsOpen(false); }}
           onPointerDown={event => {
@@ -584,9 +557,7 @@ export default function AccessibilityWidget() {
             if (pressedBackdrop.current && event.target === event.currentTarget && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) setIsOpen(false);
             pressedBackdrop.current = false;
           }}
-          className={`a11y-panel m-0 pointer-events-auto fixed w-[min(340px,calc(100vw-2rem))] sm:w-[380px] bg-white border border-slate-200 shadow-[0_20px_60px_rgba(0,0,0,0.15)] flex flex-col max-h-[85dvh] rounded-2xl overflow-hidden transition-transform duration-300 ease-out
-          ${positionClasses.panel[pos]}
-          ${isOpen ? 'translate-x-0 opacity-100' : positionClasses.panelClosed[pos]}`}>
+          className="a11y-panel m-0 pointer-events-auto fixed w-[min(340px,calc(100vw-2rem))] sm:w-[380px] bg-white border border-slate-200 shadow-[0_20px_60px_rgba(0,0,0,0.15)] flex flex-col max-h-[85dvh] rounded-2xl overflow-hidden">
           {isOpen && <>
           
           <div className="a11y-panel-header p-5 flex justify-between items-center text-white shrink-0">
@@ -604,7 +575,7 @@ export default function AccessibilityWidget() {
 
           <div className="a11y-views relative flex-1 overflow-hidden bg-white" style={{ minHeight: 'min(60dvh, 480px)' }}>
             
-            <div inert={currentMenu !== 'main'} aria-hidden={currentMenu !== 'main'} className={`a11y-main-view absolute inset-0 w-full h-full overflow-y-auto no-scrollbar p-5 transition-transform duration-300 ease-in-out ${currentMenu === 'main' ? 'translate-x-0' : positionClasses.contentSlideOut[isLeft ? 'left' : 'right']}`}>
+            <div inert={currentMenu !== 'main'} aria-hidden={currentMenu !== 'main'} className="a11y-main-view absolute inset-0 w-full h-full overflow-y-auto no-scrollbar p-5 transition-transform duration-300 ease-in-out">
               
               <h3 className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-4">Ajustes Personalizados</h3>
               <div className="space-y-1 mb-8">
@@ -636,7 +607,7 @@ export default function AccessibilityWidget() {
               </div>
             </div>
 
-            <div inert={currentMenu === 'main'} aria-hidden={currentMenu === 'main'} className={`a11y-detail-view absolute inset-0 w-full h-full flex flex-col bg-white transition-transform duration-300 ease-in-out ${currentMenu !== 'main' ? 'translate-x-0' : (isLeft ? 'translate-x-full' : '-translate-x-full')}`}>
+            <div inert={currentMenu === 'main'} aria-hidden={currentMenu === 'main'} className="a11y-detail-view absolute inset-0 w-full h-full flex flex-col bg-white transition-transform duration-300 ease-in-out">
               
               <div className="flex items-center gap-3 p-4 border-b border-slate-100 bg-white shrink-0">
                 <button onClick={() => setCurrentMenu('main')} aria-label="Voltar" className="p-2 border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 rounded-lg transition-colors"><ArrowLeft size={16} aria-hidden="true" /></button>
