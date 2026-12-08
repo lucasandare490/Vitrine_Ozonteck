@@ -48,7 +48,6 @@ export default function MobileNavigation() {
         {pathname === '/' ? <Link prefetch={false} href="/" className="mobile-wordmark" aria-label="Ozonteck Recife, início"><Image src="/brand-icon.svg" width={28} height={28} alt="" /><span>OZONTECK<span className="text-teal-300">.</span><small>RECIFE</small></span></Link>
           : <><BackButton fallback={parent} className="mobile-icon-button" iconOnly /><p className="min-w-0 flex-1 truncate font-bold">{mobileTitles[pathname] || (section === 'product' ? 'Detalhes do produto' : 'Ozonteck Recife')}</p></>}
         <Link prefetch={false} href="/suporte" className="mobile-icon-button" aria-label="Ajuda e atendimento"><HelpCircle size={23} aria-hidden="true" /></Link>
-        <div className="mobile-libras-slot" />
       </div>
       {pathname === '/' && <Link prefetch={false} href="/busca" className="mobile-search-entry"><Search size={20} aria-hidden="true" /><span>Buscar produtos</span></Link>}
     </header>

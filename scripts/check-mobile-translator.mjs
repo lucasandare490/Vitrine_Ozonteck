@@ -7,7 +7,7 @@ function translator(initialMobile) {
   let mobile = initialMobile, initialized = 0, opened = 0;
   const scripts = [], listeners = new Map(), observers = new Set();
   const browser = {
-    matchMedia: () => ({ matches: mobile, addEventListener() {}, removeEventListener() {} }),
+    matchMedia: () => ({ matches: mobile }),
     MutationObserver: class {
       constructor(callback) { this.callback = callback; }
       observe() { observers.add(this.callback); }
@@ -19,7 +19,6 @@ function translator(initialMobile) {
     VLibrasWidget: {},
   };
   const h = createComponentHarness('components/VLibrasWidget.tsx', {
-    imports: { 'next/navigation': { usePathname: () => '/' } },
     window: browser,
     document: {
       documentElement: { dataset: {} },

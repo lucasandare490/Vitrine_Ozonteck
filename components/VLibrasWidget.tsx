@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 declare global {
   interface Window {
@@ -24,8 +23,6 @@ declare module 'react' {
 
 export default function VLibrasWidget() {
   const [openRequest, setOpenRequest] = useState(0);
-  const launcherHost = useRef<HTMLElement | null>(null);
-  const pathname = usePathname();
 
   useEffect(() => {
     const activate = () => setOpenRequest(request => request + 1);
@@ -33,51 +30,24 @@ export default function VLibrasWidget() {
     return () => window.removeEventListener('ozonteck:enable-libras', activate);
   }, []);
   useEffect(() => {
-    const mobile = window.matchMedia('(max-width: 767px)');
+    // The official 7.12 launcher uses an open shadow root. Its own fixed
+    // midpoint positioning cannot be reached by the application's stylesheet.
     const positionLauncher = () => {
-      const host = document.getElementById('vlibras-access-wrapper') ?? launcherHost.current;
-      const shadow = host?.shadowRoot;
-      if (!host || !shadow) return false;
-      launcherHost.current = host;
+      const shadow = document.getElementById('vlibras-access-wrapper')?.shadowRoot;
+      if (!shadow) return false;
       if (!shadow.querySelector('[data-ozonteck-mobile-position]')) {
         const style = document.createElement('style');
         style.dataset.ozonteckMobilePosition = 'true';
-        style.textContent = `
-          @media (max-width: 767px) {
-            #vlibras-access {
-              top: auto;
-              bottom: calc(var(--app-nav-height, 0px) + var(--app-product-action, 0px) + .75rem);
-              right: .75rem;
-              width: 44px;
-              height: 44px;
-            }
-            #vlibras-button { width: 44px; height: 44px; }
-            #vlibras-popup { height: 44px; }
-            :host([data-ozonteck-in-header]) #vlibras-access { position: relative; inset: auto; transform: none; }
-            :host([data-ozonteck-in-header]) #vlibras-popup { display: none; }
-          }
-        `;
+        style.textContent = '@media(max-width:767px){#vlibras-access{right:.75rem;height:44px;width:44px}#vlibras-button{width:44px;height:44px}#vlibras-popup{height:44px}}';
         shadow.appendChild(style);
       }
-      const slot = mobile.matches && document.querySelector('.mobile-libras-slot');
-      const destination = slot || document.body;
-      host.toggleAttribute('data-ozonteck-in-header', Boolean(slot));
-      if (host.parentElement !== destination) destination.appendChild(host);
       return true;
     };
+    if (positionLauncher()) return;
     const observer = new window.MutationObserver(() => { if (positionLauncher()) observer.disconnect(); });
-    if (!positionLauncher()) observer.observe(document.body, { childList: true });
-    mobile.addEventListener('change', positionLauncher);
-    return () => {
-      observer.disconnect();
-      mobile.removeEventListener('change', positionLauncher);
-      const host = launcherHost.current;
-      if (host?.hasAttribute('data-ozonteck-in-header')) {
-        host.removeAttribute('data-ozonteck-in-header');
-        document.body.appendChild(host);
-      }
-    };
-  }, [pathname]);
+    observer.observe(document.body, { childList: true });
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     if (!openRequest) return;
     let frame: number | undefined;

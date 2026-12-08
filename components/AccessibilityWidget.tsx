@@ -123,6 +123,30 @@ const ToggleSwitch = ({ label, description, active, onChange }: { label: string;
 type LauncherPoint = { x: number; y: number };
 const launcherDragThreshold = 5;
 
+function dockLauncher(button: HTMLButtonElement) {
+  const { left, top, width, height } = button.getBoundingClientRect();
+  const viewportWidth = document.documentElement.clientWidth;
+  const right = left + width / 2 >= viewportWidth / 2;
+  if (right) {
+    const controls = [window.VLibrasWidget?.initBtn, document.querySelector('.app-whatsapp')]
+      .map(control => control?.getBoundingClientRect())
+      .filter((rect): rect is DOMRect => Boolean(rect && rect.width > 0 && rect.height > 0));
+    const gap = 10;
+    const stops = controls.flatMap(rect => [rect.top - height - gap, rect.bottom + gap]);
+    const bottomBars = [...document.querySelectorAll('.mobile-bottom-nav, .product-mobile-action, .checkout-mobile-action')]
+      .map(bar => bar.getBoundingClientRect())
+      .filter(rect => rect.height > 0 && rect.top > 0);
+    const bottom = Math.min(window.innerHeight, ...bottomBars.map(rect => rect.top));
+    const clearTop = [top, ...stops]
+      .filter(y => y >= gap && y + height <= bottom - gap
+        && controls.every(rect => y + height + gap <= rect.top || y >= rect.bottom + gap))
+      .sort((a, b) => Math.abs(a - top) - Math.abs(b - top))[0];
+    if (clearTop !== undefined) button.style.setProperty('--launcher-y', `${clearTop}px`);
+  }
+  button.setAttribute('data-docked', '');
+  button.style.setProperty('--launcher-x', right ? 'calc(100dvw - var(--launcher-size) - var(--launcher-right))' : 'var(--launcher-left)');
+}
+
 function AccessibilityLauncher({ buttonRef, open, onOpen, position }: {
   buttonRef: RefObject<HTMLButtonElement | null>;
   open: boolean;
@@ -150,13 +174,21 @@ function AccessibilityLauncher({ buttonRef, open, onOpen, position }: {
     if (!current.dragged) {
       current.dragged = true;
       button.setAttribute('data-dragged', '');
+      button.setAttribute('data-dragging', '');
+      button.removeAttribute('data-docked');
     }
     button.style.setProperty('--launcher-x', `${current.origin.x + dx}px`);
     button.style.setProperty('--launcher-y', `${current.origin.y + dy}px`);
   }
 
   function end(event: PointerEvent<HTMLButtonElement>) {
-    if (gesture.current?.id === event.pointerId) gesture.current = null;
+    const current = gesture.current;
+    if (current?.id !== event.pointerId) return;
+    gesture.current = null;
+    if (current.dragged) {
+      event.currentTarget.removeAttribute('data-dragging');
+      dockLauncher(event.currentTarget);
+    }
   }
 
   function release(event: PointerEvent<HTMLButtonElement>) {
