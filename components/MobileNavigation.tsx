@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import BackButton from '@/components/BackButton';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { usePathname } from 'next/navigation';
 import { Heart, LayoutGrid, Search, ShoppingBag, UserRound, HelpCircle, Accessibility } from 'lucide-react';
 import { useCartStore } from '@/store/useCartStore';
@@ -49,6 +50,7 @@ export default function MobileNavigation() {
           : <><BackButton fallback={parent} className="mobile-icon-button" iconOnly /><p className="min-w-0 flex-1 truncate font-bold">{mobileTitles[pathname] || (section === 'product' ? 'Detalhes do produto' : 'Ozonteck Recife')}</p></>}
         <button type="button" className="mobile-icon-button" aria-label="Abrir recursos de acessibilidade" aria-haspopup="dialog" aria-controls="a11y-panel" onClick={event => window.dispatchEvent(new CustomEvent('ozonteck:open-accessibility', { detail: event.currentTarget }))}><Accessibility size={23} aria-hidden="true" /></button>
         <Link prefetch={false} href="/suporte" className="mobile-icon-button" aria-label="Ajuda e atendimento"><HelpCircle size={23} aria-hidden="true" /></Link>
+        {section !== 'checkout' && <a href="https://wa.me/5581981472684" target="_blank" rel="noopener noreferrer" className="mobile-icon-button" aria-label="Fale conosco no WhatsApp"><WhatsAppIcon size={21} /></a>}
       </div>
       {pathname === '/' && <Link prefetch={false} href="/busca" className="mobile-search-entry"><Search size={20} aria-hidden="true" /><span>Buscar produtos</span></Link>}
     </header>

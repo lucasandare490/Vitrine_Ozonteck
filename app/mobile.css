@@ -112,7 +112,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
   /* Brand, assistance and a permanent, labelled accessibility entry. */
   .mobile-app-header { background: #064e49; padding-inline: max(1rem,env(safe-area-inset-left,0px)); box-shadow: none; }
-  .mobile-app-header-row { min-height: 3.5rem; gap: .375rem; }
+  .mobile-app-header-row { min-height: 3.5rem; gap: .25rem; }
   .mobile-app-header:has(.mobile-search-entry) { padding-bottom: .75rem; }
   .mobile-wordmark { gap: .5rem; font-size: 1.125rem; }
   .mobile-wordmark small { font-size: .5625rem; letter-spacing: .2em; }
@@ -123,17 +123,9 @@ html:has(dialog[open]) { overflow: hidden; }
   .mobile-tab-icon { min-height: 1.75rem; width: 2.75rem; border-radius: .625rem; }
   .mobile-bottom-nav > .is-active { color: #075e52; }
   .mobile-bottom-nav > .is-active .mobile-tab-icon { background: #e3f3ee; }
-  .app-whatsapp, html[data-screen="product"] .app-whatsapp {
-    right: max(.75rem, env(safe-area-inset-right, 0px));
-    bottom: calc(var(--app-nav-height, 0px) + var(--app-product-action, 0px) + 4.25rem);
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-  /* Current official VLibras creates its own shadow host outside the legacy
-     [vw] root. Keep a desktop-to-mobile resize from bypassing mobile opt-in. */
-  html:not([data-libras-requested="true"]) :is(#vlibras-access-wrapper,#vlibras-app-root) { display: none !important; }
+  .app-whatsapp { display: none; }
   [vw].enabled { position: fixed !important; top: auto !important; bottom: calc(var(--app-nav-height) + var(--app-product-action,0px) + .75rem) !important; right: .5rem !important; transform: none !important; }
-  html[data-keyboard="open"] [vw].enabled { display: none; }
+  html[data-keyboard="open"] :is([vw].enabled, #vlibras-access-wrapper) { display: none; }
 
   /* Discovery: compact editorial introduction, then a real two-column catalog. */
   .storefront-hero { margin: .75rem 1rem 1rem; border: 1px solid #d7e9e3; border-radius: 1rem; padding: 1rem 0; background: linear-gradient(115deg,#e7f5ef,#f2f7ef); }
@@ -377,32 +369,9 @@ html:has(dialog[open]) { overflow: hidden; }
     --a11y-mobile-gap: 2rem;
   }
   .a11y-floating-trigger svg { width: 1.625rem; height: 1.625rem; }
-  html:has([vw].enabled:not([hidden]), .mobile-libras-launcher) .a11y-floating-trigger[data-position="bottom-right"]:not([data-dragged]) {
+  html:has([vw].enabled, #vlibras-access-wrapper) .a11y-floating-trigger[data-position="bottom-right"]:not([data-dragged]) {
     bottom: calc(var(--a11y-mobile-offset) + 3.75rem);
   }
-  html:not([data-screen="admin"], [data-screen="checkout"]) .a11y-floating-trigger[data-position="bottom-right"]:not([data-dragged]) {
-    bottom: calc(var(--a11y-mobile-offset) + 6.75rem);
-  }
-  .mobile-libras-launcher {
-    position: fixed;
-    z-index: 70;
-    right: max(.75rem, env(safe-area-inset-right, 0px));
-    bottom: max(calc(env(safe-area-inset-bottom, 0px) + .75rem), calc(var(--app-nav-height, 0px) + var(--app-product-action, 0px) + .75rem));
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: 1px;
-    width: 44px;
-    height: 44px;
-    border-radius: .75rem;
-    background: #1453aa;
-    color: #fff;
-    font-size: .5625rem;
-    font-weight: 700;
-    line-height: 1;
-    box-shadow: 0 2px 8px rgb(14 45 87 / .22);
-  }
-  .mobile-libras-launcher:focus-visible { outline: 3px solid #1453aa; outline-offset: 3px; }
   .a11y-panel[open] {
     inset: auto 0 max(.75rem, env(safe-area-inset-bottom, 0px)) !important;
     margin: 0 auto;
@@ -447,7 +416,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .a11y-text-resize .hero-actions > button { flex: 1 1 100%; min-width: 0; white-space: normal; }
   .a11y-text-resize .mobile-app-header { padding-inline: 16px; }
   .a11y-text-resize .mobile-app-header-row { gap: 4px; }
-  .a11y-text-resize .mobile-app-header-row:has(.mobile-wordmark) { display: grid; grid-template-columns: minmax(0,1fr) 44px 44px; }
+  .a11y-text-resize .mobile-app-header-row:has(.mobile-wordmark) { display: grid; grid-template-columns: minmax(0,1fr) repeat(3,44px); }
   .a11y-text-resize .mobile-wordmark { font-size: 18px; gap: 8px; min-width: 0; }
   .a11y-text-resize .mobile-wordmark small { font-size: 11px; }
   .a11y-text-resize .mobile-wordmark > span { min-width: 0; }

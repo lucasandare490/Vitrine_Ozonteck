@@ -19,7 +19,6 @@ function translator(initialMobile) {
     VLibrasWidget: {},
   };
   const h = createComponentHarness('components/VLibrasWidget.tsx', {
-    imports: { 'lucide-react': { Hand: 'svg' } },
     window: browser,
     document: {
       documentElement: { dataset: {} },
@@ -30,39 +29,36 @@ function translator(initialMobile) {
     },
   });
   const render = () => h.render();
-  const hidden = () => elements(render(), 'div')[0].props.hidden;
-  const shortcut = () => elements(render(), 'button')[0];
   const ready = () => {
     browser.VLibrasWidget.initBtn = { isConnected: true, click: () => { opened++; } };
     for (const observer of [...observers]) observer();
   };
-  return { h, scripts, listeners, hidden, shortcut, ready, opened: () => opened, resize: value => { mobile = value; }, loaded: () => listeners.get('load')?.(), initialized: () => initialized };
+  return { h, scripts, listeners, render, ready, opened: () => opened, resize: value => { mobile = value; }, loaded: () => listeners.get('load')?.(), initialized: () => initialized };
 }
 
-test('mobile translator: a visible shortcut loads the script on demand', () => {
+test('mobile translator: only the official script provides the launcher and the menu can open it', () => {
   const m = translator(true);
-  assert.equal(m.hidden(), true); assert.equal(m.scripts.length, 0);
-  assert.equal(m.shortcut().props['aria-label'], 'Ativar tradutor de Libras');
-  m.shortcut().props.onClick();
-  assert.equal(m.hidden(), false); assert.equal(m.scripts.length, 1);
-  assert.equal(m.shortcut().props.disabled, true);
+  const tree = m.render();
+  assert.equal(elements(tree, 'button').length, 0);
+  assert.equal(m.scripts.length, 1);
+  m.h.dispatchWindowEvent('ozonteck:enable-libras'); m.render();
   m.loaded(); assert.equal(m.initialized(), 1);
   assert.equal(m.opened(), 0);
   m.ready(); assert.equal(m.opened(), 1);
-  m.h.dispatchWindowEvent('ozonteck:enable-libras'); m.hidden();
+  m.h.dispatchWindowEvent('ozonteck:enable-libras'); m.render();
   assert.equal(m.scripts.length, 1); assert.equal(m.initialized(), 1); assert.equal(m.opened(), 2); m.h.unmount();
 });
 
 test('desktop translator: preserves automatic loading and reuses the instance through viewport changes', () => {
   const m = translator(false);
-  assert.equal(m.hidden(), false); assert.equal(m.scripts.length, 1); m.loaded();
-  m.resize(true); assert.equal(m.hidden(), true);
-  m.resize(false); assert.equal(m.hidden(), false);
+  m.render(); assert.equal(m.scripts.length, 1); m.loaded();
+  m.resize(true); m.render();
+  m.resize(false); m.render();
   assert.equal(m.scripts.length, 1); assert.equal(m.initialized(), 1); m.h.unmount();
 });
 
 test('translator: unmount removes pending external callbacks and activation listener', () => {
-  const m = translator(false); m.hidden(); m.h.unmount();
+  const m = translator(false); m.render(); m.h.unmount();
   assert.equal(m.listeners.size, 0); m.h.dispatchWindowEvent('ozonteck:enable-libras');
   assert.equal(m.h.updatesAfterUnmount, 0); assert.equal(m.initialized(), 0);
 });
