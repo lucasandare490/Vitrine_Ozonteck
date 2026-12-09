@@ -2,6 +2,14 @@
 
 Este registro consolida o repositório atual, as evidências das entregas de 1 a 3/12 e a conferência pública de hoje. Não transforma testes anteriores em novas execuções nem certifica cada combinação de conta, navegador e aparelho.
 
+## Referência para as próximas revisões
+
+**08/12/2026.** A versão pública contém o botão de acessibilidade arrastável e o atalho de Libras no celular. A home usa o título “Ozonteck Recife”. O sitemap respondeu com 114 fichas. O Supremo de 100 ml retornou HTTP 410, e o de 17 ml segue publicado. Os oito testes de SEO passaram com o endereço público, incluindo a identificação da loja, os ícones, o robots.txt e as duas apresentações do Supremo.
+
+O comando `npm run test:integration` agora inclui o teste dos nove tipos de e-mail de pedido e grava o resultado junto aos demais testes de integração. A execução local usa o banco descartável, a fila e o código de envio da loja. Cada evento gerou uma mensagem, e repetir o processamento gerou zero duplicatas. Essa parte volta a ser verificada automaticamente quando a suíte roda. A confirmação de recebimento na caixa de entrada, por tipo de evento, continua separada.
+
+O Mercado Pago já atingiu 100/100 na homologação documentada em 02/12. Reavaliar a nota só é necessário se houver mudança na integração ou se houver uma nova evidência de regressão. Em produção, as evidências ainda abertas são a aprovação e a compensação por modalidade. Também continuam abertas a atualização da exibição e da indexação pelo Google, a meta de desempenho móvel, a verificação em aparelhos físicos e os dados de rótulos listados em [Informações a confirmar por produto](informacoes-a-confirmar-por-produto.md).
+
 **Atualização de 05/12.** A loja confirmou que o Supremo Elixir de 100 ml não é fabricado. O cadastro foi arquivado no banco de produção. A linha sobre esse frasco e o número de oito lançamentos abaixo documentam a situação anterior. Restam sete lançamentos ativos no lote de novembro. O Supremo de 17 ml mantém seu próprio cadastro. As lacunas de preço e rótulo do frasco retirado estão encerradas.
 
 O Search Console consultado em 05/12 exibiu quatro cliques na pesquisa. O relatório de indexação, atualizado pelo Google em 29/11, registrava uma página indexada e 112 detectadas aguardando indexação. O diretório público em `/catalogo` oferece links de navegação por categoria para as fichas ativas.
@@ -104,3 +112,25 @@ Em perfis novos do Chrome a 390 px, a home e a ficha do Equilibrium fizeram quat
 Os estilos passaram a ser gerados a partir das pastas que compõem o aplicativo. O maior CSS passou de 135.720 para 134.549 bytes, ou de 22.593 para 22.470 bytes com gzip. Na simulação móvel local do Lighthouse 12.8.2, a home marcou 71 e o Equilibrium marcou 69, ante 70 e 66 no teste anterior. O LCP foi de 5,9 e 5,6 segundos, respectivamente. Foi uma medição por página nesta rodada, em computador com antivírus que injeta código no navegador. A pontuação pública permanece a da medição de 4 de dezembro.
 
 A compilação passou, assim como 235 testes de lógica e 110 de componentes. O teste HTTP condicional foi executado separadamente com o endereço público configurado e passou junto com os outros seis testes de identidade da loja. As mudanças desta rodada estão na prévia local e aguardam uma publicação consolidada.
+
+## Conferência de 6 de dezembro
+
+O lote `e5dc695` foi publicado. O catálogo por categoria e o sitemap listaram as mesmas 114 fichas ativas. O endereço do Supremo de 100 ml retornou HTTP 410 e o de 17 ml retornou HTTP 200. As sete fichas novas ativas passaram na conferência pública.
+
+Os 17 grupos de testes de integração passaram. O verificador dos e-mails de pedido foi atualizado para usar a versão atual da fila. A simulação isolada gerou nove notificações de pedido e conferiu que nenhuma se repetia. Na fila de produção, 17 mensagens estavam marcadas como aceitas pelo servidor de e-mail, incluindo boas-vindas, interesse, suporte, pagamento pendente e cancelamento. A recepção na caixa de entrada é uma verificação distinta. O Mercado Pago listou Elo Débito como ativo na conta da loja. O único pedido aprovado encontrado na consulta estava vinculado ao item de teste.
+
+A API do PageSpeed retornou HTTP 429 para as duas URLs. O Lighthouse no Chrome local abriu as páginas públicas em emulação móvel. A home marcou 64 em desempenho, com LCP de 5,9 s, e a ficha do Equilibrium marcou 69, com LCP de 4,1 s. Acessibilidade automatizada, boas práticas e SEO marcaram 100 nas duas. O antivírus local injetou código em ambas as medições. Essas notas registram as condições do Chrome local e não substituem uma rodada remota do PageSpeed. O Search Console continuou mostrando uma página indexada e 112 fora do índice. A solicitação manual para o diretório retornou cota diária esgotada.
+
+A interface web do PageSpeed concluiu uma rodada remota móvel posterior. Ambas as páginas marcaram 94 em desempenho e 100 em acessibilidade automatizada, práticas recomendadas e SEO. A home marcou LCP de 3,1 s e TBT de 50 ms. O Equilibrium marcou LCP de 2,6 s e TBT de 200 ms. No detalhamento de rede do Equilibrium, o servidor entregou o primeiro byte em 180 ms. O diagnóstico apontou 780 ms até iniciar a foto e 530 ms entre o fim da transferência e sua renderização. [Home](https://pagespeed.web.dev/analysis/https-ozonteck-recife-netlify-app/x4ck8ifoj08imyvz1h3d8q?form_factor=mobile) · [Equilibrium](https://pagespeed.web.dev/analysis/https-ozonteck-recife-netlify-app-produto-CAP-WO3-EQ-300/hoytxnc5zuwicosvkx6cv4?form_factor=mobile).
+
+Cinco consultas locais ao site publicado deram tempo até o primeiro byte entre 0,36 e 0,75 s para a home, 0,73 e 1,61 s para o Equilibrium e 0,93 e 1,00 s para o Supremo de 17 ml. Com o Chrome a 390 px, uma visita à home iniciou a consulta do catálogo em 1,94 s e a primeira foto em 2,33 s após a navegação. Na prévia, três visitas por variante deram mediana de início da foto de 719 ms sem conexão antecipada e 740 ms com ela. O experimento foi retirado do código.
+
+## Lote preparado em 8 de dezembro
+
+A vitrine monta os cartões da página do catálogo que está aberta. Com 114 produtos e 12 itens por página, a construção dos cartões e dos controles de favoritos cai de 114 para até 12 por renderização. A primeira foto recebe prioridade também nas páginas seguintes e na página restaurada. A alteração será medida no PageSpeed público depois da publicação.
+
+O endereço nas mensagens de atendimento acompanha a URL pública configurada. Os quatro testes de atividade do cliente passaram. A verificação local da fila gerou os nove e-mails de pedido uma vez por evento, usando o banco descartável e sem conexão com o servidor de e-mail.
+
+O Search Console informou que processou o sitemap em 7 de dezembro. O relatório de páginas, atualizado em 3 de dezembro, mostrava 1 URL indexada e 112 detectadas pelo Google e ainda fora do índice. A tentativa de indexação retornou cota diária excedida. Desde o redesign, o endereço antigo `/catalogo` conduz à seção do catálogo na home, que já está indexada.
+
+A Netlify manteve a loja pública no lote `9d491fa` durante a pausa de publicações do plano gratuito. A correção da bolinha e os ajustes acima aguardam uma publicação consolidada. O ciclo de créditos atual vai até 28 de dezembro.

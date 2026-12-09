@@ -8,7 +8,7 @@ import { dirname, resolve } from 'node:path';
 import vm from 'node:vm';
 import ts from 'typescript';
 import nodemailer from 'nodemailer';
-import { PGlite } from '@electric-sql/pglite';
+import { createContactDatabase } from '../tests/helpers/contact-email-harness.mjs';
 
 const send = process.argv.includes('--send');
 const recipient = send ? process.env.EMAIL_VERIFICATION_RECIPIENT : 'owner@example.invalid';
@@ -21,7 +21,7 @@ if (send) {
 }
 const runId = 'V20261127-' + randomUUID().slice(0, 8);
 const userId = randomUUID();
-const db = new PGlite();
+const db = await createContactDatabase();
 const evidence = { runId, mode: send ? 'isolated-database-real-smtp' : 'isolated-database-local-mime',
   startedAt: new Date().toISOString(), recipientScope: 'Single explicitly authorized owner inbox; address omitted',
   boundary: 'Real source SQL triggers and source worker; fictional order states in disposable PostgreSQL. Not a Mercado Pago approval, live checkout, production database write or Netlify scheduled-run verification.',
@@ -53,8 +53,8 @@ const adapter = {
     return { data: { user: rows[0] }, error: null };
   } } },
   async rpc(name) {
-    assert.equal(name, 'claim_customer_email');
-    return { data: (await db.query('select * from claim_customer_email()')).rows, error: null };
+    assert.equal(name, 'claim_customer_email_v2');
+    return { data: (await db.query('select * from claim_customer_email_v2()')).rows, error: null };
   },
   from(table) {
     assert.ok(['pedidos', 'customer_email_outbox'].includes(table));
@@ -125,16 +125,8 @@ async function load(file) {
 }
 
 try {
-  await db.exec(`create role anon; create role authenticated; create role service_role;
-    create schema auth; create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);
-    create table public.pedidos(id uuid primary key,user_id uuid,status text,status_pagamento text,id_pagamento_mp text,endereco_entrega jsonb);
-    create table public.pedido_alteracoes(id uuid primary key,user_id uuid,novo_pedido_id uuid);
-    create function public.is_admin() returns boolean language sql as $$select true$$;
-  `);
-  for (const file of ['202611010001_customer_email_outbox.sql', '202611040003_pickup_ready.sql']) {
-    await db.exec(await readFile('supabase/migrations/' + file, 'utf8'));
-  }
-  await db.query('insert into auth.users values($1,$2,now())', [userId, recipient]);
+  await db.query('insert into auth.users(id,email,email_confirmed_at) values($1,$2,now())', [userId, recipient]);
+  await db.exec("set app.admin='true'");
   await db.query("update customer_email_outbox set state='skipped',error_code='WELCOME_ALREADY_VERIFIED' where event='welcome'");
   await load('lib/customer-email.ts'); await load('lib/customer-email-delivery.ts');
   const worker = (await load('netlify/functions/customer-emails.ts')).default;
@@ -148,7 +140,7 @@ try {
       await db.query('insert into pedido_alteracoes values($1,$2,null)', [changeId, userId]);
       await db.query('update pedido_alteracoes set novo_pedido_id=$1 where id=$2', [orderId, changeId]);
     }
-    await db.query("update customer_email_outbox set state='skipped',error_code='OTHER_SCENARIO' where state='pending' and event<>$1", [scenario.event]);
+    await db.query("update customer_email_outbox set state='skipped',error_code='OTHER_SCENARIO' where state='pending' and (event<>$1 or audience<>'customer')", [scenario.event]);
     const { rows: [job] } = await db.query("select * from customer_email_outbox where pedido_id=$1 and event=$2 and state='pending'", [orderId, scenario.event]);
     assert.ok(job, 'Actual trigger did not create ' + scenario.event);
     await worker();
@@ -163,7 +155,9 @@ try {
   assert.equal(delivered, 9);
   evidence.completedAt = new Date().toISOString();
   await writeFile(output, JSON.stringify(evidence, null, 2) + '\n');
-  console.log('Verification completed: ' + runId + '. Inbox receipt must be checked separately.');
+  console.log('Verification completed: ' + runId + (send
+    ? '. Inbox receipt must be checked separately.'
+    : '. Messages were generated locally without SMTP.'));
 } catch {
   evidence.failed = true;
   await writeFile(output, JSON.stringify(evidence, null, 2) + '\n');

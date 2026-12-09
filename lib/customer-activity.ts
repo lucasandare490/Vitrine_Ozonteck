@@ -1,4 +1,5 @@
 import { isConfirmedSale } from './confirmed-sale.ts';
+import { getSiteUrl } from './site.ts';
 export type CustomerPurchase = { user_id: string | null; created_at: string; status: string; status_pagamento?: string | null; valor_total: number | string };
 export type CustomerActivity = { orders: number; total: number; lastPurchase: string; daysSincePurchase: number };
 
@@ -32,5 +33,6 @@ export function customerContactMessage(name: string | null, purpose: string = 'c
     : purpose === 'reactivation'
       ? 'Passando para saber se você precisa de alguma ajuda com nossos produtos. Se quiser conhecer as opções da loja, estamos à disposição.'
       : 'Como você está? Se precisar de ajuda para escolher um produto ou fazer uma nova compra, estamos à disposição.';
-  return `Olá${firstName ? `, ${firstName}` : ''}! Aqui é da Ozonteck Recife. ${message} Você pode ver a loja em https://ozonteck-recife.netlify.app/. Se preferir não receber esse tipo de contato, é só nos avisar.`;
+  const siteUrl = getSiteUrl('https://ozonteck-recife.netlify.app/');
+  return `Olá${firstName ? `, ${firstName}` : ''}! Aqui é da Ozonteck Recife. ${message} Você pode ver a loja em ${siteUrl}. Se preferir não receber esse tipo de contato, é só nos avisar.`;
 }

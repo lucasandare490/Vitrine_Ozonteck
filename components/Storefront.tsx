@@ -501,8 +501,9 @@ function HomeContent() {
                 </button>
               </div>
             ) : (
-              <PaginatedGrid key={`${selectedCategory}:${perfumeryVolume}:${searchQuery}:${sort}`} contextKey={`${selectedCategory}:${perfumeryVolume}:${searchQuery}:${sort}`} className="catalog-product-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-x-3 sm:gap-x-4 gap-y-6 sm:gap-y-12">
-                {filteredProducts.map((product, index) => (
+              <PaginatedGrid key={`${selectedCategory}:${perfumeryVolume}:${searchQuery}:${sort}`} contextKey={`${selectedCategory}:${perfumeryVolume}:${searchQuery}:${sort}`} className="catalog-product-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-x-3 sm:gap-x-4 gap-y-6 sm:gap-y-12"
+                items={filteredProducts}
+                renderItem={(product, indexOnPage) => (
                     <div key={product.id} className="relative group">
                       <button
                         onClick={(e) => {
@@ -523,10 +524,10 @@ function HomeContent() {
                         />
                       </button>
 
-                      <ProductCard product={product} prioritizeImage={index === 0} />
+                      <ProductCard product={product} prioritizeImage={indexOnPage === 0} />
                     </div>
-                ))}
-              </PaginatedGrid>
+                )}
+              />
             )}
           </>
         )}

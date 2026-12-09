@@ -31,6 +31,7 @@ const sql = [
   ['store-update-signals', 'check-store-update-signals.mjs'],
   ['pickup-ready', 'check-pickup-ready.mjs'],
   ['email-queue', 'check-email-outbox.mjs'],
+  ['order-email-delivery', 'verify-order-email-delivery.mjs'],
   ['rate-limit', 'check-database-rate-limit.mjs'],
   ['benefit-pricing', 'test-affiliate-pricing-sql.mjs', pglite],
   ['purchase-changes', 'test-order-changes-sql.mjs', pglite],
@@ -64,7 +65,10 @@ const environment = { ...process.env };
 delete environment.SEO_TEST_BASE_URL; // Local unit run must not silently become a public HTTP probe.
 for (const step of steps) {
   const begin = Date.now();
-  const result = spawnSync(process.execPath, step.argv, { cwd: root, env: environment, encoding: 'utf8', timeout: 240000, maxBuffer: 16 * 1024 * 1024, windowsHide: true });
+  const stepEnv = step.id === 'order-email-delivery'
+    ? { ...environment, EMAIL_VERIFICATION_OUTPUT: join(directory, 'order-email-delivery.json') }
+    : environment;
+  const result = spawnSync(process.execPath, step.argv, { cwd: root, env: stepEnv, encoding: 'utf8', timeout: 240000, maxBuffer: 16 * 1024 * 1024, windowsHide: true });
   const log = `${step.id}.log`;
   const content = `${result.stdout || ''}${result.stderr || ''}`.replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').trimEnd();
   writeFileSync(join(directory, log), content ? content + '\n' : '');

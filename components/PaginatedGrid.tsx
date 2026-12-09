@@ -3,11 +3,19 @@
 import { Children, useEffect, useRef, useState, type ReactNode } from 'react';
 import Pagination from './Pagination';
 
-export default function PaginatedGrid({ children, className, contextKey }: { children: ReactNode; className: string; contextKey?: string }) {
-  const items = Children.toArray(children);
+type GridContents<T> =
+  | { children: ReactNode; items?: never; renderItem?: never }
+  | { children?: never; items: readonly T[]; renderItem: (item: T, indexOnPage: number) => ReactNode };
+
+export default function PaginatedGrid<T>({ children, items, renderItem, className, contextKey }: GridContents<T> & {
+  className: string;
+  contextKey?: string;
+}) {
+  const childItems = items ? [] : Children.toArray(children);
+  const totalItems = items?.length ?? childItems.length;
   const [requestedPage, setPage] = useState(1);
   const top = useRef<HTMLDivElement>(null);
-  const pages = Math.max(1, Math.ceil(items.length / 12));
+  const pages = Math.max(1, Math.ceil(totalItems / 12));
   const page = Math.min(requestedPage, pages);
   useEffect(() => {
     if (!contextKey) return;
@@ -25,8 +33,13 @@ export default function PaginatedGrid({ children, className, contextKey }: { chi
     top.current?.scrollIntoView({ block: 'start' });
     top.current?.focus({ preventScroll: true });
   };
+  const start = (page - 1) * 12;
+  const end = start + 12;
+  const visibleItems = items && renderItem
+    ? items.slice(start, end).map(renderItem)
+    : childItems.slice(start, end);
   return <div ref={top} tabIndex={-1} className="scroll-mt-32 outline-none">
-    <div className={className}>{items.slice((page - 1) * 12, page * 12)}</div>
-    {pages > 1 && <Pagination page={page} totalPages={pages} totalItems={items.length} pageSize={12} onChange={changePage} />}
+    <div className={className}>{visibleItems}</div>
+    {pages > 1 && <Pagination page={page} totalPages={pages} totalItems={totalItems} pageSize={12} onChange={changePage} />}
   </div>;
 }

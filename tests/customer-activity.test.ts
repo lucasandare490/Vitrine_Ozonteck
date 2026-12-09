@@ -32,3 +32,14 @@ test('contact drafts offer distinct purposes without inventing debts, benefits o
   }
   assert.equal(customerContactMessage(null, 'unknown'), customerContactMessage(null));
 });
+
+test('contact drafts use the configured public domain', () => {
+  const previous = process.env.NEXT_PUBLIC_SITE_URL;
+  try {
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://loja.example';
+    assert.match(customerContactMessage('Ana Silva'), /loja em https:\/\/loja\.example\//);
+  } finally {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
+    else process.env.NEXT_PUBLIC_SITE_URL = previous;
+  }
+});
