@@ -43,6 +43,9 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       .eq('id', id).eq('user_id', userData.user.id).maybeSingle();
     if (error) return reply({ error: 'Não foi possível consultar o pedido.' }, 503);
     if (!order) return reply({ error: 'Pedido não encontrado.' }, 404);
+    const visibility = await db.rpc('store_record_is_active', { p_table: 'pedidos', p_id: id });
+    if (visibility.error) return reply({ error: 'Não foi possível consultar o pedido.' }, 503);
+    if (visibility.data !== true) return reply({ error: 'Pedido não encontrado.' }, 404);
     if (!order.id_pagamento_mp) return reply({ error: 'O pagamento ainda não está disponível. Tente novamente em instantes.' }, 409);
     if (String(order.id_pagamento_mp).startsWith('ORD')) {
       const payment = await readOrdersPayment(db, order);

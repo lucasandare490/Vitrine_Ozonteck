@@ -8,6 +8,8 @@ export function safeLoginReturn(search: string): string | null {
   const destination = new URLSearchParams(search).get('redirect');
   if (!destination) return null;
   if (destinations.has(destination)) return destination;
+  // Transactional email links may name exactly one order or ticket.
+  if (/^(?:\/conta\/pedidos\?pedido=|\/suporte\?atendimento=)[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(destination)) return destination;
   // Product links created by the catalog use one known SKU segment, never a caller URL.
   return /^\/produto\/[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(destination) ? destination : null;
 }

@@ -20,6 +20,9 @@ const allowed = [
   '202611300001_contact_delivery_completion.sql',
   '202611300002_account_sessions.sql',
   '202612010001_store_update_signals.sql',
+  '202612100001_customer_price_overrides.sql',
+  '202612120001_retire_kesen.sql',
+  '202612120002_archive_store_demonstrations.sql',
 ];
 const requested = process.argv.slice(2).filter(x => !x.startsWith('--'));
 if (!requested.length || requested.some(x => !allowed.includes(x))) throw new Error('EXPLICIT_ALLOWED_MIGRATIONS_REQUIRED');

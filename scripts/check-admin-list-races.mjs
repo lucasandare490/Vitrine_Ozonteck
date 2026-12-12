@@ -37,7 +37,7 @@ test('admin bell highlights a recent purchase change without an approved order o
   const db = database();
   const harness = createComponentHarness('components/AdminNotifications.tsx', {
     supabase: db.client,
-    imports: { './Pagination': paginationModule, '@/lib/admin-notification-navigation': {notificationHref:()=>null}, 'lucide-react': { Bell: 'svg', RefreshCw: 'svg' }, '@/lib/order-status': { getOrderStatus: () => ({ label: '' }) } },
+    imports: { './Pagination': paginationModule, './useAdminNotificationSound': { useAdminNotificationSound: () => ({ mode: 'off', muted: false }), orderSoundKinds: [] }, '@/lib/admin-notification-navigation': {notificationHref:()=>null}, 'lucide-react': { Bell: 'svg', RefreshCw: 'svg' }, '@/lib/order-status': { getOrderStatus: () => ({ label: '' }) } },
   });
   const finish = async (offset, createdAt) => {
     await flushAsync();

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { BadgeCheck, Info, Loader2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import ConfirmDialog from '@/components/ConfirmDialog';
+import Link from 'next/link';
 
 type Benefit = { id: string; name: string | null; enabled: boolean; updated_at: string | null };
 
@@ -97,7 +98,7 @@ export default function CustomerBenefitControl({ userId, customerName, refreshKe
       <div>
         <p className="flex items-center gap-2 font-bold text-slate-900 dark:text-white"><BadgeCheck size={19} aria-hidden="true" />Preço de consultor</p>
         <p className="mt-1 text-slate-600 dark:text-slate-300" role="status">
-          {loading ? 'Conferindo benefício…' : !known ? 'Estado não confirmado' : benefit.enabled ? 'Ativo · usa a tabela de consultor' : 'Inativo · usa o preço comum'}
+          {loading ? 'Conferindo benefício…' : !known ? 'Estado não confirmado' : benefit.enabled ? 'Ativo · tabela de consultor com preços individuais quando definidos' : 'Inativo · usa o preço comum'}
         </p>
       </div>
       <button type="button" disabled={!known || busy} aria-label={`${benefit?.enabled ? 'Desativar' : 'Ativar'} preço de consultor para ${name}`}
@@ -107,14 +108,15 @@ export default function CustomerBenefitControl({ userId, customerName, refreshKe
         {busy ? 'Salvando…' : known ? benefit.enabled ? 'Desativar benefício' : 'Ativar benefício' : 'Aguarde'}
       </button>
     </div>
+    {!detailed && <Link href={`/admin/clientes/${userId}/precos`} className="action-link mt-3" prefetch={false}>Editar preços deste cliente</Link>}
     {error && <div className="mt-3"><p role="alert" className="text-red-700 dark:text-red-300">{error}</p><button type="button" disabled={busy || loading} onClick={() => { setPending(null); void load(); }} className="action-link mt-2">Conferir novamente</button></div>}
     {saveError && <p role="alert" className="mt-3 text-red-700 dark:text-red-300">{saveError}</p>}
     {message && <p role="status" className="mt-3 font-semibold text-teal-800 dark:text-teal-200">{message}</p>}
-    <details open={detailed || undefined} className="mt-3 border-t border-slate-200 pt-3 dark:border-neutral-700">
+    <details className="mt-3 border-t border-slate-200 pt-3 dark:border-neutral-700">
       <summary className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-2 font-semibold text-teal-800 hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-teal-200 dark:hover:bg-teal-950"><Info size={18} aria-hidden="true" />Como funciona o benefício?</summary>
       <div className="space-y-2 px-2 pb-2 pt-3 leading-relaxed text-slate-600 dark:text-slate-300">
         <p>Ative somente para clientes que você autorizou a comprar pela tabela de consultor. O benefício vale para esta conta na nossa loja.</p>
-        <p>O valor de cada produto vem da tabela geral. Aqui você apenas ativa ou desativa o benefício; não precisa editar os produtos deste cliente.</p>
+        <p>Um preço individual cadastrado tem prioridade enquanto o benefício estiver ativo. Os outros produtos usam a tabela geral de consultor.</p>
         <p>Quando não existe preço de consultor cadastrado para um produto, vale o preço comum. Pedidos anteriores mantêm os valores da compra.</p>
         <p>O cadastro e a autorização no escritório da Ozonteck não são sincronizados automaticamente.</p>
       </div>

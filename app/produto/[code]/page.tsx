@@ -59,9 +59,9 @@ export default async function ProductPage({ params }: Props) {
   return <main className="product-page min-h-screen bg-[#f5f8f8] pb-10 text-slate-900">
     <ProductLiveUpdates />
     {!isTestProduct(product) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeStructuredData(structured) }} />}
-    <div className="mx-auto w-full max-w-[1360px] px-4 py-5 sm:px-6 lg:px-10 lg:py-7">
-      <nav aria-label="Caminho de navegação" className="mb-6 text-xs text-slate-500"><ol className="flex flex-wrap items-center gap-x-2 gap-y-1"><li><BackButton className="inline-flex min-h-11 items-center gap-1.5 rounded-md hover:text-teal-800 focus-visible:outline-teal-700"><ArrowLeft size={13} aria-hidden="true" />Voltar</BackButton></li><li aria-hidden="true"><ChevronRight size={12} /></li><li className="break-words" aria-current="page">{product.name}</li></ol></nav>
-      <header className="product-heading mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
+    <div className="mx-auto w-full max-w-[1360px] px-4 py-5 sm:px-6 md:max-xl:pt-3 lg:px-10 xl:py-7">
+      <nav aria-label="Caminho de navegação" className="mb-6 text-xs text-slate-500 md:max-xl:mb-2"><ol className="flex flex-wrap items-center gap-x-2 gap-y-1"><li><BackButton className="inline-flex min-h-11 items-center gap-1.5 rounded-md hover:text-teal-800 focus-visible:outline-teal-700"><ArrowLeft size={13} aria-hidden="true" />Voltar</BackButton></li><li aria-hidden="true"><ChevronRight size={12} /></li><li className="break-words" aria-current="page">{product.name}</li></ol></nav>
+      <header className="product-heading mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8 md:max-xl:mb-5">
         <div className="min-w-0 w-full sm:flex-1">
           <span className="inline-flex rounded-full border border-teal-800/10 bg-teal-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-800">{product.category}</span>
           <h1 id="product-title" className="mt-3 break-words text-[1.8rem] font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">{product.name}</h1>
@@ -70,7 +70,7 @@ export default async function ProductPage({ params }: Props) {
         {!isTestProduct(product) && <a href="#reviews-title" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-600 hover:border-teal-300 hover:text-teal-800"><Star size={15} aria-hidden="true" />Ver avaliações<ArrowUpRight size={14} aria-hidden="true" /></a>}
         {!isTestProduct(product) && <ProductFavorite code={product.code} name={product.name} />}
       </header>
-      <div className="product-overview grid min-w-0 items-start gap-7 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,.85fr)] lg:gap-10">
+      <div className="product-overview grid min-w-0 items-start gap-7 min-[880px]:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10">
         <div className="min-w-0">
           <ProductGallery src={product.imagePlaceholder} name={product.name} />
         </div>

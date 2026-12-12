@@ -57,7 +57,7 @@ const adapter = {
     return { data: (await db.query('select * from claim_customer_email_v2()')).rows, error: null };
   },
   from(table) {
-    assert.ok(['pedidos', 'customer_email_outbox'].includes(table));
+    assert.ok(['pedidos', 'customer_email_outbox', 'profiles'].includes(table));
     const filters = [];
     let update = null;
     const query = {
@@ -75,8 +75,8 @@ const adapter = {
         return query;
       },
       async maybeSingle() {
-        assert.equal(table, 'pedidos'); assert.equal(filters[0][0], 'id');
-        return { data: (await db.query('select * from pedidos where id=$1', [filters[0][1]])).rows[0] || null, error: null };
+        assert.ok(['pedidos', 'profiles'].includes(table)); assert.equal(filters[0][0], 'id');
+        return { data: (await db.query(`select * from ${table} where id=$1`, [filters[0][1]])).rows[0] || null, error: null };
       },
       update(values) { update = values; return query; },
     };

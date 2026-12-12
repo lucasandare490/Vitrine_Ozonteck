@@ -8,7 +8,7 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { supabase } from '@/lib/supabase';
 import type { User as SupabaseUser } from '@supabase/supabase-js';
-import { CheckCircle2, LogIn, LogOut, ShieldCheck, User, Users, Package, ChevronDown, ChevronRight, Heart, Plus, MapPin, ShoppingCart, Settings, Search, Info, HelpCircle, Menu, X } from 'lucide-react';
+import { CheckCircle2, LogIn, LogOut, ShieldCheck, User, Users, Package, ChevronDown, Heart, Plus, MapPin, ShoppingCart, Settings, Search, Info, HelpCircle } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCartStore } from '@/store/useCartStore';
@@ -43,32 +43,9 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
   const [profileOpen, setProfileOpen] = useState(false);
   const [favsOpen, setFavsOpen] = useState(false);
   
-  // ESTADO: Controla o Menu Hambúrguer no Celular/Tablet
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
   const viewer = useRef<string | null>(null);
   const sessionVersion = useRef(0);
 
-  useEffect(() => {
-    if (!isMobileMenuOpen) return;
-    const previousFocus = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const panel = menuRef.current;
-    const focusable = () => Array.from(panel?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled])') || []).filter((element) => element.getClientRects().length > 0);
-    focusable()[0]?.focus();
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsMobileMenuOpen(false);
-      if (event.key !== 'Tab') return;
-      const elements = focusable();
-      const first = elements[0];
-      const last = elements.at(-1);
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', onKeyDown); previousFocus?.focus(); };
-  }, [isMobileMenuOpen]);
   
   const [quickBuyProducts, setQuickBuyProducts] = useState<QuickBuyProduct[]>([]); 
   const [totalFavs, setTotalFavs] = useState(0); 
@@ -167,7 +144,6 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
 
   const handleLogout = async () => {
     setProfileOpen(false);
-    setIsMobileMenuOpen(false);
 
     try { await signOutWithCart(); }
     catch (error) { toast.error(error instanceof Error ? error.message : 'Não foi possível sair. Tente novamente.'); return; }
@@ -187,7 +163,6 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSearchOpen(false);
-    setIsMobileMenuOpen(false);
     if (navSearch.trim()) {
       router.push(`/?q=${encodeURIComponent(navSearch)}`);
     } else {
@@ -218,9 +193,8 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
   );
 
   return (
-    <>
-      <header className="hidden md:block w-full bg-gradient-to-r from-teal-950 to-teal-900 border-b border-teal-800 sticky top-0 z-50 transition-all shadow-md">
-        <nav aria-label="Navegação da loja" className="mx-auto w-full max-w-[1800px] grid grid-cols-[auto_minmax(14rem,32rem)_max-content] justify-between items-center px-4 lg:px-6 py-3 min-h-20 gap-x-4">
+      <header className="sticky top-0 z-50 hidden w-full border-b border-teal-800 bg-gradient-to-r from-teal-950 to-teal-900 shadow-md md:block">
+        <nav aria-label="Navegação da loja" className="mx-auto grid min-h-20 w-full max-w-[1800px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 pb-1.5 pt-2.5 lg:px-6 xl:grid-cols-[auto_minmax(0,1fr)_auto_auto] xl:py-3">
           
           <div className="flex flex-col sm:flex-row sm:items-center sm:gap-4 shrink-0">
             <button onClick={() => router.push('/')} className="text-lg sm:text-xl lg:text-2xl font-black tracking-tighter text-white flex items-center gap-1.5 hover:opacity-80 transition-opacity cursor-pointer">
@@ -237,7 +211,7 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
             </span>
           </div>
 
-          <div className="w-full min-w-0">
+          <div className="w-full min-w-0 max-w-lg justify-self-center">
             <form role="search" onSubmit={handleSearchSubmit} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setSearchOpen(false); }} onKeyDown={e => { if (e.key === 'Escape') setSearchOpen(false); }} className="relative w-full group">
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                 <Search size={18} className="text-slate-400 group-focus-within:text-teal-600 transition-colors" />
@@ -259,30 +233,24 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
             </form>
           </div>
           
-          <div className="flex min-w-0 items-center justify-end gap-3">
-            
-            <Link prefetch={false} href="/sobre_cliente" className="text-[10px] sm:text-xs lg:text-[12px] font-bold text-teal-100 hover:text-white transition-colors hidden min-[1600px]:flex items-center gap-1.5 border-r border-teal-800 pr-4 lg:pr-6">
-              <Info size={14} /> Nossa História
+          <div className="col-span-full row-start-2 flex flex-wrap items-center justify-center gap-x-5 border-t border-teal-800/80 text-sm font-semibold text-teal-100 xl:col-span-1 xl:col-start-3 xl:row-start-1 xl:gap-x-3 xl:border-t-0 min-[1600px]:gap-x-5">
+            <Link prefetch={false} href="/sobre_cliente" className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap px-1 hover:text-white hover:underline">
+              <Info size={16} aria-hidden="true" /> Nossa História
             </Link>
 
-            <Link prefetch={false} href="/suporte" className="text-[10px] sm:text-xs lg:text-[12px] font-bold text-teal-100 hover:text-white transition-colors hidden min-[1600px]:flex items-center gap-1.5 border-r border-teal-800 pr-4 lg:pr-6">
-              <HelpCircle size={14} /> Central de Ajuda
+            <Link prefetch={false} href="/suporte" className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap px-1 hover:text-white hover:underline">
+              <HelpCircle size={16} aria-hidden="true" /> Central de Ajuda
             </Link>
 
-            <Link prefetch={false} href="/junte-se-a-nos" className="hidden min-[1600px]:flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-teal-400/60 bg-transparent px-3 text-xs font-bold text-teal-100 whitespace-nowrap transition-colors hover:border-teal-300 hover:bg-teal-400/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-200"><Users size={14} className="shrink-0 text-teal-300" aria-hidden="true" /> Junte-se a nós</Link>
+            <Link prefetch={false} href="/junte-se-a-nos" className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap px-1 hover:text-white hover:underline min-[1600px]:rounded-lg min-[1600px]:border min-[1600px]:border-teal-400/60 min-[1600px]:px-3"><Users size={16} className="text-teal-300" aria-hidden="true" /> Junte-se a nós</Link>
+          </div>
 
+          <div className="col-start-3 row-start-1 flex min-w-0 items-center justify-end gap-3 xl:col-start-4">
             <div className="text-xs font-bold text-teal-100 hidden min-[2200px]:flex items-center gap-1.5 border-r border-teal-800 pr-4">
               <CheckCircle2 className="text-teal-400 w-3.5 h-3.5 lg:w-4 lg:h-4"/>
               Distribuidor Autorizado
             </div>
 
-            <button 
-              onClick={() => setIsMobileMenuOpen(true)} 
-              className="min-[1600px]:hidden min-h-11 min-w-11 flex items-center justify-center text-teal-100 hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-white"
-              aria-label="Abrir Menu"
-            >
-              <Menu size={24} />
-            </button>
 
             <div className="flex items-center gap-1 sm:gap-4">
               
@@ -411,110 +379,6 @@ function NavbarView({ initialSearch }: { initialSearch: string }) {
         </nav>
       </header>
 
-      {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-[999999] flex min-[1600px]:hidden">
-          <div 
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300" 
-            onClick={() => setIsMobileMenuOpen(false)} 
-          />
-          
-          <div ref={menuRef} role="dialog" aria-modal="true" aria-label="Menu principal" className="relative w-[85%] max-w-sm bg-white h-[100dvh] flex flex-col shadow-2xl animate-in slide-in-from-left duration-300">
-            
-            <div className="bg-teal-900 p-5 flex items-center justify-between">
-              <span className="text-white font-black tracking-tight text-xl flex items-center gap-2">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-teal-400 w-6 h-6">
-                  <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2.5"/>
-                  <circle cx="7" cy="15" r="4" stroke="currentColor" strokeWidth="2.5"/>
-                  <circle cx="17" cy="15" r="4" stroke="currentColor" strokeWidth="2.5"/>
-                </svg>
-                OZONTECK<span className="text-teal-400">.</span>
-              </span>
-              <button 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                aria-label="Fechar menu"
-                className="text-teal-200 hover:text-white min-h-11 min-w-11 p-2 rounded-md hover:bg-teal-800 transition-colors"
-              >
-                <X size={24}/>
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto py-2">
-              <Link prefetch={false}
-                href="/sobre_cliente" 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                className="px-6 py-4 flex items-center gap-4 text-slate-700 font-bold hover:bg-teal-50 hover:text-teal-700 transition-colors border-b border-slate-50"
-              >
-                <div className="w-8 h-8 rounded-full bg-teal-50 flex items-center justify-center">
-                  <Info size={18} className="text-teal-600"/> 
-                </div>
-                Nossa História
-              </Link>
-              
-              <Link prefetch={false}
-                href="/suporte" 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                className="px-6 py-4 flex items-center gap-4 text-slate-700 font-bold hover:bg-teal-50 hover:text-teal-700 transition-colors border-b border-slate-50"
-              >
-                <div className="w-8 h-8 rounded-full bg-teal-50 flex items-center justify-center">
-                  <HelpCircle size={18} className="text-teal-600"/> 
-                </div>
-                Central de Ajuda
-              </Link>
-              
-              <Link prefetch={false} href="/junte-se-a-nos" onClick={() => setIsMobileMenuOpen(false)} className="mx-4 my-3 px-3 py-3 min-h-11 flex items-center gap-4 rounded-lg bg-teal-800 text-white font-bold hover:bg-teal-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">
-                <div className="w-8 h-8 shrink-0 flex items-center justify-center"><Users size={18} aria-hidden="true" /></div> Junte-se a nós
-              </Link>
-              <div className="px-6 py-4 flex items-center gap-4 text-slate-700 font-bold border-b border-slate-50">
-                <div className="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center">
-                  <CheckCircle2 size={18} className="text-emerald-600"/> 
-                </div>
-                Distribuidor Autorizado
-              </div>
-
-              {user && (
-                <Link prefetch={false}
-                  href="/conta/favoritos" 
-                  onClick={() => setIsMobileMenuOpen(false)} 
-                  className="px-6 py-4 flex items-center gap-4 text-slate-700 font-bold hover:bg-teal-50 hover:text-teal-700 transition-colors sm:hidden"
-                >
-                  <div className="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center">
-                    <Heart size={18} className="text-red-500"/> 
-                  </div>
-                  Meus Favoritos
-                </Link>
-              )}
-            </div>
-
-            <div className="p-5 border-t border-slate-100 bg-slate-50">
-              {!user ? (
-                <button 
-                  onClick={() => { setIsMobileMenuOpen(false); router.push('/login'); }} 
-                  className="w-full flex items-center justify-center gap-2 bg-teal-600 text-white font-bold py-3.5 rounded-xl shadow-md active:scale-[0.98] transition-all"
-                >
-                  <LogIn size={18} /> Entrar na conta
-                </button>
-              ) : (
-                <Link prefetch={false}
-                  href="/conta" 
-                  onClick={() => setIsMobileMenuOpen(false)} 
-                  className="w-full flex items-center gap-3 bg-white border border-slate-200 p-3 rounded-xl shadow-sm hover:border-teal-500 transition-colors"
-                >
-                  <div className="relative w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center border border-teal-200 overflow-hidden shrink-0">
-                    {avatarUrl ? <Image src={avatarUrl} alt="Perfil" fill sizes="40px" className="object-cover" /> : <span className="text-teal-700 font-bold text-sm">{getInitials(profileName)}</span>}
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Logado como</p>
-                    <p className="text-sm font-bold text-slate-900 truncate">{profileName || 'Cliente'}</p>
-                  </div>
-                  <ChevronRight size={18} className="text-slate-400" />
-                </Link>
-              )}
-            </div>
-            
-          </div>
-        </div>
-      )}
-    </>
   );
 }
 

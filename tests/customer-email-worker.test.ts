@@ -3,7 +3,7 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
-import { renderCustomerEmail } from '../lib/customer-email.ts';
+import { customerEmailDetails, renderCustomerEmail } from '../lib/customer-email.ts';
 import { emailRetry, shouldDeliverOrderEmail, customerEmailConfiguration } from '../lib/customer-email-delivery.ts';
 
 const require = createRequire(import.meta.url);
@@ -29,7 +29,10 @@ function worker(options: { event?: string; supportOwner?: string; order?: object
       state = 'sending'; return { data: [job] };
     },
     from: (table: string) => ({
-      select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: table === 'pedidos' ? { user_id: 'owner', ...options.order } : { user_id: options.supportOwner || 'owner' } }) }) }),
+      select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: table === 'pedidos'
+        ? { user_id: 'owner', ...options.order }
+        : table === 'profiles' ? { nome: 'Cliente de teste', telefone: '81999999999' }
+        : { user_id: options.supportOwner || 'owner', subject: 'Dúvida sobre entrega', status: 'aberto' } }) }) }),
       update: (values: Record<string, unknown>) => {
         const filters: Record<string, unknown> = {};
         const query = {
@@ -52,7 +55,7 @@ function worker(options: { event?: string; supportOwner?: string; order?: object
       messages.push(message); if (options.smtpFailure) throw new Error('private fixture');
       return { accepted: ['owner@example.invalid'] };
     }, close() {} }) },
-    '../../lib/customer-email': { renderCustomerEmail },
+    '../../lib/customer-email': { customerEmailDetails, renderCustomerEmail },
     '../../lib/customer-email-delivery': { emailRetry, shouldDeliverOrderEmail, customerEmailConfiguration },
   };
   const exported: { default?: () => Promise<void>; drainCustomerEmails?: (deliver:()=>Promise<string>,now?:()=>number)=>Promise<void> } = {};
@@ -68,7 +71,23 @@ test('support worker sends to confirmed owner, acknowledges lease and does not r
   assert.equal(fixture.messages[0].to, 'owner@example.invalid');
   assert.equal(fixture.messages[0].messageId, '<job-1@store.example.invalid>');
   assert.match(String(fixture.messages[0].html), /https:\/\/store.example.invalid\/suporte/);
+  assert.match(String(fixture.messages[0].text), /Olá, Cliente de teste![\s\S]*Dúvida sobre entrega/);
+  assert.doesNotMatch(String(fixture.messages[0].text), /81999999999/);
   assert.equal(fixture.updates[0].state, 'sent');
+});
+
+test('order worker shows totals and purchased items and links to that order', async () => {
+  const fixture = worker({ event: 'order_cancelled', order: {
+    status: 'cancelado', status_pagamento: 'cancelled', valor_total: '69.95',
+    endereco_entrega: { nome: 'Cliente QA', modalidade: 'entrega', cidade: 'Recife', estado: 'PE', rua: 'Endereço particular' },
+    itens: [{ nome: 'Produto & kit', qtd: 1, preco_unitario: 69.95 }],
+  } });
+  await fixture.run();
+  assert.equal(fixture.messages.length, 1);
+  assert.match(String(fixture.messages[0].text), /Cliente QA[\s\S]*69,95[\s\S]*Cancelado[\s\S]*Recife[\s\S]*1 × Produto & kit/);
+  assert.match(String(fixture.messages[0].html), /Produto &amp; kit/);
+  assert.match(String(fixture.messages[0].text), /\/conta\/pedidos\?pedido=order-1/);
+  assert.doesNotMatch(String(fixture.messages[0].text), /Endereço particular/);
 });
 
 test('worker suppresses unverified recipients and foreign support protocols', async () => {

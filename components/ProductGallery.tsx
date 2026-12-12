@@ -11,12 +11,12 @@ export default function ProductGallery({ src, name }: { src: string; name: strin
   const [zoomOpen, setZoomOpen] = useState(false);
   const available = Boolean(src) && !failed;
   return (
-    <figure className="product-gallery min-w-0">
+    <figure className="product-gallery w-full min-w-0 md:max-[879px]:mx-auto md:max-[879px]:max-w-lg">
       <div className="rounded-[2rem] bg-gradient-to-br from-teal-100/70 via-white to-slate-100 p-2 sm:p-3">
       <button type="button" disabled={!available} onClick={() => { dialog.current?.showModal(); setZoomOpen(true); }}
         aria-label={`Ampliar imagem de ${name}`}
-        className="group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[1.5rem] bg-white shadow-[0_12px_48px_-24px_rgba(13,71,66,.18)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 disabled:cursor-default">
-        {available ? <Image src={src} alt={name} fill loading="eager" fetchPriority="high" quality={50} sizes="(max-width: 767px) 92vw, (max-width: 1023px) 70vw, 54vw" className="object-contain p-6 transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none sm:p-10" onError={() => setFailed(true)} />
+        className="group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[1.5rem] bg-white shadow-[0_12px_48px_-24px_rgba(13,71,66,.18)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 disabled:cursor-default md:max-h-[min(65svh,35rem)]">
+        {available ? <Image src={src} alt={name} fill loading="eager" fetchPriority="high" quality={50} sizes="(max-width: 767px) 92vw, (max-width: 879px) 32rem, (max-width: 1280px) 48vw, 36rem" className="object-contain p-6 transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none sm:p-8" onError={() => setFailed(true)} />
           : <span className="flex flex-col items-center gap-3 text-slate-500"><Package size={48} />Imagem indisponível</span>}
         {available && <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full border border-slate-100 bg-white/95 text-teal-800 shadow-sm transition-colors group-hover:bg-teal-50"><ZoomIn aria-hidden="true" size={20} /></span>}
       </button>

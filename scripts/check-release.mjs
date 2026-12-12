@@ -29,6 +29,7 @@ const sql = [
   ['delivery-completion', 'check-delivery-completion.mjs'],
   ['account-sessions', 'check-account-sessions.mjs'],
   ['store-update-signals', 'check-store-update-signals.mjs'],
+  ['store-demo-archive', 'check-store-demo-archive.mjs'],
   ['pickup-ready', 'check-pickup-ready.mjs'],
   ['email-queue', 'check-email-outbox.mjs'],
   ['order-email-delivery', 'verify-order-email-delivery.mjs'],

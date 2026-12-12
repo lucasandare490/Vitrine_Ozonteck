@@ -23,7 +23,7 @@ export async function createContactDatabase({ complete = true } = {}) {
     create table pedido_alteracoes(id uuid primary key,user_id uuid,novo_pedido_id uuid);
     create table produtos(id uuid default gen_random_uuid(),code text primary key,name text,price numeric,estoque int,is_deleted boolean default false);
     grant usage on schema public,auth to authenticated,service_role;
-    grant select on pedidos to service_role;
+    grant select on pedidos,profiles to service_role;
   `);
   for (const name of ['202611010001_customer_email_outbox.sql', '202611040003_pickup_ready.sql',
     '202611040004_support_tickets.sql', '202611040005_join_interests.sql', '202610090001_affiliate_pricing.sql',
@@ -99,7 +99,7 @@ export async function createContactRuntime(db, overrides = {}) {
       });
     },
     from(table) {
-      assert.ok(['customer_email_outbox','pedidos','support_tickets','join_interests'].includes(table));
+      assert.ok(['customer_email_outbox','pedidos','support_tickets','join_interests','profiles'].includes(table));
       const filters = []; let values;
       const execute = () => result(async () => {
         const keys = Object.keys(values || {});

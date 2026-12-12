@@ -3,9 +3,15 @@ import test from 'node:test';
 import { safeLoginReturn, rememberOAuthReturn, consumeLoginReturn, supportsOAuthCallbackHost } from '../lib/login-return.ts';
 
 test('returns to support and existing customer routes after login', () => {
-  for (const route of ['/suporte', '/junte-se-a-nos', '/lista', '/conta/pedidos', '/produto/PERF-303-W']) {
+  for (const route of ['/suporte', '/junte-se-a-nos', '/lista', '/conta/pedidos', '/produto/PERF-303-W',
+    '/conta/pedidos?pedido=10000000-0000-0000-0000-000000000001', '/suporte?atendimento=10000000-0000-0000-0000-000000000002']) {
     assert.equal(safeLoginReturn(`?redirect=${encodeURIComponent(route)}`), route);
   }
+});
+
+test('rejects appended parameters on transactional return links', () => {
+  const destination = '/conta/pedidos?pedido=10000000-0000-0000-0000-000000000001&next=//evil.invalid';
+  assert.equal(safeLoginReturn(`?redirect=${encodeURIComponent(destination)}`), null);
 });
 
 test('rejects external, encoded, login-loop and unsupported destinations', () => {

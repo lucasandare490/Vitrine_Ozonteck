@@ -4,10 +4,10 @@ import { productResearch } from '../lib/product-research.ts';
 import { retiredProductCodes } from '../lib/catalog-availability.ts';
 import { getPublicProductContent, getPublicProductDescription, getPublicProductSpecifications } from '../lib/product-public-content.ts';
 
-test('all 114 retained catalog entries have clean public content without mutating research', () => {
+test('all 112 retained catalog entries have clean public content without mutating research', () => {
   const before = JSON.stringify(productResearch);
   const active = Object.keys(productResearch).filter(code => !retiredProductCodes.some(retired => retired === code));
-  assert.equal(active.length, 114);
+  assert.equal(active.length, 112);
   for (const code of active) {
     const content = getPublicProductContent(code);
     assert.ok(content, code);
@@ -57,7 +57,6 @@ test('supplied vitamins, ingredients, preparation and detailed features remain p
     'CAP-FOR-MEN': [/B7/, /3, 6, 7 e 9/],
     'CAP-O-CREAM': [/cutículas/, /elasticidade/, /pontas duplas/],
     'CAP-O-ACAI': [/adicionado a máscaras/, /duas a três vezes/],
-    'CAP-MAS-OK': [/20 a 40 minutos/, /cupuaçu/, /queratina/],
     'NUT-LEV-UN': [/água gelada ou quente/, /Polidextrose/],
     'NUT-FLEX-CX': [/vitaminas C, D, E e K2/i],
     'BE-OX3': [/Vitaminas A, B, C e E/, /bardana/],

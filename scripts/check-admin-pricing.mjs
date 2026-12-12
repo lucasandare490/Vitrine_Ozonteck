@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createComponentHarness, elements, flushAsync } from './component-test-harness.mjs';
 
-const table = price => ({ enabled: false, products: [{ code: 'QA', name: 'Produto de verificação', price: 100, affiliate_price: price }], audit: [] });
-function mount() {
+const table = price => ({ enabled: false, products: [{ code: 'QA', name: 'Produto de verificação', price: 100, affiliate_price: price, customer_price: null }], audit: [] });
+function mount(props) {
   const reads = [], writes = [], events = [];
   const harness = createComponentHarness('components/AdminPricing.tsx', {
     supabase: { rpc(name, args) { return new Promise((done, reject) => (name === 'admin_pricing' ? reads : writes).push({ name, args, done, reject })); } },
@@ -11,16 +11,36 @@ function mount() {
     imports: {
       'lucide-react': { Save: 'svg', RotateCcw: 'svg', Search: 'svg', RefreshCw: 'svg' },
       '@/lib/products': { formatPrice: price => `R$ ${price}` },
+      '@/lib/benefit-price': { benefitPrice: (base, price, enabled) => ({ discounted: enabled && price < base, percent: enabled ? Math.round((base - price) / base * 100) : 0 }) },
       '@/components/PaginatedGrid': { __esModule: true, default: 'paginated-grid' },
     },
   });
-  const render = () => harness.render();
+  const render = () => harness.render(props);
   const editor = () => elements(render()).find(node => node.type?.name === 'PriceEditor');
   const text = tree => typeof tree === 'string' ? tree : Array.isArray(tree) ? tree.map(text).join(' ') : tree && typeof tree === 'object' ? text(tree.props?.children) : '';
   const respond = async (value = table(50)) => { reads.at(-1).done({ data: value, error: null }); await flushAsync(); };
   render(); harness.flushTimeouts();
   return { harness, reads, writes, events, render, editor, text, respond };
 }
+
+test('pricing: the individual editor targets the selected customer for save and removal', async () => {
+  const userId = 'customer-qa';
+  const data = { ...table(50), enabled: true, customer_name: 'Cliente teste' };
+  const m = mount({ userId });
+  assert.equal(m.reads[0].args.p_user_id, userId);
+  await m.respond(data);
+  assert.match(m.text(m.render()), /Preços individuais\s+de Cliente teste/);
+  for (const price of [35, null]) {
+    const pending = m.editor().props.save('QA', price);
+    assert.deepEqual({ ...m.writes.at(-1).args }, { p_action: 'customer', p_user_id: userId, p_code: 'QA', p_price: price, p_enabled: null });
+    m.writes.at(-1).done({ error: null });
+    await flushAsync();
+    await m.respond({ ...data, products: [{ ...data.products[0], customer_price: price }] });
+    await pending;
+    assert.equal(m.editor().props.row.customer_price, price);
+  }
+  m.harness.unmount();
+});
 
 test('pricing: a disconnected read offers recovery instead of an endless loading state', async () => {
   const m = mount();

@@ -121,7 +121,7 @@ export default function CarteiraClientes() {
           <h1 className="text-2xl font-black tracking-tighter text-slate-900 dark:text-[#F0F0F0] flex items-center gap-2">
             <Users className="text-teal-600 dark:text-teal-500" /> Carteira de Clientes
           </h1>
-          <p className="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-300">Consulte os clientes, acompanhe as compras e autorize o preço de consultor no próprio cartão.</p>
+          <p className="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-300">Consulte as compras, ative o benefício e ajuste os preços individuais na ficha de cada cliente.</p>
           <Link href="/admin/precos" className="action-link mt-4">Ver tabela geral de preços de consultor</Link>
         </div>
       </div>

@@ -27,6 +27,9 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (schemaError) return reply({ error: 'Alterações ainda não estão habilitadas no banco. Nenhuma cobrança foi cancelada.' }, 503);
     const { data: order, error } = await db.from('pedidos').select('id,user_id,id_pagamento_mp,checkout_id,status,valor_total').eq('id', id).eq('user_id', user.id).maybeSingle();
     if (error || !order) return reply({ error: 'Compra não encontrada.' }, 404);
+    const visibility = await db.rpc('store_record_is_active', { p_table: 'pedidos', p_id: id });
+    if (visibility.error) return reply({ error: 'Não foi possível consultar a compra.' }, 503);
+    if (visibility.data !== true) return reply({ error: 'Compra não encontrada.' }, 404);
     if (!order.id_pagamento_mp || !['pending', 'falha_pagamento', 'pagamento_recusado', 'cancelado', 'cancelled'].includes(order.status)) return reply({ error: 'Esta compra não pode mais ser alterada. Consulte a loja.' }, 409);
     if (String(order.id_pagamento_mp).startsWith('ORD')) {
       const payment = await cancelOrdersPayment(db, order);

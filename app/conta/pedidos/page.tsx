@@ -202,6 +202,8 @@ export default function PedidosPage() {
           <p className="text-slate-500 text-sm mt-1.5 font-medium">
             Acompanhe suas compras feitas nesta loja: pagamento, entrega, retirada e histórico.
           </p>
+          {!user && <Link href={`/login?redirect=${encodeURIComponent(detailsOrderId ? `/conta/pedidos?pedido=${detailsOrderId}` : '/conta/pedidos')}`}
+            className="action-link mt-3">Entrar para ver meus pedidos</Link>}
         </div>
 
         <div className="account-workspace grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">

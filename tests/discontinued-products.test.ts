@@ -6,13 +6,13 @@ import { sanitizeCartItems } from '../store/useCartStore.ts';
 import { getPublicProductContent } from '../lib/product-public-content.ts';
 
 test('owner-confirmed withdrawals stay blocked while Mel mask and capsule Xbooster remain available', () => {
-  assert.equal(discontinuedProductCodes.length, 13);
-  assert.equal(new Set(discontinuedProductCodes).size, 13);
+  assert.equal(discontinuedProductCodes.length, 15);
+  assert.equal(new Set(discontinuedProductCodes).size, 15);
   for (const code of discontinuedProductCodes) {
     assert.ok(isRetiredProduct({ code }));
     assert.equal(getPublicProductContent(code), undefined);
   }
-  for (const code of ['CAP-SH-MEL', 'CAP-CO-MEL']) {
+  for (const code of ['CAP-SH-MEL', 'CAP-CO-MEL', 'CAP-SH-OK', 'CAP-MAS-OK', 'CAP-CO-KES', 'CAP-PRO-KES']) {
     assert.ok(isRetiredProduct({ code }), code);
     assert.equal(getPublicProductContent(code), undefined, code);
   }

@@ -11,7 +11,7 @@ async function run(options = {}) {
   const payment = { id: 123, external_reference: 'checkout', currency_id: 'BRL', transaction_amount: 9.99, live_mode: true, status: 'pending', payment_method_id: 'pix', payment_type_id: 'bank_transfer', point_of_interaction: { transaction_data: { qr_code: 'fixture-pix' } }, ...options.payment };
   const query = { select() { return this; }, eq(key, value) { filters[key] = value; return this; }, async maybeSingle() { return { data: options.missing ? null : order }; } };
   const mocks = {
-    '@supabase/supabase-js': { createClient: () => ({ auth: { getUser: async () => ({ data: { user: { id: 'owner' } } }), getClaims: async () => ({ data: { claims: { aal: 'aal1' } } }) }, from: () => query }) },
+    '@supabase/supabase-js': { createClient: () => ({ auth: { getUser: async () => ({ data: { user: { id: 'owner' } } }), getClaims: async () => ({ data: { claims: { aal: 'aal1' } } }) }, from: () => query, rpc: async () => ({ data: !options.archived }) }) },
     mercadopago: { MercadoPagoConfig: class {}, Payment: class { async get() { lookups++; return payment; } } },
     'next/server': { NextResponse: { json: (body, init) => Response.json(body, init) } },
     '@/lib/mfa-policy': { requiresSecondFactor: () => !!options.mfa },
@@ -24,7 +24,7 @@ async function run(options = {}) {
   return { status: response.status, body: await response.json(), lookups, filters };
 }
 (async () => {
-  for (const [options, expected] of [[{ anonymous: true }, 401], [{ mfa: true }, 403], [{ missing: true }, 404], [{ rate: 'denied' }, 429]]) {
+  for (const [options, expected] of [[{ anonymous: true }, 401], [{ mfa: true }, 403], [{ missing: true }, 404], [{ archived: true }, 404], [{ rate: 'denied' }, 429]]) {
     const result = await run(options); assert.equal(result.status, expected); assert.equal(result.lookups, 0);
   }
   const pix = await run(); assert.equal(pix.body.pixCode, 'fixture-pix'); assert.equal(pix.filters.user_id, 'owner'); assert.equal(pix.filters.id, id);
