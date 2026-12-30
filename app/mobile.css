@@ -120,7 +120,6 @@ html:has(dialog[open]) { overflow: hidden; }
   html { scroll-padding-top: 5rem; }
   .a11y-panel::backdrop { background: rgb(15 23 42 / .16); }
   body { padding-bottom: calc(var(--app-nav-height) + var(--app-product-action, 0px)); background: #f5f8f7; }
-  html[data-screen="auth"] { --app-nav-height: 0px; }
   html[data-screen="product"] { --app-product-action: 4.5rem; }
   html:has(.checkout-mobile-action) { --app-product-action: 4.5rem; }
   main { background: #f5f8f7; }
@@ -293,8 +292,10 @@ html:has(dialog[open]) { overflow: hidden; }
   html[data-screen="account"] main [class~="min-h-[220px]"] { min-height: 10rem; }
 
   /* Forms, checkout, assistance and institutional pages share the same rhythm. */
-  .auth-page { min-height: calc(100dvh - 3.5rem); }
-  .auth-page > div:last-child { padding: 1rem; }
+  .auth-page { min-height: calc(100dvh - 3.5rem - var(--app-nav-height)); }
+  .auth-page > div:last-child { padding: 1rem .5rem; }
+  .auth-page > div:last-child > div { padding-inline: .25rem; }
+  .auth-page > div:last-child > div > div { padding-inline: 3.25rem; }
   .auth-page form { gap: 1rem; }
   .auth-page h2 { font-size: 1.375rem; }
   .auth-page button.text-teal-600 { color: #0f766e; }
@@ -360,7 +361,18 @@ html:has(dialog[open]) { overflow: hidden; }
   .app-search-page form > div { border-radius: .75rem; border-width: 1px; }
   .app-search-page form button { min-height: 2.75rem; padding-inline: .875rem; border-radius: .5rem; }
   .app-search-page section a { min-height: 4.5rem; border-color: var(--mobile-line); border-radius: .75rem; font-size: .875rem; }
-  html[data-route="/busca"] #a11y-widget-root { --launcher-top: min(14rem, 45dvh); }
+  /* Keep the two side launchers clear of labels and category names. */
+  .app-search-page section { margin-inline: 2.875rem; }
+  .app-search-page section a { padding: .625rem; }
+  @media (max-width: 410px) {
+    .app-search-page section a { justify-content: center; text-align: center; font-size: .8125rem; }
+    .app-search-page section a svg { display: none; }
+  }
+  @media (max-width: 359px) {
+    .app-search-page section > div, .auth-page .grid-cols-2 { grid-template-columns: 1fr; }
+    .app-search-page section a { min-height: 3rem; }
+  }
+  .checkout-page .empty-cart { padding-inline: 2.875rem; }
   html[data-keyboard="open"] .a11y-floating-trigger { visibility: hidden; }
 
   /* Admin: task-first navigation and readable record cards, including dark mode. */
@@ -502,7 +514,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .mobile-footer-contact h2 { color: var(--mobile-ink); font-size: 1.125rem; font-weight: 750; }
   .mobile-footer-contact p, .mobile-footer-legal, .mobile-footer-group p { margin-top: .25rem; color: var(--mobile-muted); font-size: .8125rem; line-height: 1.5; }
   .mobile-store-footer .mobile-footer-whatsapp { flex: none; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: .625rem; background: #064e49; color: white; }
-  .mobile-footer-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: .75rem; padding-block: .5rem; }
+  .mobile-footer-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: .75rem; padding: .5rem 2.875rem; }
   .mobile-footer-links a { display: flex; align-items: center; min-height: 2.75rem; color: var(--mobile-ink); font-size: .8125rem; font-weight: 650; }
   .mobile-footer-group { border-top: 1px solid var(--mobile-line); padding-block: .75rem; }
   .mobile-footer-group h2 { margin: 0 0 .625rem; color: var(--mobile-ink); font-size: .875rem; font-weight: 750; }

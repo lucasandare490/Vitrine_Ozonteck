@@ -561,7 +561,7 @@ export default function ListaDeInteresse() {
             )}
 
             {!showConfirmation && items.length === 0 && (
-              <div className="bg-white border border-dashed border-slate-300 rounded-xl px-5 py-10 sm:p-16 flex flex-col justify-center items-center text-center animate-in fade-in duration-500">
+              <div className="empty-cart bg-white border border-dashed border-slate-300 rounded-xl px-5 py-10 sm:p-16 flex flex-col justify-center items-center text-center animate-in fade-in duration-500">
                 <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-5">
                   <Package className="text-slate-300" size={28} />
                 </div>

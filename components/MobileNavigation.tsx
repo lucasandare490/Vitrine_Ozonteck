@@ -20,22 +20,36 @@ export default function MobileNavigation() {
   useEffect(() => {
     document.documentElement.dataset.screen = section;
     document.documentElement.dataset.route = pathname;
+    // Focus alone also occurs with a physical keyboard or a dismissed keyboard.
+    // Keep the full height across routes when Chrome resizes the layout viewport.
+    let fullHeight = document.documentElement.clientHeight;
+    let fullWidth = document.documentElement.clientWidth;
     const updateKeyboard = () => {
       const element = document.activeElement;
       const editing = element instanceof HTMLElement && (element.matches('textarea, [contenteditable="true"]')
         || (element instanceof HTMLInputElement && !['checkbox', 'radio', 'button', 'submit', 'file'].includes(element.type)));
-      document.documentElement.dataset.keyboard = editing ? 'open' : 'closed';
+      const root = document.documentElement;
+      const viewport = window.visualViewport;
+      if (!editing || root.clientWidth !== fullWidth) {
+        fullHeight = root.clientHeight;
+        fullWidth = root.clientWidth;
+      }
+      const visibleHeight = viewport && viewport.scale === 1 ? viewport.height : root.clientHeight;
+      const keyboardOpen = editing && fullHeight - visibleHeight > 120;
+      root.dataset.keyboard = keyboardOpen ? 'open' : 'closed';
     };
     const afterFocus = () => requestAnimationFrame(updateKeyboard);
     document.addEventListener('focusin', updateKeyboard);
     document.addEventListener('focusout', afterFocus);
     window.visualViewport?.addEventListener('resize', updateKeyboard);
+    window.addEventListener('resize', updateKeyboard);
     const timer = window.setTimeout(() => {
       try { setReturnToCatalog(catalogReturn(sessionStorage.getItem('ozonteck-catalog-context'))); } catch { /* Storage is optional. */ }
       updateKeyboard();
     }, 0);
     return () => {
       window.clearTimeout(timer); document.removeEventListener('focusin', updateKeyboard);
+      window.removeEventListener('resize', updateKeyboard);
       document.removeEventListener('focusout', afterFocus); window.visualViewport?.removeEventListener('resize', updateKeyboard);
       delete document.documentElement.dataset.keyboard;
     };
@@ -51,7 +65,7 @@ export default function MobileNavigation() {
       </div>
       {pathname === '/' && <Link prefetch={false} href="/busca" className="mobile-search-entry"><Search size={20} aria-hidden="true" /><span>Buscar produtos</span></Link>}
     </header>
-    {section !== 'auth' && <nav className="mobile-bottom-nav" aria-label="Navegação principal no celular">
+    <nav className="mobile-bottom-nav" aria-label="Navegação principal no celular">
       {mobileDestinations.map(destination => {
         const Icon = icons[destination.icon]; const active = isMobileDestinationActive(pathname, destination.href);
         return <Link prefetch={false} key={destination.href} href={destination.href === '/#catalogo' ? mobileCatalogHref(pathname, returnToCatalog) : destination.href} aria-current={active ? 'page' : undefined} className={active ? 'is-active' : undefined}>
@@ -59,6 +73,6 @@ export default function MobileNavigation() {
           <span>{destination.label}</span>
         </Link>;
       })}
-    </nav>}
+    </nav>
   </>;
 }

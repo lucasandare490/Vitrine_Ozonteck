@@ -66,7 +66,7 @@ export default function RootLayout({
       <body className={inter.className} suppressHydrationWarning>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org', '@type': 'WebSite',
-          name: siteName, alternateName: 'Ozonteck Recife — Rogério André',
+          name: siteName, alternateName: ['Ozonteck', 'Ozonteck Recife — Rogério André'],
           url: getSiteUrl().toString(), inLanguage: 'pt-BR',
         }).replace(/</g, '\\u003c') }} />
         <BackNavigation />

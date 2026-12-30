@@ -48,7 +48,7 @@ test('SEO: WebSite JSON-LD matches the name and configured home URL', () => {
   assert.equal(website.name, metadata.applicationName);
   assert.equal(website.url, getSiteUrl().toString());
   assert.equal(website.inLanguage, 'pt-BR');
-  assert.equal(website.alternateName, 'Ozonteck Recife — Rogério André');
+  assert.deepEqual(website.alternateName, ['Ozonteck', 'Ozonteck Recife — Rogério André']);
 });
 
 test('SEO: every ICO frame represents the existing brand rather than the starter favicon', async () => {
